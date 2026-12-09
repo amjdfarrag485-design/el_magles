@@ -1291,10 +1291,10 @@ const RARE_RECITATIONS_DATA = [
     title: "الأنفال والتوبة – تسجيل إذاعي 1954",
     reciter: "الشيخ صديق السيد المنشاوي",
     desc: "تلاوة نادرة للمنشاوي الكبير سجلت عام 1954 وأعلنت إذاعة القرآن الكريم تقديمها. افتح المصدر للاطلاع على تفاصيل البث والتسجيل.",
-    externalUrl: "https://gate.ahram.org.eg/News/5937180.aspx",
+    externalUrl: "",
     badge: "أرشيف إذاعي",
     sourceTag: "بوابة الأهرام",
-    versionTag: "1954"
+    versionTag: "مصدر توثيقي فقط"
   },
   {
     id: "rare_mahmoud_minshawi_archive",
