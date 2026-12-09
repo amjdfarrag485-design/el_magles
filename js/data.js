@@ -1165,6 +1165,57 @@ const RARE_RECITATIONS_DATA = [
     duration: "غير محدد"
   },
 
+
+  // ─── نوادر المنشاوي من أرشيف الحفلات المصرية على Internet Archive ───
+  {
+    id: "rare_minshawi_shuara_salama_1956",
+    category: "minshawi",
+    title: "الشعراء والفجر – مسجد سلامة الراضي (1956)",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "تسجيل حفلة للشيخ من مسجد سلامة الراضي، كما ورد في فهرس التسجيلات.",
+    url: "https://www.archive.org/download/Menshawy-1/Egypt/Egypt004.mp3",
+    badge: "مسجد سلامة الراضي – 1956",
+    sourceTag: "أرشيف حفلات المنشاوي – Internet Archive",
+    versionTag: "Archive.org",
+    duration: "غير محدد"
+  },
+  {
+    id: "rare_minshawi_nahl_hussein_1969",
+    category: "minshawi",
+    title: "سورة النحل – مسجد الحسين (1969)",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "تسجيل كامل من مسجد الحسين عام 1969 وفق عنوان الفهرس.",
+    url: "https://www.archive.org/download/Menshawy-1/Egypt/Egypt006.mp3",
+    badge: "مسجد الحسين – 1969",
+    sourceTag: "أرشيف حفلات المنشاوي – Internet Archive",
+    versionTag: "Archive.org",
+    duration: "غير محدد"
+  },
+  {
+    id: "rare_minshawi_hashr_asuit",
+    category: "minshawi",
+    title: "الحشر وقصار السور – أسيوط",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "تسجيل أرشيفي مصنف ضمن حفلات الشيخ في أسيوط.",
+    url: "https://www.archive.org/download/Menshawy-1/Egypt/Egypt018.mp3",
+    badge: "تسجيل أسيوط",
+    sourceTag: "أرشيف حفلات المنشاوي – Internet Archive",
+    versionTag: "Archive.org",
+    duration: "غير محدد"
+  },
+  {
+    id: "rare_minshawi_qasas_zamalek_1967",
+    category: "minshawi",
+    title: "القصص والرحمن – صلاة الجمعة بالزمالك (1967)",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "تسجيل من حي الزمالك بالقاهرة خلال صلاة الجمعة عام 1967.",
+    url: "https://www.archive.org/download/Menshawy-1/Egypt/Egypt039.mp3",
+    badge: "الزمالك – 1967",
+    sourceTag: "أرشيف حفلات المنشاوي – Internet Archive",
+    versionTag: "Archive.org",
+    duration: "غير محدد"
+  },
+
 ];
 
 // ═══════════════════════════════════════════════════════════════
