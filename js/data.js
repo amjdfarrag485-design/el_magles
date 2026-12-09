@@ -1252,6 +1252,18 @@ const RARE_RECITATIONS_DATA = [
     versionTag: "77 تلاوة مختارة"
   },
   {
+    id: "rare_minshawi_official_gatherings_archive",
+    category: "minshawi",
+    title: "محافل المنشاوي القرآنية – أكثر من 300 تسجيل",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "أرشيف للمحافل والتلاوات المسجلة من المساجد والمناسبات داخل مصر وخارجها. يفتح المصدر الرسمي لاستعراض التسجيلات.",
+    url: "",
+    externalUrl: "https://www.alminshawi.com/en/quranic-gatherings",
+    badge: "أرشيف رسمي",
+    sourceTag: "موقع الشيخ المنشاوي",
+    versionTag: "محافل قرآنية"
+  },
+  {
     id: "rare_minshawi_official_radio_archive",
     category: "minshawi",
     title: "أرشيف التلاوات الإذاعية – 219 تسجيلًا",
