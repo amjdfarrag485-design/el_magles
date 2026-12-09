@@ -59,12 +59,19 @@
     if (prefs.focus) page.classList.add('majlis-reading-focus');
 
     const search = tools.querySelector('#majlis-verse-search');
+    const normalizeArabic = value => String(value || '')
+      .normalize('NFKD')
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .trim()
+      .toLowerCase();
     const filter = () => {
-      const query = search.value.trim();
+      const query = normalizeArabic(search.value);
       const nodes = verses.querySelectorAll('.verse');
       let shown = 0;
       nodes.forEach(node => {
-        const matches = !query || node.textContent.includes(query);
+        const matches = !query || normalizeArabic(node.textContent).includes(query);
         node.hidden = !matches;
         if (matches) shown++;
       });
@@ -73,11 +80,23 @@
     search.addEventListener('input', filter);
     tools.querySelector('#majlis-clear-search').onclick = () => { search.value = ''; filter(); };
 
-    const position = () => ({
-      surah: Number(STATE.currentSurahNumber) || 1,
-      ayah: Number(STATE.currentAyahIndex) || 0,
-      at: Date.now()
-    });
+    // currentAyahIndex في المحرك لا يتم تحديثه في كل مسارات القراءة؛
+    // لذلك نحفظ رقم الآية الظاهرة فعلياً (ترقيم المصحف يبدأ من 1).
+    const position = () => {
+      const candidates = [...verses.querySelectorAll('.verse')];
+      const visible = candidates.find(node => {
+        const rect = node.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < window.innerHeight;
+      }) || candidates[0];
+      const ayah = visible
+        ? (Number(visible.dataset.verse) || Number((visible.id || '').replace('verse-', '')) || 1)
+        : 1;
+      return {
+        surah: Number(STATE.currentSurahNumber) || 1,
+        ayah: Math.max(1, ayah),
+        at: Date.now()
+      };
+    };
     tools.querySelector('#majlis-save-progress').onclick = () => {
       save({ progress: position() });
       feedback.textContent = 'تم حفظ موضع القراءة على هذا الجهاز.';
@@ -85,8 +104,10 @@
     tools.querySelector('#majlis-resume-progress').onclick = () => {
       const saved = read().progress;
       if (!saved) { feedback.textContent = 'لا يوجد موضع محفوظ بعد.'; return; }
-      Promise.resolve(loadSurah(saved.surah)).then(() => {
-        const target = verses.querySelectorAll('.verse')[saved.ayah];
+      const surah = Math.min(114, Math.max(1, Number(saved.surah) || 1));
+      const ayah = Math.max(1, Number(saved.ayah) || 1);
+      Promise.resolve(loadSurah(surah)).then(() => {
+        const target = document.getElementById('verse-' + ayah);
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'center' });
           target.classList.add('majlis-resume-highlight');
@@ -99,13 +120,16 @@
     };
 
     const favoritesBox = tools.querySelector('#majlis-reader-favorites');
-    const favoriteIds = () => read().favorites || [];
+    const favoriteIds = () => {
+      const ids = read().favorites;
+      return Array.isArray(ids) ? ids.filter(id => /^\d{1,3}:\d{1,3}$/.test(String(id))) : [];
+    };
     const renderFavorites = () => {
       const ids = favoriteIds();
       favoritesBox.innerHTML = ids.length
         ? ids.map(id => {
-            const parts = id.split(':');
-            return '<button type="button" data-fav="' + id + '">سورة ' + parts[0] + ' – آية ' + parts[1] + ' ×</button>';
+            const [surah, ayah] = id.split(':').map(Number);
+            return '<span class="majlis-favorite-item"><button type="button" data-fav-open="' + surah + ':' + ayah + '">سورة ' + surah + ' – آية ' + ayah + '</button><button type="button" data-fav-remove="' + surah + ':' + ayah + '" aria-label="حذف من المفضلة">×</button></span>';
           }).join(' ')
         : 'لا توجد آيات محفوظة بعد.';
     };
@@ -116,9 +140,17 @@
     };
 
     favoritesBox.addEventListener('click', event => {
-      const button = event.target.closest('[data-fav]');
+      const remove = event.target.closest('[data-fav-remove]');
+      if (remove) {
+        const id = remove.dataset.favRemove;
+        save({ favorites: favoriteIds().filter(item => item !== id) });
+        renderFavorites();
+        feedback.textContent = 'تم حذف الآية من المفضلة.';
+        return;
+      }
+      const button = event.target.closest('[data-fav-open]');
       if (!button) return;
-      const [surah, ayah] = button.dataset.fav.split(':').map(Number);
+      const [surah, ayah] = button.dataset.favOpen.split(':').map(Number);
       Promise.resolve(loadSurah(surah)).then(() => {
         const target = document.getElementById('verse-' + ayah);
         if (!target) { feedback.textContent = 'تعذر العثور على الآية المحفوظة.'; return; }
