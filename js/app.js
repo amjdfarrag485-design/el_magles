@@ -578,6 +578,7 @@ function toggleMasterAdhan() {
       showToast('تعذر العثور على ملف صوت الأذان. حدّث الصفحة وحاول مرة أخرى.');
       return;
     }
+    pauseCompetingMedia('adhan');
     STATE.adhanAudio.pause();
     STATE.adhanAudio.currentTime = 0;
     STATE.adhanAudio.volume = 1;
@@ -631,6 +632,7 @@ function playAdhanAudio(prayerName, prayerId) {
   }
   if (!STATE.adhanAudio) return;
 
+  pauseCompetingMedia('adhan');
   STATE.isAdhanActive = true;
   STATE.adhanAudio.currentTime = 0;
   STATE.adhanAudio.volume = 1.0;
@@ -1171,6 +1173,7 @@ function toggleHudPlay() {
 
   if (STATE.quranAudio.paused) {
     if (STATE.globalAudio && !STATE.globalAudio.paused) STATE.globalAudio.pause();
+    pauseCompetingMedia('quran');
     STATE.quranAudio.play().then(() => {
       if (STATE.quranAudio.duration && !isNaN(STATE.quranAudio.duration) && STATE.quranAudio.duration !== Infinity) {
         const totEl = document.getElementById('hud-time-total');
@@ -1578,11 +1581,8 @@ function toggleCairoRadio() {
     updateCairoRadioUI(false);
     showToast('تم إيقاف إذاعة القرآن الكريم 📻');
   } else {
-    // إيقاف المصحف إن كان يعمل
-    if (STATE.quranAudio && !STATE.quranAudio.paused) {
-      STATE.quranAudio.pause();
-      updateHudPlayBtn(false);
-    }
+    // إيقاف المصحف والأذان وأي فيديو قبل تشغيل الإذاعة.
+    pauseCompetingMedia('main');
 
     cairoRadioFallbackIndex = 0;
     STATE.isCairoRadioPlaying = true;
@@ -1770,7 +1770,17 @@ function updateReferencePlayerDetails(track) {
   const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value||'';};
   put('reference-track-title',track.title||'تلاوة مباركة');
   put('reference-track-reciter',track.reciter||track.sheikh||'إذاعة القرآن الكريم');
-  put('reference-track-source',track.category==='radio'?'إذاعة القرآن الكريم من القاهرة':(track.sourceTag||'المجلس'));
+  const sourceEl=document.getElementById('reference-track-source');
+  if(sourceEl){
+    sourceEl.textContent=track.category==='radio'?'إذاعة القرآن الكريم من القاهرة':(track.sourceTag||'المجلس');
+    if(track.credit&&track.credit.url){
+      const creditLink=document.createElement('a');
+      creditLink.href=track.credit.url;creditLink.target='_blank';creditLink.rel='noopener noreferrer';
+      creditLink.textContent=track.credit.text||'مصدر التلاوة';
+      creditLink.style.cssText='color:inherit;text-decoration:underline;margin-inline-start:6px;';
+      sourceEl.append(' · ',creditLink);
+    }
+  }
   put('reference-track-duration',track.versionTag||track.duration||'تسجيل صوتي');
   const avatar=document.getElementById('reference-player-avatar');
   if(avatar) avatar.src=track.avatar||getSheikhAvatarImage(track.reciter||track.sheikh||'المجلس',!!track.lyricsQuote);
@@ -1969,15 +1979,42 @@ function showReferenceTadabbur() {
   showToast(track&&track.title?'استمع بتدبر وخشوع، وراجع معنى الآيات من المصحف':'افتح تلاوة للاستماع والتدبر');
 }
 
+function pauseCompetingMedia(except) {
+  if (except !== 'quran' && STATE.quranAudio && !STATE.quranAudio.paused) { STATE.quranAudio.pause(); updateHudPlayBtn(false); }
+  if (except !== 'main' && STATE.globalAudio && !STATE.globalAudio.paused) {
+    STATE.globalAudio.pause(); STATE.isGlobalPlaying = false;
+    if (STATE.isCairoRadioPlaying) { STATE.isCairoRadioPlaying = false; updateCairoRadioUI(false); }
+    updateModernPlayBtn(false);
+  }
+  if (except !== 'adhan' && STATE.adhanAudio && !STATE.adhanAudio.paused) { STATE.adhanAudio.pause(); STATE.isAdhanActive = false; }
+  if (window.speechSynthesis && window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+  const embedded = document.getElementById('council-youtube-audio-overlay');
+  if (embedded && except !== 'video') embedded.remove();
+}
+
+async function playWay2QuranAudio(track) {
+  if (!track || !track.way2quran) return;
+  try {
+    showToast('جاري تجهيز التلاوة داخل المجلس…');
+    pauseCompetingMedia('main');
+    const cfg = track.way2quran;
+    const endpoint = 'https://way2quran.com/api/public/v1/audio/' + encodeURIComponent(cfg.reciterSlug) + '/' + encodeURIComponent(cfg.recitationSlug) + '/' + encodeURIComponent(cfg.surah);
+    const response = await fetch(endpoint, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    const payload = await response.json();
+    if (!response.ok || payload.status !== 'success' || !payload.data || !payload.data.url) throw new Error(payload.message || 'Audio source unavailable');
+    playModernTrack({ ...track, url: payload.data.url, credit: payload.data.credit || null, sourceTag: payload.data.credit && payload.data.credit.text ? payload.data.credit.text : 'Way2Quran' });
+  } catch (error) {
+    console.warn('Way2Quran audio resolution failed:', error);
+    showToast('تعذر جلب رابط التلاوة الآن. جرّب مرة أخرى بعد قليل.');
+  }
+}
+
 function playModernTrack(track) {
   if (!track || !track.url) return;
   if (!STATE.globalAudio) initAudioElements();
 
-  // إيقاف صوت المصحف إذا كان قيد التشغيل
-  if (STATE.quranAudio && !STATE.quranAudio.paused) {
-    STATE.quranAudio.pause();
-    updateHudPlayBtn(false);
-  }
+  // إيقاف أي مصدر آخر قبل تشغيل التسجيل الحالي.
+  pauseCompetingMedia('main');
 
   // إيقاف بث إذاعة القاهرة إذا لم يكن المسار هو الإذاعة
   if (track.category !== 'radio' && track.id !== 'cairo_live_stream') {
@@ -2552,17 +2589,21 @@ function playYouTubeAudioItem(track) {
     showToast('رابط YouTube غير صالح لهذا التسجيل.');
     return;
   }
-  const old = document.getElementById('council-youtube-audio-overlay');
+  pauseCompetingMedia('video');
+   const old = document.getElementById('council-youtube-audio-overlay');
   if (old) old.remove();
   const overlay = document.createElement('div');
   overlay.id = 'council-youtube-audio-overlay';
   overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl;';
-  overlay.innerHTML = '<div style="width:min(100%,560px);background:#171611;border:1px solid #b99a42;border-radius:18px;padding:14px;color:#f6df91;box-shadow:0 12px 50px #000;">' +
-    '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;"><strong style="font-size:16px;line-height:1.6;">'+String(track.title||'ابتهال نادر').replace(/[<>]/g,'')+'</strong><button id="council-youtube-close" style="background:transparent;border:1px solid #b99a42;color:#f6df91;border-radius:50%;width:38px;height:38px;font-size:22px;">×</button></div>' +
-    '<div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;background:#000;"><iframe title="تشغيل تسجيل قرآني أرشيفي" src="https://www.youtube-nocookie.com/embed/'+track.youtubeId+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>' +
-    '<p style="color:#c9c1a8;font-size:12px;margin:10px 2px 0;">يتم تشغيل التسجيل من مصدره على YouTube داخل المجلس.</p></div>';
+  const audioButton = track.way2quran ? '<button id="council-video-audio-only" type="button" style="width:100%;margin-top:12px;padding:13px;border:1px solid #b99a42;border-radius:12px;background:linear-gradient(135deg,#d8b84f,#a98525);color:#171611;font-weight:800;font-size:14px;">🎧 استمع صوت فقط داخل المجلس</button>' : '';
+  overlay.innerHTML = '<div style="width:min(100%,560px);background:#171611;border:1px solid #b99a42;border-radius:20px;padding:15px;color:#f6df91;box-shadow:0 18px 60px #000;">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;"><div><small style="display:block;color:#cbb66d;margin-bottom:4px;">المجلس • مشغل التلاوات المرئية</small><strong style="font-size:16px;line-height:1.6;">'+String(track.title||'تلاوة قرآنية').replace(/[<>]/g,'')+'</strong></div><button id="council-youtube-close" aria-label="إغلاق" style="background:#211f18;border:1px solid #b99a42;color:#f6df91;border-radius:50%;width:42px;height:42px;font-size:22px;flex-shrink:0;">×</button></div>' +
+    '<div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:14px;background:#000;box-shadow:0 8px 24px #0008;"><iframe title="مشغل التلاوة المرئية داخل المجلس" src="https://www.youtube-nocookie.com/embed/'+track.youtubeId+'?autoplay=1&rel=0&playsinline=1&modestbranding=1&controls=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>' +
+    audioButton + '<p style="color:#c9c1a8;font-size:11px;line-height:1.7;margin:10px 2px 0;">الفيديو يعمل داخل نافذة المجلس، وقد تظهر علامة المصدر التي يفرضها مزوّد الفيديو.</p></div>';
   document.body.appendChild(overlay);
   document.getElementById('council-youtube-close').onclick = () => overlay.remove();
+   const audioOnlyButton=document.getElementById('council-video-audio-only');
+   if(audioOnlyButton)audioOnlyButton.onclick=()=>{overlay.remove();playWay2QuranAudio(track);};
   overlay.addEventListener('click', event => { if (event.target === overlay) overlay.remove(); });
 }
 function playArchiveSourceItem(track) {
@@ -2585,6 +2626,7 @@ function playAudioItem(itemId) {
  const track=allItems.find(t=>t.id===itemId);
  if(!track)return;
  if(track.youtubeId){playYouTubeAudioItem(track);return;}
+ if(track.way2quran){playWay2QuranAudio(track);return;}
  if(track.externalUrl){playArchiveSourceItem(track);return;}
  if(STATE.modernPlayer.track&&STATE.modernPlayer.track.id===itemId&&STATE.globalAudio&&STATE.globalAudio.src){toggleModernPlayPause();}
  else{playModernTrack(track);}
