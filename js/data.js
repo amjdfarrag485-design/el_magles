@@ -1236,7 +1236,7 @@ const RARE_RECITATIONS_DATA = [
     title: "50 تسجيلًا نادرًا بجودة عالية – حفلات قرآنية",
     reciter: "الشيخ مصطفى إسماعيل",
     desc: "مجموعة أرشيفية من 50 تسجيلًا؛ صفحة المصدر تتيح فتح قائمة الملفات واختيار التسجيل.",
-    externalUrl: "https://archive.org/details/155682",
+    externalUrl: "https://archive.org/details/way2sona_20160405_2121",
     badge: "50 تسجيلًا – أرشيف",
     sourceTag: "شبكة الكعبة / Internet Archive",
     versionTag: "صفحة مصدر أرشيفية",
