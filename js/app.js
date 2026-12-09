@@ -2508,7 +2508,7 @@ function renderRareTrackActions(track, isPlaying) {
  const watchButton = track && track.youtubeId
   ? '<button class="rare-track-video" type="button" aria-label="مشاهدة الفيديو داخل المجلس" onclick="playYouTubeAudioItemById(\''+escapeRareLibraryText(track.id)+'\')">مشاهدة</button>'
   : '';
- return watchButton + '<button class="rare-track-play" type="button" aria-label="تشغيل التسجيل صوتيًا داخل المجلس" onclick="playAudioItem(\''+escapeRareLibraryText(track.id)+'\')">'+(isPlaying?'Ⅱ':'▶')+'</button>';
+ return '<span class="rare-track-actions">' + watchButton + '<button class="rare-track-play" type="button" aria-label="تشغيل التسجيل صوتيًا داخل المجلس" onclick="playAudioItem(\''+escapeRareLibraryText(track.id)+'\')">'+(isPlaying?'Ⅱ':'▶')+'</button></span>';
 }
 function playYouTubeAudioItemById(trackId) {
  const track = getAllAudioItems().find(item => item.id === trackId);
