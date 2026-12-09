@@ -2504,6 +2504,18 @@ function filterRareAndIbtehalat(cat){
  const x=getRareLibraryItems().find(i=>i.category===cat||normalizeRareLibraryName(i.reciter).includes(normalizeRareLibraryName(cat)));
  if(x)openRareLibraryReciter(normalizeRareLibraryName(x.reciter));else openRareLibraryHome();
 }
+function renderRareTrackActions(track, isPlaying) {
+ const watchButton = track && track.youtubeId
+  ? '<button class="rare-track-video" type="button" aria-label="مشاهدة الفيديو داخل المجلس" onclick="playYouTubeAudioItemById(\''+escapeRareLibraryText(track.id)+'\')">مشاهدة</button>'
+  : '';
+ return watchButton + '<button class="rare-track-play" type="button" aria-label="تشغيل التسجيل صوتيًا داخل المجلس" onclick="playAudioItem(\''+escapeRareLibraryText(track.id)+'\')">'+(isPlaying?'Ⅱ':'▶')+'</button>';
+}
+function playYouTubeAudioItemById(trackId) {
+ const track = getAllAudioItems().find(item => item.id === trackId);
+ if (!track || !track.youtubeId) { showToast('الفيديو غير متاح لهذا التسجيل.'); return; }
+ playYouTubeAudioItem(track);
+}
+
 function renderRareLibrary(){
  const page=document.getElementById('page-rare-ibtehalat');if(!page)return;
  let root=document.getElementById('rare-library-app');if(!root){root=document.createElement('div');root.id='rare-library-app';page.appendChild(root);}
@@ -2533,7 +2545,7 @@ function renderRareLibrary(){
    const playing=STATE.modernPlayer.track&&STATE.modernPlayer.track.id===x.id&&STATE.isGlobalPlaying;
    const avatar=escapeRareLibraryText(getSheikhAvatarImage(x.reciter,false));
    const fallback=escapeRareLibraryText(getSheikhAvatarSvg(x.reciter,false));
-   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(x.reciter)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(x.reciter)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+escapeRareLibraryText(x.duration||'المدة غير محددة')+'</small></div></div><button class="rare-track-play" aria-label="'+'تشغيل التسجيل داخل المجلس'+'" onclick="playAudioItem(\''+escapeRareLibraryText(x.id)+'\')">'+(playing?'Ⅱ':'▶')+'</button></article>';
+   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(x.reciter)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(x.reciter)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+escapeRareLibraryText(x.duration||'المدة غير محددة')+'</small></div></div>'+renderRareTrackActions(x,playing)+'</article>';
   }).join('')+'</div>';
   if(!list.length)body='<div class="rare-library-empty">لا توجد تسجيلات مطابقة للبحث.</div>';
  }else if(rareLibraryState.view==='sheikhs'){
@@ -2560,7 +2572,7 @@ function renderRareLibrary(){
   const fallback=escapeRareLibraryText(getSheikhAvatarSvg(selected.name,false));
   body='<div class="rare-library-tracks">'+list.map(x=>{
    const playing=STATE.modernPlayer.track&&STATE.modernPlayer.track.id===x.id&&STATE.isGlobalPlaying;
-   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(selected.name)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(selected.name)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+escapeRareLibraryText(x.duration||'المدة غير محددة')+'</small></div></div><button class="rare-track-play" aria-label="'+'تشغيل التسجيل داخل المجلس'+'" onclick="playAudioItem(\''+escapeRareLibraryText(x.id)+'\')">'+(playing?'Ⅱ':'▶')+'</button></article>';
+   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(selected.name)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(selected.name)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+escapeRareLibraryText(x.duration||'المدة غير محددة')+'</small></div></div>'+renderRareTrackActions(x,playing)+'</article>';
   }).join('')+'</div>';
   if(!list.length)body='<div class="rare-library-empty">لا توجد تسجيلات متاحة لهذا الشيخ.</div>';
   }
