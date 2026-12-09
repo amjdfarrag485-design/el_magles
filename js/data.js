@@ -1283,7 +1283,9 @@ const RARE_RECITATIONS_DATA = [
     desc: "تسجيل من سهرات الإذاعة المصرية في رمضان 1954، يتضمن مقاطع من سور الحجرات والنازعات والطارق والفجر. صفحة التسجيل تفتح المصدر للاستماع.",
     badge: "تسجيل إذاعي 1954",
     sourceTag: "تراث عائلة المنشاوي",
-    versionTag: "مصدر خارجي"
+    versionTag: "مصدر خارجي"    youtubeId: "Z53_oqcR-jY",
+    url: "https://www.youtube.com/watch?v=Z53_oqcR-jY",
+
   },
   {
     id: "rare_sadiq_minshawi_anfaal_tawbah",
@@ -1304,7 +1306,8 @@ const RARE_RECITATIONS_DATA = [
     desc: "تلاوة للشيخ محمود صديق المنشاوي، مدتها 3:08، من شبكة تلاوة.",
     badge: "145 تلاوة",
     sourceTag: "شبكة تلاوة",
-    versionTag: "أرشيف خارجي"
+    versionTag: "أرشيف خارجي"    url: "https://tilawah.net/audios/mhmod-sdyk-almnshaoy-yom-hm-brzon-la-ykhf-aal-llh-mnhm-shaa-42131/download?original=1",
+
   },
   {
     id: "rare_mahmoud_minshawi_alkabbah",
@@ -1325,7 +1328,9 @@ const RARE_RECITATIONS_DATA = [
     desc: "تلاوة مرئية منشورة على قناة الشيخ أحمد كاسب الرسمية، تُشغّل داخل المجلس.",
     badge: "القناة الرسمية",
     sourceTag: "الشيخ أحمد كاسب",
-    versionTag: "تلاوات ومحافل"
+    versionTag: "تلاوات ومحافل"    youtubeId: "Oosw-hW90vk",
+    url: "https://www.youtube.com/watch?v=Oosw-hW90vk",
+
   },
   {
     id: "rare_mohamed_leithi_archive",
@@ -1379,7 +1384,9 @@ const RARE_RECITATIONS_DATA = [
     desc: "تلاوة نادرة من السرادق السنوي بميدان الجيزة أمام مسجد سيدي علي ذو اليدين، مساء 22 أكتوبر 1988.",
     badge: "محفل 1988",
     sourceTag: "شبكة عباقرة التلاوة",
-    versionTag: "تسجيل مرئي"
+    versionTag: "تسجيل مرئي"    youtubeId: "Z3AIBD8iuU0",
+    url: "https://www.youtube.com/watch?v=Z3AIBD8iuU0",
+
   },
 
 ];
