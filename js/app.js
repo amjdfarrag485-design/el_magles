@@ -2482,12 +2482,12 @@ function renderRareLibrary(){
  const group=groups.find(x=>x.id===rareLibraryState.group);
  const track=selected&&selected.items.find(x=>x.id===rareLibraryState.track);
  const q=rareLibraryState.search;
- let heading='مكتبة النوادر والابتهالات',subtitle='اختر الشيخ للاستماع إلى تراثه الصوتي',body='';
+ let heading='مكتبة التلاوات والنوادر والابتهالات',subtitle='تلاوات مختارة وتسجيلات أرشيفية من تراث كبار القراء والمبتهلين',body='';
  const back=rareLibraryState.view==='sheikhs'
   ?'<button class="rare-library-back" onclick="navigateTo(\'home\')" aria-label="العودة للرئيسية">×</button>'
   :'<button class="rare-library-back" onclick="rareLibraryBack()" aria-label="رجوع">‹</button>';
  if(rareLibraryState.view==='all'){
-  heading='مكتبة النوادر والابتهالات';subtitle='تسجيلات نادرة من تراث كبار القراء';
+  heading='مكتبة التلاوات والنوادر والابتهالات';subtitle='تلاوات مختارة، ومحافل إذاعية، وابتهالات من مصادرها المتاحة';
   const list=all.filter(x=>!q||(x.title+' '+x.reciter+' '+(x.desc||'')+' '+(x.badge||'')).toLowerCase().includes(q));
   body='<div class="rare-library-tracks">'+list.map(x=>{
    const playing=STATE.modernPlayer.track&&STATE.modernPlayer.track.id===x.id&&STATE.isGlobalPlaying;
@@ -2512,7 +2512,7 @@ function renderRareLibrary(){
   heading=selected? (rareLibraryState.group==='all'?selected.name:group.title) : (rareLibraryState.reciter||'مكتبة القارئ');
   subtitle='التسجيلات المتاحة لهذا الشيخ فقط';
   if(!selected){
-   body='<div class="rare-library-empty"><strong>مكتبة القارئ قيد التجهيز داخل المجلس</strong><br>مش هنفتح مواقع خارجية أو نعرض روابط مشغّلهاش المجلس. هنضيف هنا ملفات MP3 مباشرة بعد التحقق منها.</div>';
+   body='<div class="rare-library-empty"><strong>مكتبة القارئ قيد التجهيز داخل المجلس</strong><br>لا تتوفر تسجيلات مباشرة لهذا القارئ داخل المجلس حاليًا. يمكن إضافة تسجيلات جديدة بعد التحقق من روابطها ومصدرها.</div>';
   } else {
   const sourceItems=rareLibraryState.group==='all'?selected.items:group.items;
   const list=sourceItems.filter(x=>!q||(x.title+' '+(x.desc||'')+' '+(x.badge||'')).toLowerCase().includes(q));
