@@ -2625,12 +2625,27 @@ function playAudioItem(itemId) {
  const allItems=getAllAudioItems();
  const track=allItems.find(t=>t.id===itemId);
  if(!track)return;
- if(track.youtubeId){playYouTubeAudioItem(track);return;}
+
+ // Prefer an actual in-app audio stream over any video/embed or archive page.
  if(track.way2quran){playWay2QuranAudio(track);return;}
- if(track.externalUrl){playArchiveSourceItem(track);return;}
- if(STATE.modernPlayer.track&&STATE.modernPlayer.track.id===itemId&&STATE.globalAudio&&STATE.globalAudio.src){toggleModernPlayPause();}
- else{playModernTrack(track);}
+
+ const directUrl=String(track.url||'').trim();
+ const lowerUrl=directUrl.toLowerCase();
+ const isDirectAudio =
+   ['.mp3','.m4a','.aac','.ogg','.opus','.wav'].some(ext=>lowerUrl.includes(ext)) ||
+   lowerUrl.includes('/download?original=1') ||
+   lowerUrl.includes('archive.org/download/') ||
+   lowerUrl.includes('cdn.mp3quran.net') ||
+   /server\d+\.mp3quran\.net/.test(lowerUrl);
+ if(directUrl && isDirectAudio && !track.youtubeId){
+   if(STATE.modernPlayer.track&&STATE.modernPlayer.track.id===itemId&&STATE.globalAudio&&STATE.globalAudio.src){toggleModernPlayPause();}
+   else{playModernTrack({...track,url:directUrl});}
+   return;
+ }
+
+ showToast('التسجيل ده لسه ملوش رابط صوت مباشر. بنضيف له مصدر MP3 موثوق.');
 }
+
 function initRareQuranSection(){initRareAndIbtehalatSection();}
 function initIbtehalatSection(){initRareAndIbtehalatSection();}
 function initRareAndIbtehalat(){initRareAndIbtehalatSection();}
