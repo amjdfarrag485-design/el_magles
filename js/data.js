@@ -1136,6 +1136,35 @@ const RARE_RECITATIONS_DATA = [
       versionTag: "MP3 مباشر",
       duration: "03:13"
     },
+
+  // ─── تسجيلات مرئية نادرة من القناة الرسمية للشيخ عبد الباسط ───
+  {
+    id: "rare_basit_shafii_1976_video",
+    category: "basit",
+    title: "القيامة والغاشية والأذان – جامع الإمام الشافعي (1976)",
+    reciter: "الشيخ عبد الباسط عبد الصمد",
+    desc: "تسجيل تاريخي من جامع الإمام الشافعي؛ تشغيل داخل المجلس عبر YouTube من القناة الرسمية.",
+    url: "https://www.youtube.com/watch?v=hyIY5Uk5FmU",
+    youtubeId: "hyIY5Uk5FmU",
+    badge: "تسجيل تاريخي – 1976",
+    sourceTag: "القناة الرسمية على YouTube",
+    versionTag: "فيديو موثق",
+    duration: "غير محدد"
+  },
+  {
+    id: "rare_basit_1956_mosque_video",
+    category: "basit",
+    title: "تلاوة نادرة من عام 1956 – القمر والرحمن وقصار السور",
+    reciter: "الشيخ عبد الباسط عبد الصمد",
+    desc: "تسجيل قديم من أحد المساجد عام 1956، منشور على القناة الرسمية للشيخ.",
+    url: "https://www.youtube.com/watch?v=ykc-eMPiDZo",
+    youtubeId: "ykc-eMPiDZo",
+    badge: "تسجيل نادر – 1956",
+    sourceTag: "القناة الرسمية على YouTube",
+    versionTag: "فيديو موثق",
+    duration: "غير محدد"
+  },
+
 ];
 
 // ═══════════════════════════════════════════════════════════════
