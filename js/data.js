@@ -1232,6 +1232,18 @@ const RARE_RECITATIONS_DATA = [
     duration: "مجموعة تسجيلات"
   },
   {
+    id: "rare_shishaa_radio_227_collection",
+    category: "shishaa",
+    title: "المصحف المجود الإذاعي – 227 تلاوة",
+    reciter: "الشيخ أبو العينين شعيشع",
+    desc: "مجموعة أرشيفية تضم 227 تلاوة مجودة إذاعية؛ افتح صفحة المصدر لاختيار الملف المتاح.",
+    externalUrl: "https://archive.org/details/SHESHAARADIOM3RAJ",
+    badge: "227 تلاوة إذاعية",
+    sourceTag: "Internet Archive",
+    versionTag: "صفحة مصدر أرشيفية",
+    duration: "مجموعة تسجيلات"
+  },
+  {
     id: "rare_mustafa_archive_collection",
     category: "mustafa",
     title: "50 تسجيلًا نادرًا بجودة عالية – حفلات قرآنية",
