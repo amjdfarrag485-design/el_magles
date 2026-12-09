@@ -1556,12 +1556,11 @@ function updateSleepTimerBadges() {
 // 12. إذاعة القرآن الكريم من القاهرة (بث مباشر رسمي وحصري)
 // ═══════════════════════════════════════════════════════════════
 const CAIRO_RADIO_URLS = [
+  // روابط HTTPS فقط؛ متصفحات الهواتف تمنع بث HTTP المختلط داخل التطبيق الآمن.
   "https://stream.radiojar.com/8s5u5tpdtwzuv",
   "https://n08.radiojar.com/8s5u5tpdtwzuv",
   "https://n06.radiojar.com/8s5u5tpdtwzuv",
-  "https://n0c.radiojar.com/8s5u5tpdtwzuv",
-  "http://stream.radiojar.com/8s5u5tpdtwzuv",
-  "http://n08.radiojar.com/8s5u5tpdtwzuv"
+  "https://n0c.radiojar.com/8s5u5tpdtwzuv"
 ];
 let cairoRadioFallbackIndex = 0;
 
