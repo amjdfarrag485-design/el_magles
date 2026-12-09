@@ -1997,7 +1997,7 @@ function playModernTrack(track) {
   }).catch(err => {
     console.warn('Modern audio playback failed:', err, track.url);
     updateModernPlayBtn(false);
-    showToast('تم إخفاء التسجيل لتعذر تشغيله. جرّب مقطعًا آخر.');
+    showToast('تعذر تشغيل التسجيل من هذا الرابط. جرّب تسجيلًا آخر.');
   });
 
   // تحديث وإظهار شريط الصوت النحيف المدمج للأندرويد والآيفون
@@ -2546,6 +2546,10 @@ function renderRareAndIbtehalatList(){renderRareLibrary();}
 function playRareQuranTrack(id){playAudioItem(id);}
 function playIbtehalTrack(id){playAudioItem(id);}
 function playYouTubeAudioItem(track) {
+  if (!track || !/^[A-Za-z0-9_-]{11}$/.test(String(track.youtubeId || ''))) {
+    showToast('رابط YouTube غير صالح لهذا التسجيل.');
+    return;
+  }
   const old = document.getElementById('council-youtube-audio-overlay');
   if (old) old.remove();
   const overlay = document.createElement('div');
