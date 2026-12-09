@@ -1278,10 +1278,9 @@ const RARE_RECITATIONS_DATA = [
   {
     id: "rare_sadiq_minshawi_1954",
     category: "sadiq_minshawi",
-    title: "تسجيل إذاعي نادر – سور الحجرات والنازعات والطارق والفجر (1954)",
+    title: "سهرات إذاعة القرآن – تسجيل 1954",
     reciter: "الشيخ صديق السيد المنشاوي",
     desc: "تسجيل من سهرات الإذاعة المصرية في رمضان 1954، يتضمن مقاطع من سور الحجرات والنازعات والطارق والفجر. صفحة التسجيل تفتح المصدر للاستماع.",
-    externalUrl: "https://www.youtube.com/watch?v=Z53_oqcR-jY",
     badge: "تسجيل إذاعي 1954",
     sourceTag: "تراث عائلة المنشاوي",
     versionTag: "مصدر خارجي"
@@ -1300,10 +1299,9 @@ const RARE_RECITATIONS_DATA = [
   {
     id: "rare_mahmoud_minshawi_archive",
     category: "mahmoud_minshawi",
-    title: "أرشيف النوادر والمحافل – 145 تلاوة",
+    title: "يوم هم بارزون – تلاوة نادرة",
     reciter: "الشيخ محمود صديق المنشاوي",
-    desc: "أرشيف يضم تلاوات ومحافل للشيخ محمود صديق المنشاوي، مع تسجيلات من سوهاج وقنا والأقصر ومساجد ومناسبات مختلفة.",
-    externalUrl: "https://tilawah.net/authors/mhmod-sdyk-almnshaoy",
+    desc: "تلاوة للشيخ محمود صديق المنشاوي، مدتها 3:08، من شبكة تلاوة.",
     badge: "145 تلاوة",
     sourceTag: "شبكة تلاوة",
     versionTag: "أرشيف خارجي"
@@ -1322,10 +1320,9 @@ const RARE_RECITATIONS_DATA = [
   {
     id: "rare_ahmed_kaseb_official",
     category: "ahmed_kaseb",
-    title: "القناة الرسمية – تلاوات ومحافل مختارة",
+    title: "سورة ص – تلاوة مرئية كاملة",
     reciter: "الشيخ أحمد كاسب",
-    desc: "القناة الرسمية للقارئ أحمد كاسب، تضم تلاوات مرتلة ومجودة ومحافل حديثة. أُدرجت كمصدر موثوق، دون وصفها بأنها تسجيلات تاريخية نادرة.",
-    externalUrl: "https://www.youtube.com/@Ahmed.Kaseb9000",
+    desc: "تلاوة مرئية منشورة على قناة الشيخ أحمد كاسب الرسمية، تُشغّل داخل المجلس.",
     badge: "القناة الرسمية",
     sourceTag: "الشيخ أحمد كاسب",
     versionTag: "تلاوات ومحافل"
@@ -1333,10 +1330,10 @@ const RARE_RECITATIONS_DATA = [
   {
     id: "rare_mohamed_leithi_archive",
     category: "mohamed_leithi",
-    title: "أرشيف الحفلات والتلاوات النادرة – الشيخ محمد الليثي",
+    title: "أرشيف الحفلات والتلاوات النادرة – محمد الليثي",
     reciter: "الشيخ محمد الليثي",
-    desc: "مجموعة من الحفلات والتسجيلات الخارجية والتلاوات المجودة للشيخ محمد الليثي، تشمل قوائم متعددة على شبكة الكعبة.",
-    externalUrl: "https://alkabbah.com/scholar/391/mhmd-allyth/recitations",
+    desc: "أرشيف يضم تلاوات نادرة وحفلات مجودة للشيخ محمد الليثي؛ يعرض داخل نافذة المجلس.",
+    externalUrl: "https://alkabbah.com/scholar/2462/mohmd-allythy/recitations",
     badge: "أرشيف حفلات",
     sourceTag: "شبكة الكعبة",
     versionTag: "قوائم تلاوات خارجية"
@@ -1344,10 +1341,10 @@ const RARE_RECITATIONS_DATA = [
   {
     id: "rare_sayed_naqsbandi_quran",
     category: "sayed_naqsbandi",
-    title: "خمس تلاوات قرآنية نادرة",
+    title: "خمس تلاوات قرآنية نادرة – سيد النقشبندي",
     reciter: "الشيخ سيد النقشبندي",
-    desc: "مجموعة من خمسة تسجيلات قرآنية نادرة مصنفة ضمن الحفلات القرآنية؛ افتح المصدر لاختيار التسجيل المتاح.",
-    externalUrl: "https://alkabbah.com/recitations/playlist/154691/tsgylat-tlaoat-nadr-alshykh-syd-alnkshbndy-5-tsgylat-bgod-aaaly-syd-alnkshbnd",
+    desc: "مجموعة أرشيفية من خمسة تسجيلات قرآنية؛ تُعرض داخل نافذة المجلس.",
+    externalUrl: "https://archive.org/embed/way2sona_20160406_1514",
     badge: "5 تلاوات نادرة",
     sourceTag: "شبكة الكعبة",
     versionTag: "أرشيف خارجي"
@@ -1366,9 +1363,9 @@ const RARE_RECITATIONS_DATA = [
   {
     id: "rare_shubayb_archive",
     category: "mohamed_shubayb",
-    title: "18 تسجيلًا نادرًا – حفلات قرآنية",
+    title: "18 تسجيلًا نادرًا – حفلات محمد أحمد شبيب",
     reciter: "الشيخ محمد أحمد شبيب",
-    desc: "مجموعة تسجيلات خارجية للشيخ محمد أحمد شبيب، تتضمن الفاتحة والبقرة والضحى والشرح والإخلاص والقيامة والشمس وغيرها.",
+    desc: "أرشيف يضم 18 تسجيلًا خارجيًا للشيخ محمد أحمد شبيب؛ يعرض داخل نافذة المجلس.",
     externalUrl: "https://alkabbah.com/recitations/media/155823/tsgylat-khargy-ltlaoat-nadr-llkary-alshykh-mhmd-ahmd-shbyb-18-tsgylat-bgod-aaaly-ghyr-mhdd",
     badge: "18 تسجيلًا نادرًا",
     sourceTag: "شبكة الكعبة",
@@ -1377,10 +1374,9 @@ const RARE_RECITATIONS_DATA = [
   {
     id: "rare_shubayb_alimran_1988",
     category: "mohamed_shubayb",
-    title: "سورة آل عمران – سرادق ميدان الجيزة (1988)",
+    title: "آل عمران – سرادق ميدان الجيزة (1988)",
     reciter: "الشيخ محمد أحمد شبيب",
     desc: "تلاوة نادرة من السرادق السنوي بميدان الجيزة أمام مسجد سيدي علي ذو اليدين، مساء 22 أكتوبر 1988.",
-    externalUrl: "https://www.youtube.com/watch?v=Z3AIBD8iuU0",
     badge: "محفل 1988",
     sourceTag: "شبكة عباقرة التلاوة",
     versionTag: "تسجيل مرئي"
