@@ -1216,6 +1216,33 @@ const RARE_RECITATIONS_DATA = [
     duration: "غير محدد"
   },
 
+
+  // ─── مجموعات أرشيفية موثقة لشعيشع ومصطفى إسماعيل (فتح المصدر الخارجي) ───
+  {
+    id: "rare_shishaa_archive_collection",
+    category: "shishaa",
+    title: "حفلات وتلاوات نادرة – مجموعة أرشيفية",
+    reciter: "الشيخ أبو العينين شعيشع",
+    desc: "مجموعة تضم حفلات مجودة وتسجيلات نادرة؛ صفحة المصدر تعرض الملفات المتاحة للاستماع والتحميل.",
+    externalUrl: "https://archive.org/details/aboelenensheashaamahfya",
+    badge: "مجموعة حفلات أرشيفية",
+    sourceTag: "Internet Archive",
+    versionTag: "صفحة مصدر أرشيفية",
+    duration: "مجموعة تسجيلات"
+  },
+  {
+    id: "rare_mustafa_archive_collection",
+    category: "mustafa",
+    title: "50 تسجيلًا نادرًا بجودة عالية – حفلات قرآنية",
+    reciter: "الشيخ مصطفى إسماعيل",
+    desc: "مجموعة أرشيفية من 50 تسجيلًا؛ صفحة المصدر تتيح فتح قائمة الملفات واختيار التسجيل.",
+    externalUrl: "https://archive.org/details/155682",
+    badge: "50 تسجيلًا – أرشيف",
+    sourceTag: "شبكة الكعبة / Internet Archive",
+    versionTag: "صفحة مصدر أرشيفية",
+    duration: "مجموعة تسجيلات"
+  },
+
 ];
 
 // ═══════════════════════════════════════════════════════════════
