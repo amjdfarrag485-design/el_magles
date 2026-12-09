@@ -6,8 +6,8 @@
 .majlis-reader-tools input{flex:1;min-width:160px;padding:11px;border-radius:12px;border:1px solid #625333;background:#0c100d;color:#fff}
 .majlis-reader-tools button{border:1px solid rgba(198,164,92,.45);border-radius:12px;padding:9px 12px;background:#202a20;color:#f3dfaa;font:inherit}
 #majlis-reader-favorites button{margin:4px}
-#reader-verses-container .reader-verse{font-size:var(--majlis-verse-size,1.45rem)}
-#reader-verses-container .reader-verse[hidden]{display:none!important}
+#reader-verses-container .verse{font-size:var(--majlis-verse-size,1.45rem)}
+#reader-verses-container .verse[hidden]{display:none!important}
 #reader-verses-container .majlis-resume-highlight{outline:2px solid #c6a45c;border-radius:12px;background:rgba(198,164,92,.12)}
 #page-reader.majlis-reading-focus .reader-surah-showcase{display:none}
 #page-reader.majlis-reading-focus #reader-verses-container{background:#0c100d;border-radius:18px;padding:12px}
