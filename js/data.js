@@ -2176,6 +2176,81 @@ const IBTEHALAT_DATA = [
     duration: "غير محدد"
   },
 
+
+  // ─── إضافات أرشيفية جديدة من مجموعة كبار المبتهلين (Internet Archive: 2071215) ───
+  {
+    id: "archive_ismail_samkari_rasul",
+    category: "samkari",
+    title: "رسول الله ما ضل عن وحي الإله وما غوى",
+    reciter: "الشيخ إسماعيل السمكري",
+    desc: "ابتهال تراثي من مجموعة تسجيلات كبار المبتهلين في السبعينات والثمانينات",
+    url: "https://archive.org/download/2071215/01%20-%20%D8%B1%D8%B3%D9%88%D9%84%20%D8%A7%D9%84%D9%84%D9%87%20%D9%85%D8%A7%20%D8%B6%D9%84%20%D8%B9%D9%86%20%D9%88%D8%AD%D9%89%20%D8%A7%D9%84%D8%A7%D9%84%D9%87%20%D9%88%D9%85%D8%A7%20%D8%BA%D9%88%D9%89%20_%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%B3%D9%85%D9%83%D8%B1%D9%89%20_%20%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D9%86%D8%A7%D8%AF%D8%B1%20..%20%D8%AD%D8%B5%D8%B1%D9%8A%D9%8B%D8%A7.mp3",
+    badge: "مديح نبوي تراثي",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_tobar_tasbih_ard",
+    category: "tobour",
+    title: "تسبح لك الأرض",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال من أرشيف كبار المبتهلين في السبعينات والثمانينات",
+    url: "https://archive.org/download/2071215/04%20-%20%D8%A5%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20--%20%D9%85.%20%D8%AA%D8%B3%D8%A8%D8%AD%20%D9%84%D9%83%20%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%20--%20%D9%86%D8%B5%D8%B1%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1.mp3",
+    badge: "ابتهال إذاعي",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_ismail_ilaahi_daja",
+    category: "samkari",
+    title: "إلهي جئت في جوف الدجى متضرعًا",
+    reciter: "الشيخ إسماعيل السمكري",
+    desc: "مناجاة تراثية من تسجيلات الإذاعة والمساجد المحفوظة في الأرشيف",
+    url: "https://archive.org/download/2071215/03%20-%20%D8%A5%D9%84%D9%87%D9%89%20%D8%AC%D8%A6%D8%AA%20%D9%81%D9%89%20%D8%AC%D9%88%D9%81%20%D8%A7%D9%84%D8%AF%D8%AC%D9%89%20%D9%85%D8%AA%D8%B6%D8%B1%D8%B9%D8%A7%20_%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%B3%D9%85%D9%83%D8%B1%D9%89%20_%20%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D9%86%D8%A7%D8%AF%D8%B1%20..%20%D8%AD%D8%B5%D8%B1%D9%8A%D9%8B%D8%A7.mp3",
+    badge: "مناجاة",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_bahtimi_nabiyan",
+    category: "bahtimi",
+    title: "يا نبيًا سمت بك العلياء",
+    reciter: "الشيخ كامل يوسف البهتيمي",
+    desc: "مديح نبوي من التسجيلات التراثية المحفوظة على Internet Archive",
+    url: "https://archive.org/download/2071215/%D9%8A%D8%A7%20%D9%86%D8%A8%D9%8A%D8%A7%20%D8%B3%D9%85%D8%AA%20%D8%A8%D9%83%20%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7%D8%A1%20-%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%83%D8%A7%D9%85%D9%84%20%D9%8A%D9%88%D8%B3%D9%81%20%D8%A7%D9%84%D8%A8%D9%87%D8%AA%D9%8A%D9%85%D9%8A.mp3",
+    badge: "مديح نبوي",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_bahtimi_bushra",
+    category: "bahtimi",
+    title: "بشرى لنا معشر الإسلام",
+    reciter: "الشيخ كامل يوسف البهتيمي",
+    desc: "ابتهال تراثي من مجموعة كبار المبتهلين",
+    url: "https://archive.org/download/2071215/%D8%A8%D8%B4%D8%B1%D9%89%20%D9%84%D9%86%D8%A7%20%D9%85%D8%B9%D8%B4%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%20-%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%83%D8%A7%D9%85%D9%84%20%D9%8A%D9%88%D8%B3%D9%81%20%D8%A7%D9%84%D8%A8%D9%87%D8%AA%D9%8A%D9%85%D9%8A.mp3",
+    badge: "ابتهال تراثي",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_hassan_qassem_rahman",
+    category: "hassan_qassem",
+    title: "إلى الرحمن تبتهل القلوب",
+    reciter: "الشيخ حسن قاسم",
+    desc: "ابتهال تراثي من تسجيلات كبار المبتهلين في السبعينات والثمانينات",
+    url: "https://archive.org/download/2071215/24%20-%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A7%D9%86%20%D8%AA%D8%A8%D8%AA%D9%87%D9%84%20%D8%A7%D9%84%D9%82%D9%84%D9%88%D8%A8%20--%20%D8%AD%D8%B3%D9%86%20%D9%82%D8%A7%D8%B3%D9%85.mp3",
+    badge: "نفحات تراثية",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+
 ];
 
 // ═══════════════════════════════════════════════════════════════
