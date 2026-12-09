@@ -16,9 +16,9 @@
 // 1. أسماء التخزين المؤقت (Cache Names)
 // ═══════════════════════════════════════════════════
 
-const CACHE_NAME = 'el-magles-v101';
-const STATIC_CACHE = 'el-magles-static-v101';
-const DYNAMIC_CACHE = 'el-magles-dynamic-v101';
+const CACHE_NAME = 'el-magles-v102';
+const STATIC_CACHE = 'el-magles-static-v102';
+const DYNAMIC_CACHE = 'el-magles-dynamic-v102';
 
 // ═══════════════════════════════════════════════════
 // 2. الملفات الثابتة المطلوب تخزينها عند التثبيت
@@ -87,7 +87,8 @@ self.addEventListener('install', (event) => {
       const response = await fetch(font);
       if (response.ok) await fontCache.put(font, response);
     }));
-    // لا نفعّل الإصدار الجديد حتى يختار المستخدم «تحديث الآن».
+    // تفعيل الإصدار الجديد تلقائياً بعد اكتمال تجهيز الملفات حتى لا تظل النسخة القديمة عالقة.
+    await self.skipWaiting();
   })());
 });
 
