@@ -917,7 +917,9 @@ async function loadSurah(surahNumber) {
       throw new Error('Fallback needed');
     }
   } catch (err) {
-    fallbackLoadSurahVerses(surahNumber);
+    // انتظر اكتمال المصدر الاحتياطي قبل إعلان انتهاء تحميل السورة؛
+    // هذا ضروري لاستعادة موضع القراءة والمفضلة بدقة.
+    await fallbackLoadSurahVerses(surahNumber);
   }
 
   // تحميل الصوت بنظام الترقيم الثلاثي (001.mp3 إلى 114.mp3)
