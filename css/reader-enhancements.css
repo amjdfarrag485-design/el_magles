@@ -12,3 +12,15 @@
 #page-reader.majlis-reading-focus .reader-surah-showcase{display:none}
 #page-reader.majlis-reading-focus #reader-verses-container{background:#0c100d;border-radius:18px;padding:12px}
 @media(max-width:480px){.majlis-reader-tools{padding:11px}.majlis-reader-tools button{padding:8px 10px}}
+
+/* زر حفظ الآية في المفضلة */
+#reader-verses-container .majlis-verse-favorite{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:32px;min-height:32px;margin-inline-start:8px;padding:2px 7px;
+  border:1px solid rgba(198,164,92,.45);border-radius:10px;
+  background:rgba(18,24,18,.88);color:#d7bd7b;font:inherit;font-size:1rem;
+  line-height:1;cursor:pointer;vertical-align:middle;
+}
+#reader-verses-container .majlis-verse-favorite:focus-visible{
+  outline:2px solid #d7bd7b;outline-offset:2px;
+}
