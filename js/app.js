@@ -350,61 +350,111 @@ function onQuranAudioLoadedMetadata() {
 // ═══════════════════════════════════════════════════════════════
 // 6. مواقيت الصلاة والعد التنازلي في صدارة الصفحة الرئيسية
 // ═══════════════════════════════════════════════════════════════
+// رقم الطلب يمنع استجابة القاهرة القديمة من استبدال نتيجة الموقع الأدق.
+let prayerFetchSequence = 0;
+
 async function initPrayerSystem() {
   updateHomeDates();
 
-  // تحديد موقع المستخدم بدقة، مع الإسكندرية كبديل عند رفض الإذن أو تعذر GPS
   const heroLoc = document.getElementById('hero-location-text');
   const fullLoc = document.getElementById('full-prayer-location');
-  if (heroLoc) heroLoc.textContent = 'جارٍ تحديد موقعك...';
-  if (fullLoc) fullLoc.textContent = 'جارٍ تحديد موقعك...';
+  if (heroLoc) heroLoc.textContent = 'القاهرة، مصر (افتراضي)';
+  if (fullLoc) fullLoc.textContent = 'القاهرة، مصر (افتراضي)';
 
-  const useAlexandriaFallback = () => fetchPrayerTimings(31.2001, 29.9187, 'الإسكندرية، مصر');
+  // اعرض مواقيت القاهرة فورًا؛ لا نعلّق الواجهة انتظارًا لإذن GPS.
+  fetchPrayerTimings(30.0444, 31.2357, 'القاهرة، مصر');
+
+  // إذا سمح المستخدم بالموقع، حدّث المواقيت إلى إحداثياته الفعلية.
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(
       (pos) => fetchPrayerTimings(pos.coords.latitude, pos.coords.longitude, 'موقعك الحالي'),
-      () => useAlexandriaFallback(),
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      (error) => console.info('Using Cairo prayer-time fallback:', error && error.code),
+      { enableHighAccuracy: false, timeout: 7000, maximumAge: 600000 }
     );
-  } else {
-    useAlexandriaFallback();
   }
 }
 
 async function fetchPrayerTimings(lat, lng, fallbackLocation = null) {
+  const requestId = ++prayerFetchSequence;
+  const today = new Date();
+  const dateStr = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
+  const cacheKey = `majlis_prayer_times_${dateStr}_${lat.toFixed(2)}_${lng.toFixed(2)}`;
+  const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lng}&method=5`;
+
   try {
-    const today = new Date();
-    const dateStr = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
-    const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lng}&method=5`;
-
-    const res = await fetch(url);
-    const data = await res.json();
-
-    if (data.code === 200 && data.data) {
-      STATE.prayerTimes = data.data.timings;
-
-      const locText = fallbackLocation || data.data.meta.timezone;
-      const heroLoc = document.getElementById('hero-location-text');
-      if (heroLoc) heroLoc.textContent = locText;
-      const fullLoc = document.getElementById('full-prayer-location');
-      if (fullLoc) fullLoc.textContent = locText;
-
-      if (data.data.date && data.data.date.hijri) {
-        const h = data.data.date.hijri;
-        const hijriStr = `${h.day} ${h.month.ar} ${h.year} هـ`;
-        const heroHijri = document.getElementById('home-hijri-date');
-        if (heroHijri) heroHijri.textContent = hijriStr;
-        const fullDate = document.getElementById('full-prayer-date');
-        if (fullDate) fullDate.textContent = `${hijriStr} | ${data.data.date.gregorian.day} ${data.data.date.gregorian.month.en} ${data.data.date.gregorian.year}`;
-      }
-
-      renderHeroPrayers(data.data.timings);
-      renderFullPrayersPage(data.data.timings);
-      startPrayerCountdownLoop();
-      updateAdhanMasterUI();
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    let res;
+    try {
+      res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+    } finally {
+      clearTimeout(timeoutId);
     }
+    if (!res.ok) throw new Error(`Prayer API HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.code !== 200 || !data.data || !data.data.timings) {
+      throw new Error('Prayer API returned an invalid payload');
+    }
+    if (requestId !== prayerFetchSequence) return;
+
+    const payload = data.data;
+    const timings = payload.timings;
+    STATE.prayerTimes = timings;
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify({
+        timings,
+        date: payload.date || null,
+        location: fallbackLocation || (payload.meta && payload.meta.timezone) || 'موقعك الحالي'
+      }));
+    } catch (storageError) {
+      console.info('Prayer times cache unavailable:', storageError);
+    }
+
+    const locText = fallbackLocation || (payload.meta && payload.meta.timezone) || 'موقعك الحالي';
+    const heroLoc = document.getElementById('hero-location-text');
+    if (heroLoc) heroLoc.textContent = locText;
+    const fullLoc = document.getElementById('full-prayer-location');
+    if (fullLoc) fullLoc.textContent = locText;
+
+    if (payload.date && payload.date.hijri) {
+      const h = payload.date.hijri;
+      const hijriStr = `${h.day} ${h.month.ar} ${h.year} هـ`;
+      const heroHijri = document.getElementById('home-hijri-date');
+      if (heroHijri) heroHijri.textContent = hijriStr;
+      const fullDate = document.getElementById('full-prayer-date');
+      if (fullDate) fullDate.textContent = `${hijriStr} | ${payload.date.gregorian.day} ${payload.date.gregorian.month.en} ${payload.date.gregorian.year}`;
+    }
+
+    renderHeroPrayers(timings);
+    renderFullPrayersPage(timings);
+    startPrayerCountdownLoop();
+    updateAdhanMasterUI();
   } catch (error) {
+    if (requestId !== prayerFetchSequence) return;
     console.warn('Error fetching prayer times:', error);
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (cached && cached.timings) {
+        STATE.prayerTimes = cached.timings;
+        const label = `${cached.location || fallbackLocation || 'القاهرة، مصر'} (آخر تحديث اليوم)`;
+        const heroLoc = document.getElementById('hero-location-text');
+        if (heroLoc) heroLoc.textContent = label;
+        const fullLoc = document.getElementById('full-prayer-location');
+        if (fullLoc) fullLoc.textContent = label;
+        renderHeroPrayers(cached.timings);
+        renderFullPrayersPage(cached.timings);
+        startPrayerCountdownLoop();
+        updateAdhanMasterUI();
+        return;
+      }
+    } catch (cacheError) {
+      console.info('No cached prayer times available:', cacheError);
+    }
+    const message = 'تعذر تحميل المواقيت — تحقق من الاتصال';
+    const heroLoc = document.getElementById('hero-location-text');
+    if (heroLoc) heroLoc.textContent = message;
+    const fullLoc = document.getElementById('full-prayer-location');
+    if (fullLoc) fullLoc.textContent = message;
   }
 }
 
