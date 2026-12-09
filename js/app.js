@@ -2496,7 +2496,7 @@ function renderRareLibrary(){
    const playing=STATE.modernPlayer.track&&STATE.modernPlayer.track.id===x.id&&STATE.isGlobalPlaying;
    const avatar=escapeRareLibraryText(getSheikhAvatarImage(x.reciter,false));
    const fallback=escapeRareLibraryText(getSheikhAvatarSvg(x.reciter,false));
-   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(x.reciter)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(x.reciter)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+escapeRareLibraryText(x.duration||'المدة غير محددة')+'</small></div></div><button class="rare-track-play" aria-label="'+(x.externalUrl?'فتح المصدر الخارجي':'تشغيل التسجيل')+'" onclick="playAudioItem(\''+escapeRareLibraryText(x.id)+'\')">'+(x.externalUrl?'↗':(playing?'Ⅱ':'▶'))+'</button></article>';
+   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(x.reciter)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(x.reciter)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+escapeRareLibraryText(x.duration||'المدة غير محددة')+'</small></div></div><button class="rare-track-play" aria-label="'+'تشغيل التسجيل داخل المجلس'+'" onclick="playAudioItem(\''+escapeRareLibraryText(x.id)+'\')">'+(playing?'Ⅱ':'▶')+'</button></article>';
   }).join('')+'</div>';
   if(!list.length)body='<div class="rare-library-empty">لا توجد تسجيلات مطابقة للبحث.</div>';
  }else if(rareLibraryState.view==='sheikhs'){
@@ -2523,7 +2523,7 @@ function renderRareLibrary(){
   const fallback=escapeRareLibraryText(getSheikhAvatarSvg(selected.name,false));
   body='<div class="rare-library-tracks">'+list.map(x=>{
    const playing=STATE.modernPlayer.track&&STATE.modernPlayer.track.id===x.id&&STATE.isGlobalPlaying;
-   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(selected.name)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(selected.name)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+escapeRareLibraryText(x.duration||'المدة غير محددة')+'</small></div></div><button class="rare-track-play" aria-label="'+(x.externalUrl?'فتح المصدر الخارجي':'تشغيل التسجيل')+'" onclick="playAudioItem(\''+escapeRareLibraryText(x.id)+'\')">'+(x.externalUrl?'↗':(playing?'Ⅱ':'▶'))+'</button></article>';
+   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(selected.name)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(selected.name)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+escapeRareLibraryText(x.duration||'المدة غير محددة')+'</small></div></div><button class="rare-track-play" aria-label="'+'تشغيل التسجيل داخل المجلس'+'" onclick="playAudioItem(\''+escapeRareLibraryText(x.id)+'\')">'+(playing?'Ⅱ':'▶')+'</button></article>';
   }).join('')+'</div>';
   if(!list.length)body='<div class="rare-library-empty">لا توجد تسجيلات متاحة لهذا الشيخ.</div>';
   }
@@ -2565,12 +2565,27 @@ function playYouTubeAudioItem(track) {
   document.getElementById('council-youtube-close').onclick = () => overlay.remove();
   overlay.addEventListener('click', event => { if (event.target === overlay) overlay.remove(); });
 }
+function playArchiveSourceItem(track) {
+ if(!track || !track.externalUrl){showToast('مصدر التسجيل غير متاح');return;}
+ const old=document.getElementById('council-youtube-audio-overlay');if(old)old.remove();
+ const overlay=document.createElement('div');
+ overlay.id='council-youtube-audio-overlay';
+ overlay.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;padding:12px;direction:rtl;';
+ const safeTitle=String(track.title||'تسجيل أرشيفي').replace(/[<>]/g,'');
+ overlay.innerHTML='<div style="width:min(100%,760px);height:min(88vh,850px);display:flex;flex-direction:column;background:#171611;border:1px solid #b99a42;border-radius:18px;padding:12px;color:#f6df91;box-shadow:0 12px 50px #000;">'+
+ '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-shrink:0;"><strong style="font-size:15px;line-height:1.6;">'+safeTitle+'</strong><button id="council-youtube-close" style="background:transparent;border:1px solid #b99a42;color:#f6df91;border-radius:50%;width:38px;height:38px;font-size:22px;flex-shrink:0;">×</button></div>'+
+ '<iframe title="مصدر التسجيل الصوتي" src="'+String(track.externalUrl).replace(/"/g,'&quot;')+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;flex:1;min-height:0;border:0;border-radius:12px;background:#000;"></iframe>'+
+ '<p style="color:#c9c1a8;font-size:11px;margin:8px 2px 0;flex-shrink:0;">المصدر يعرض داخل المجلس. إذا منع الموقع التضمين، قد لا يعمل هذا التسجيل من داخل التطبيق.</p></div>';
+ document.body.appendChild(overlay);
+ document.getElementById('council-youtube-close').onclick=()=>overlay.remove();
+ overlay.addEventListener('click',event=>{if(event.target===overlay)overlay.remove();});
+}
 function playAudioItem(itemId) {
  const allItems=getAllAudioItems();
  const track=allItems.find(t=>t.id===itemId);
  if(!track)return;
  if(track.youtubeId){playYouTubeAudioItem(track);return;}
- if(track.externalUrl){window.open(track.externalUrl,'_blank','noopener,noreferrer');showToast('تم فتح مصدر التسجيل الخارجي');return;}
+ if(track.externalUrl){playArchiveSourceItem(track);return;}
  if(STATE.modernPlayer.track&&STATE.modernPlayer.track.id===itemId&&STATE.globalAudio&&STATE.globalAudio.src){toggleModernPlayPause();}
  else{playModernTrack(track);}
 }
