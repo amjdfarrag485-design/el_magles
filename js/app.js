@@ -1670,6 +1670,9 @@ const SHEIKH_PORTRAITS = [
   { keys: ['محمد عمران','محمد أحمد عمران'], url: 'https://mediaaws-live.almasryalyoum.com/AMAYLivePictures/portalimages/news/original/2023/04/10/2078766_0.jpeg' },
   { keys: ['أبو العينين شعيشع','ابو العينين شعيشع'], url: 'https://www.vetogate.com/Upload/libfiles/550/1/995.jpg' },
   { keys: ['محمد أيوب','محمد ايوب'], url: 'https://mediaaws-live.almasryalyoum.com/AMAYLivePictures/portalimages/news/original/2016/04/16/448289_0.jpeg' },
+{ keys: ['أحمد كاسب','احمد كاسب'], url: 'https://media.way2quran.com/imgs/ahmed-kaseb.jpg?v=1780521102318' },
+  { keys: ['محمد الليثي','محمد الليثى'], url: 'https://www.alwafd.news/Upload/libfiles/359/8/455.jpg' },
+  { keys: ['محمد أحمد شبيب','محمد احمد شبيب','محمد شبيب'], url: 'https://i1.sndcdn.com/artworks-000348983526-9g44mw-t500x500.jpg' },
 
   { keys: ['السيد متولي','السيد متولي عبد العال'], url: 'https://gate.ahram.org.eg/Media/News/2024/7/16/2024-638567265781727837-172.jpg' },
   { keys: ['محمد سلامة','محمد سلامه'], url: 'https://i1.sndcdn.com/artworks-000521364414-jkwft2-t500x500.jpg' },
