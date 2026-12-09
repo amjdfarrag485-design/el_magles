@@ -350,61 +350,111 @@ function onQuranAudioLoadedMetadata() {
 // ═══════════════════════════════════════════════════════════════
 // 6. مواقيت الصلاة والعد التنازلي في صدارة الصفحة الرئيسية
 // ═══════════════════════════════════════════════════════════════
+// رقم الطلب يمنع استجابة القاهرة القديمة من استبدال نتيجة الموقع الأدق.
+let prayerFetchSequence = 0;
+
 async function initPrayerSystem() {
   updateHomeDates();
 
-  // تحديد موقع المستخدم بدقة، مع الإسكندرية كبديل عند رفض الإذن أو تعذر GPS
   const heroLoc = document.getElementById('hero-location-text');
   const fullLoc = document.getElementById('full-prayer-location');
-  if (heroLoc) heroLoc.textContent = 'جارٍ تحديد موقعك...';
-  if (fullLoc) fullLoc.textContent = 'جارٍ تحديد موقعك...';
+  if (heroLoc) heroLoc.textContent = 'القاهرة، مصر (افتراضي)';
+  if (fullLoc) fullLoc.textContent = 'القاهرة، مصر (افتراضي)';
 
-  const useAlexandriaFallback = () => fetchPrayerTimings(31.2001, 29.9187, 'الإسكندرية، مصر');
+  // اعرض مواقيت القاهرة فورًا؛ لا نعلّق الواجهة انتظارًا لإذن GPS.
+  fetchPrayerTimings(30.0444, 31.2357, 'القاهرة، مصر');
+
+  // إذا سمح المستخدم بالموقع، حدّث المواقيت إلى إحداثياته الفعلية.
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(
       (pos) => fetchPrayerTimings(pos.coords.latitude, pos.coords.longitude, 'موقعك الحالي'),
-      () => useAlexandriaFallback(),
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      (error) => console.info('Using Cairo prayer-time fallback:', error && error.code),
+      { enableHighAccuracy: false, timeout: 7000, maximumAge: 600000 }
     );
-  } else {
-    useAlexandriaFallback();
   }
 }
 
 async function fetchPrayerTimings(lat, lng, fallbackLocation = null) {
+  const requestId = ++prayerFetchSequence;
+  const today = new Date();
+  const dateStr = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
+  const cacheKey = `majlis_prayer_times_${dateStr}_${lat.toFixed(2)}_${lng.toFixed(2)}`;
+  const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lng}&method=5`;
+
   try {
-    const today = new Date();
-    const dateStr = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
-    const url = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lng}&method=5`;
-
-    const res = await fetch(url);
-    const data = await res.json();
-
-    if (data.code === 200 && data.data) {
-      STATE.prayerTimes = data.data.timings;
-
-      const locText = fallbackLocation || data.data.meta.timezone;
-      const heroLoc = document.getElementById('hero-location-text');
-      if (heroLoc) heroLoc.textContent = locText;
-      const fullLoc = document.getElementById('full-prayer-location');
-      if (fullLoc) fullLoc.textContent = locText;
-
-      if (data.data.date && data.data.date.hijri) {
-        const h = data.data.date.hijri;
-        const hijriStr = `${h.day} ${h.month.ar} ${h.year} هـ`;
-        const heroHijri = document.getElementById('home-hijri-date');
-        if (heroHijri) heroHijri.textContent = hijriStr;
-        const fullDate = document.getElementById('full-prayer-date');
-        if (fullDate) fullDate.textContent = `${hijriStr} | ${data.data.date.gregorian.day} ${data.data.date.gregorian.month.en} ${data.data.date.gregorian.year}`;
-      }
-
-      renderHeroPrayers(data.data.timings);
-      renderFullPrayersPage(data.data.timings);
-      startPrayerCountdownLoop();
-      updateAdhanMasterUI();
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    let res;
+    try {
+      res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+    } finally {
+      clearTimeout(timeoutId);
     }
+    if (!res.ok) throw new Error(`Prayer API HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.code !== 200 || !data.data || !data.data.timings) {
+      throw new Error('Prayer API returned an invalid payload');
+    }
+    if (requestId !== prayerFetchSequence) return;
+
+    const payload = data.data;
+    const timings = payload.timings;
+    STATE.prayerTimes = timings;
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify({
+        timings,
+        date: payload.date || null,
+        location: fallbackLocation || (payload.meta && payload.meta.timezone) || 'موقعك الحالي'
+      }));
+    } catch (storageError) {
+      console.info('Prayer times cache unavailable:', storageError);
+    }
+
+    const locText = fallbackLocation || (payload.meta && payload.meta.timezone) || 'موقعك الحالي';
+    const heroLoc = document.getElementById('hero-location-text');
+    if (heroLoc) heroLoc.textContent = locText;
+    const fullLoc = document.getElementById('full-prayer-location');
+    if (fullLoc) fullLoc.textContent = locText;
+
+    if (payload.date && payload.date.hijri) {
+      const h = payload.date.hijri;
+      const hijriStr = `${h.day} ${h.month.ar} ${h.year} هـ`;
+      const heroHijri = document.getElementById('home-hijri-date');
+      if (heroHijri) heroHijri.textContent = hijriStr;
+      const fullDate = document.getElementById('full-prayer-date');
+      if (fullDate) fullDate.textContent = `${hijriStr} | ${payload.date.gregorian.day} ${payload.date.gregorian.month.en} ${payload.date.gregorian.year}`;
+    }
+
+    renderHeroPrayers(timings);
+    renderFullPrayersPage(timings);
+    startPrayerCountdownLoop();
+    updateAdhanMasterUI();
   } catch (error) {
+    if (requestId !== prayerFetchSequence) return;
     console.warn('Error fetching prayer times:', error);
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (cached && cached.timings) {
+        STATE.prayerTimes = cached.timings;
+        const label = `${cached.location || fallbackLocation || 'القاهرة، مصر'} (آخر تحديث اليوم)`;
+        const heroLoc = document.getElementById('hero-location-text');
+        if (heroLoc) heroLoc.textContent = label;
+        const fullLoc = document.getElementById('full-prayer-location');
+        if (fullLoc) fullLoc.textContent = label;
+        renderHeroPrayers(cached.timings);
+        renderFullPrayersPage(cached.timings);
+        startPrayerCountdownLoop();
+        updateAdhanMasterUI();
+        return;
+      }
+    } catch (cacheError) {
+      console.info('No cached prayer times available:', cacheError);
+    }
+    const message = 'تعذر تحميل المواقيت — تحقق من الاتصال';
+    const heroLoc = document.getElementById('hero-location-text');
+    if (heroLoc) heroLoc.textContent = message;
+    const fullLoc = document.getElementById('full-prayer-location');
+    if (fullLoc) fullLoc.textContent = message;
   }
 }
 
@@ -867,7 +917,9 @@ async function loadSurah(surahNumber) {
       throw new Error('Fallback needed');
     }
   } catch (err) {
-    fallbackLoadSurahVerses(surahNumber);
+    // انتظر اكتمال المصدر الاحتياطي قبل إعلان انتهاء تحميل السورة؛
+    // هذا ضروري لاستعادة موضع القراءة والمفضلة بدقة.
+    await fallbackLoadSurahVerses(surahNumber);
   }
 
   // تحميل الصوت بنظام الترقيم الثلاثي (001.mp3 إلى 114.mp3)
@@ -1504,12 +1556,11 @@ function updateSleepTimerBadges() {
 // 12. إذاعة القرآن الكريم من القاهرة (بث مباشر رسمي وحصري)
 // ═══════════════════════════════════════════════════════════════
 const CAIRO_RADIO_URLS = [
+  // روابط HTTPS فقط؛ متصفحات الهواتف تمنع بث HTTP المختلط داخل التطبيق الآمن.
   "https://stream.radiojar.com/8s5u5tpdtwzuv",
   "https://n08.radiojar.com/8s5u5tpdtwzuv",
   "https://n06.radiojar.com/8s5u5tpdtwzuv",
-  "https://n0c.radiojar.com/8s5u5tpdtwzuv",
-  "http://stream.radiojar.com/8s5u5tpdtwzuv",
-  "http://n08.radiojar.com/8s5u5tpdtwzuv"
+  "https://n0c.radiojar.com/8s5u5tpdtwzuv"
 ];
 let cairoRadioFallbackIndex = 0;
 
@@ -1945,7 +1996,7 @@ function playModernTrack(track) {
   }).catch(err => {
     console.warn('Modern audio playback failed:', err, track.url);
     updateModernPlayBtn(false);
-    showToast('تم إخفاء التسجيل لتعذر تشغيله. جرّب مقطعًا آخر.');
+    showToast('تعذر تشغيل التسجيل من هذا الرابط. جرّب تسجيلًا آخر.');
   });
 
   // تحديث وإظهار شريط الصوت النحيف المدمج للأندرويد والآيفون
@@ -2494,6 +2545,10 @@ function renderRareAndIbtehalatList(){renderRareLibrary();}
 function playRareQuranTrack(id){playAudioItem(id);}
 function playIbtehalTrack(id){playAudioItem(id);}
 function playYouTubeAudioItem(track) {
+  if (!track || !/^[A-Za-z0-9_-]{11}$/.test(String(track.youtubeId || ''))) {
+    showToast('رابط YouTube غير صالح لهذا التسجيل.');
+    return;
+  }
   const old = document.getElementById('council-youtube-audio-overlay');
   if (old) old.remove();
   const overlay = document.createElement('div');
@@ -2501,8 +2556,8 @@ function playYouTubeAudioItem(track) {
   overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl;';
   overlay.innerHTML = '<div style="width:min(100%,560px);background:#171611;border:1px solid #b99a42;border-radius:18px;padding:14px;color:#f6df91;box-shadow:0 12px 50px #000;">' +
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;"><strong style="font-size:16px;line-height:1.6;">'+String(track.title||'ابتهال نادر').replace(/[<>]/g,'')+'</strong><button id="council-youtube-close" style="background:transparent;border:1px solid #b99a42;color:#f6df91;border-radius:50%;width:38px;height:38px;font-size:22px;">×</button></div>' +
-    '<div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;background:#000;"><iframe title="تشغيل ابتهال المنشاوي" src="https://www.youtube-nocookie.com/embed/'+track.youtubeId+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>' +
-    '<p style="color:#c9c1a8;font-size:12px;margin:10px 2px 0;">التشغيل داخل المجلس عبر مشغل YouTube المضمّن.</p></div>';
+    '<div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;background:#000;"><iframe title="تشغيل تسجيل قرآني أرشيفي" src="https://www.youtube-nocookie.com/embed/'+track.youtubeId+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>' +
+    '<p style="color:#c9c1a8;font-size:12px;margin:10px 2px 0;">يتم تشغيل التسجيل من مصدره على YouTube داخل المجلس.</p></div>';
   document.body.appendChild(overlay);
   document.getElementById('council-youtube-close').onclick = () => overlay.remove();
   overlay.addEventListener('click', event => { if (event.target === overlay) overlay.remove(); });

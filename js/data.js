@@ -1136,6 +1136,126 @@ const RARE_RECITATIONS_DATA = [
       versionTag: "MP3 مباشر",
       duration: "03:13"
     },
+
+  // ─── تسجيلات مرئية نادرة من القناة الرسمية للشيخ عبد الباسط ───
+  {
+    id: "rare_basit_shafii_1976_video",
+    category: "basit",
+    title: "القيامة والغاشية والأذان – جامع الإمام الشافعي (1976)",
+    reciter: "الشيخ عبد الباسط عبد الصمد",
+    desc: "تسجيل تاريخي من جامع الإمام الشافعي؛ تشغيل داخل المجلس عبر YouTube من القناة الرسمية.",
+    url: "https://www.youtube.com/watch?v=hyIY5Uk5FmU",
+    youtubeId: "hyIY5Uk5FmU",
+    badge: "تسجيل تاريخي – 1976",
+    sourceTag: "القناة الرسمية على YouTube",
+    versionTag: "فيديو موثق",
+    duration: "غير محدد"
+  },
+  {
+    id: "rare_basit_1956_mosque_video",
+    category: "basit",
+    title: "تلاوة نادرة من عام 1956 – القمر والرحمن وقصار السور",
+    reciter: "الشيخ عبد الباسط عبد الصمد",
+    desc: "تسجيل قديم من أحد المساجد عام 1956، منشور على القناة الرسمية للشيخ.",
+    url: "https://www.youtube.com/watch?v=ykc-eMPiDZo",
+    youtubeId: "ykc-eMPiDZo",
+    badge: "تسجيل نادر – 1956",
+    sourceTag: "القناة الرسمية على YouTube",
+    versionTag: "فيديو موثق",
+    duration: "غير محدد"
+  },
+
+
+  // ─── نوادر المنشاوي من أرشيف الحفلات المصرية على Internet Archive ───
+  {
+    id: "rare_minshawi_shuara_salama_1956",
+    category: "minshawi",
+    title: "الشعراء والفجر – مسجد سلامة الراضي (1956)",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "تسجيل حفلة للشيخ من مسجد سلامة الراضي، كما ورد في فهرس التسجيلات.",
+    url: "https://www.archive.org/download/Menshawy-1/Egypt/Egypt004.mp3",
+    badge: "مسجد سلامة الراضي – 1956",
+    sourceTag: "أرشيف حفلات المنشاوي – Internet Archive",
+    versionTag: "Archive.org",
+    duration: "غير محدد"
+  },
+  {
+    id: "rare_minshawi_nahl_hussein_1969",
+    category: "minshawi",
+    title: "سورة النحل – مسجد الحسين (1969)",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "تسجيل كامل من مسجد الحسين عام 1969 وفق عنوان الفهرس.",
+    url: "https://www.archive.org/download/Menshawy-1/Egypt/Egypt006.mp3",
+    badge: "مسجد الحسين – 1969",
+    sourceTag: "أرشيف حفلات المنشاوي – Internet Archive",
+    versionTag: "Archive.org",
+    duration: "غير محدد"
+  },
+  {
+    id: "rare_minshawi_hashr_asuit",
+    category: "minshawi",
+    title: "الحشر وقصار السور – أسيوط",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "تسجيل أرشيفي مصنف ضمن حفلات الشيخ في أسيوط.",
+    url: "https://www.archive.org/download/Menshawy-1/Egypt/Egypt018.mp3",
+    badge: "تسجيل أسيوط",
+    sourceTag: "أرشيف حفلات المنشاوي – Internet Archive",
+    versionTag: "Archive.org",
+    duration: "غير محدد"
+  },
+  {
+    id: "rare_minshawi_qasas_zamalek_1967",
+    category: "minshawi",
+    title: "القصص والرحمن – صلاة الجمعة بالزمالك (1967)",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "تسجيل من حي الزمالك بالقاهرة خلال صلاة الجمعة عام 1967.",
+    url: "https://www.archive.org/download/Menshawy-1/Egypt/Egypt039.mp3",
+    badge: "الزمالك – 1967",
+    sourceTag: "أرشيف حفلات المنشاوي – Internet Archive",
+    versionTag: "Archive.org",
+    duration: "غير محدد"
+  },
+
+
+
+  // ─── مجموعات أرشيفية موثقة لشعيشع ومصطفى إسماعيل (فتح المصدر الخارجي) ───
+  {
+    id: "rare_shishaa_archive_collection",
+    category: "shishaa",
+    title: "حفلات وتلاوات نادرة – مجموعة أرشيفية",
+    reciter: "الشيخ أبو العينين شعيشع",
+    desc: "مجموعة تضم حفلات مجودة وتسجيلات نادرة؛ صفحة المصدر تعرض الملفات المتاحة للاستماع والتحميل.",
+    externalUrl: "https://archive.org/details/aboelenensheashaamahfya",
+    badge: "مجموعة حفلات أرشيفية",
+    sourceTag: "Internet Archive",
+    versionTag: "صفحة مصدر أرشيفية",
+    duration: "مجموعة تسجيلات"
+  },
+  {
+    id: "rare_shishaa_radio_227_collection",
+    category: "shishaa",
+    title: "المصحف المجود الإذاعي – 227 تلاوة",
+    reciter: "الشيخ أبو العينين شعيشع",
+    desc: "مجموعة أرشيفية تضم 227 تلاوة مجودة إذاعية؛ افتح صفحة المصدر لاختيار الملف المتاح.",
+    externalUrl: "https://archive.org/details/SHESHAARADIOM3RAJ",
+    badge: "227 تلاوة إذاعية",
+    sourceTag: "Internet Archive",
+    versionTag: "صفحة مصدر أرشيفية",
+    duration: "مجموعة تسجيلات"
+  },
+  {
+    id: "rare_mustafa_archive_collection",
+    category: "mustafa",
+    title: "50 تسجيلًا نادرًا بجودة عالية – حفلات قرآنية",
+    reciter: "الشيخ مصطفى إسماعيل",
+    desc: "مجموعة أرشيفية من 50 تسجيلًا؛ صفحة المصدر تتيح فتح قائمة الملفات واختيار التسجيل.",
+    externalUrl: "https://archive.org/details/way2sona_20160405_2121",
+    badge: "50 تسجيلًا – أرشيف",
+    sourceTag: "شبكة الكعبة / Internet Archive",
+    versionTag: "صفحة مصدر أرشيفية",
+    duration: "مجموعة تسجيلات"
+  },
+
 ];
 
 // ═══════════════════════════════════════════════════════════════
@@ -2173,6 +2293,81 @@ const IBTEHALAT_DATA = [
     url: "https://cdn1.alkawthartv.ir/original/2019/07/01/636975765381088574video.mp4",
     badge: "مدح نبوي",
     sourceTag: "قناة الكوثر",
+    duration: "غير محدد"
+  },
+
+
+  // ─── إضافات أرشيفية جديدة من مجموعة كبار المبتهلين (Internet Archive: 2071215) ───
+  {
+    id: "archive_ismail_samkari_rasul",
+    category: "samkari",
+    title: "رسول الله ما ضل عن وحي الإله وما غوى",
+    reciter: "الشيخ إسماعيل السمكري",
+    desc: "ابتهال تراثي من مجموعة تسجيلات كبار المبتهلين في السبعينات والثمانينات",
+    url: "https://archive.org/download/2071215/01%20-%20%D8%B1%D8%B3%D9%88%D9%84%20%D8%A7%D9%84%D9%84%D9%87%20%D9%85%D8%A7%20%D8%B6%D9%84%20%D8%B9%D9%86%20%D9%88%D8%AD%D9%89%20%D8%A7%D9%84%D8%A7%D9%84%D9%87%20%D9%88%D9%85%D8%A7%20%D8%BA%D9%88%D9%89%20_%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%B3%D9%85%D9%83%D8%B1%D9%89%20_%20%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D9%86%D8%A7%D8%AF%D8%B1%20..%20%D8%AD%D8%B5%D8%B1%D9%8A%D9%8B%D8%A7.mp3",
+    badge: "مديح نبوي تراثي",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_tobar_tasbih_ard",
+    category: "tobour",
+    title: "تسبح لك الأرض",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال من أرشيف كبار المبتهلين في السبعينات والثمانينات",
+    url: "https://archive.org/download/2071215/04%20-%20%D8%A5%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20--%20%D9%85.%20%D8%AA%D8%B3%D8%A8%D8%AD%20%D9%84%D9%83%20%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%20--%20%D9%86%D8%B5%D8%B1%D8%A7%D9%84%D8%AF%D9%8A%D9%86%20%D8%B7%D9%88%D8%A8%D8%A7%D8%B1.mp3",
+    badge: "ابتهال إذاعي",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_ismail_ilaahi_daja",
+    category: "samkari",
+    title: "إلهي جئت في جوف الدجى متضرعًا",
+    reciter: "الشيخ إسماعيل السمكري",
+    desc: "مناجاة تراثية من تسجيلات الإذاعة والمساجد المحفوظة في الأرشيف",
+    url: "https://archive.org/download/2071215/03%20-%20%D8%A5%D9%84%D9%87%D9%89%20%D8%AC%D8%A6%D8%AA%20%D9%81%D9%89%20%D8%AC%D9%88%D9%81%20%D8%A7%D9%84%D8%AF%D8%AC%D9%89%20%D9%85%D8%AA%D8%B6%D8%B1%D8%B9%D8%A7%20_%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%B3%D9%85%D9%83%D8%B1%D9%89%20_%20%D8%A7%D8%A8%D8%AA%D9%87%D8%A7%D9%84%20%D9%86%D8%A7%D8%AF%D8%B1%20..%20%D8%AD%D8%B5%D8%B1%D9%8A%D9%8B%D8%A7.mp3",
+    badge: "مناجاة",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_bahtimi_nabiyan",
+    category: "bahtimi",
+    title: "يا نبيًا سمت بك العلياء",
+    reciter: "الشيخ كامل يوسف البهتيمي",
+    desc: "مديح نبوي من التسجيلات التراثية المحفوظة على Internet Archive",
+    url: "https://archive.org/download/2071215/%D9%8A%D8%A7%20%D9%86%D8%A8%D9%8A%D8%A7%20%D8%B3%D9%85%D8%AA%20%D8%A8%D9%83%20%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7%D8%A1%20-%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%83%D8%A7%D9%85%D9%84%20%D9%8A%D9%88%D8%B3%D9%81%20%D8%A7%D9%84%D8%A8%D9%87%D8%AA%D9%8A%D9%85%D9%8A.mp3",
+    badge: "مديح نبوي",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_bahtimi_bushra",
+    category: "bahtimi",
+    title: "بشرى لنا معشر الإسلام",
+    reciter: "الشيخ كامل يوسف البهتيمي",
+    desc: "ابتهال تراثي من مجموعة كبار المبتهلين",
+    url: "https://archive.org/download/2071215/%D8%A8%D8%B4%D8%B1%D9%89%20%D9%84%D9%86%D8%A7%20%D9%85%D8%B9%D8%B4%D8%B1%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%20-%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D9%83%D8%A7%D9%85%D9%84%20%D9%8A%D9%88%D8%B3%D9%81%20%D8%A7%D9%84%D8%A8%D9%87%D8%AA%D9%8A%D9%85%D9%8A.mp3",
+    badge: "ابتهال تراثي",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
+    duration: "غير محدد"
+  },
+  {
+    id: "archive_hassan_qassem_rahman",
+    category: "hassan_qassem",
+    title: "إلى الرحمن تبتهل القلوب",
+    reciter: "الشيخ حسن قاسم",
+    desc: "ابتهال تراثي من تسجيلات كبار المبتهلين في السبعينات والثمانينات",
+    url: "https://archive.org/download/2071215/24%20-%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A7%D9%86%20%D8%AA%D8%A8%D8%AA%D9%87%D9%84%20%D8%A7%D9%84%D9%82%D9%84%D9%88%D8%A8%20--%20%D8%AD%D8%B3%D9%86%20%D9%82%D8%A7%D8%B3%D9%85.mp3",
+    badge: "نفحات تراثية",
+    sourceTag: "Internet Archive – مجموعة 2071215",
+    versionTag: "MP3",
     duration: "غير محدد"
   },
 
