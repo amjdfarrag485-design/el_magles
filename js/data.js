@@ -1333,7 +1333,30 @@ const RARE_RECITATIONS_DATA = [
     versionTag: "تلاوات ومحافل",
     youtubeId: "Oosw-hW90vk",
     url: "https://www.youtube.com/watch?v=Oosw-hW90vk",
+    way2quran: { reciterSlug: "ahmed-kaseb", recitationSlug: "hafs-an-asim", surah: 38 }
 
+  },
+  {
+    id: "rare_ahmed_kaseb_maryam",
+    category: "ahmed_kaseb",
+    title: "سورة مريم – تلاوة مختارة",
+    reciter: "الشيخ أحمد كاسب",
+    desc: "تلاوة صوتية كاملة برواية حفص عن عاصم، تُجلب من مصدر صوتي مباشر وتعمل داخل المجلس.",
+    badge: "اختيار المجلس",
+    sourceTag: "الطريق إلى القرآن",
+    versionTag: "صوت مباشر • حفص عن عاصم",
+    way2quran: { reciterSlug: "ahmed-kaseb", recitationSlug: "hafs-an-asim", surah: 19 }
+  },
+  {
+    id: "rare_ahmed_kaseb_furqan",
+    category: "ahmed_kaseb",
+    title: "سورة الفرقان – عباد الرحمن",
+    reciter: "الشيخ أحمد كاسب",
+    desc: "تلاوة صوتية كاملة برواية حفص عن عاصم، مختارة لقسم النوادر وتعمل داخل مشغل المجلس.",
+    badge: "اختيار المجلس",
+    sourceTag: "الطريق إلى القرآن",
+    versionTag: "صوت مباشر • حفص عن عاصم",
+    way2quran: { reciterSlug: "ahmed-kaseb", recitationSlug: "hafs-an-asim", surah: 25 }
   },
   {
     id: "rare_mohamed_leithi_archive",
