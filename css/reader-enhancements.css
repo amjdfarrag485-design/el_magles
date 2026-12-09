@@ -24,3 +24,7 @@
 #reader-verses-container .majlis-verse-favorite:focus-visible{
   outline:2px solid #d7bd7b;outline-offset:2px;
 }
+
+.majlis-favorite-item{display:inline-flex;align-items:center;gap:4px;margin:4px;padding:3px;border:1px solid rgba(198,164,92,.3);border-radius:10px}
+.majlis-favorite-item button{margin:0!important}
+.majlis-favorite-item button[data-fav-remove]{min-width:30px;padding-inline:8px;color:#e7b4a9}
