@@ -2501,8 +2501,8 @@ function playYouTubeAudioItem(track) {
   overlay.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl;';
   overlay.innerHTML = '<div style="width:min(100%,560px);background:#171611;border:1px solid #b99a42;border-radius:18px;padding:14px;color:#f6df91;box-shadow:0 12px 50px #000;">' +
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;"><strong style="font-size:16px;line-height:1.6;">'+String(track.title||'ابتهال نادر').replace(/[<>]/g,'')+'</strong><button id="council-youtube-close" style="background:transparent;border:1px solid #b99a42;color:#f6df91;border-radius:50%;width:38px;height:38px;font-size:22px;">×</button></div>' +
-    '<div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;background:#000;"><iframe title="تشغيل ابتهال المنشاوي" src="https://www.youtube-nocookie.com/embed/'+track.youtubeId+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>' +
-    '<p style="color:#c9c1a8;font-size:12px;margin:10px 2px 0;">التشغيل داخل المجلس عبر مشغل YouTube المضمّن.</p></div>';
+    '<div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;background:#000;"><iframe title="تشغيل تسجيل قرآني أرشيفي" src="https://www.youtube-nocookie.com/embed/'+track.youtubeId+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>' +
+    '<p style="color:#c9c1a8;font-size:12px;margin:10px 2px 0;">يتم تشغيل التسجيل من مصدره على YouTube داخل المجلس.</p></div>';
   document.body.appendChild(overlay);
   document.getElementById('council-youtube-close').onclick = () => overlay.remove();
   overlay.addEventListener('click', event => { if (event.target === overlay) overlay.remove(); });
