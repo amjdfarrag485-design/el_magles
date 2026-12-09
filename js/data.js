@@ -1345,6 +1345,7 @@ const RARE_RECITATIONS_DATA = [
     badge: "اختيار المجلس",
     sourceTag: "الطريق إلى القرآن",
     versionTag: "صوت مباشر • حفص عن عاصم",
+    url: "https://way2quran.com/api/public/v1/audio/ahmed-kaseb/hafs-an-asim/19",
     way2quran: { reciterSlug: "ahmed-kaseb", recitationSlug: "hafs-an-asim", surah: 19 }
   },
   {
@@ -1356,6 +1357,7 @@ const RARE_RECITATIONS_DATA = [
     badge: "اختيار المجلس",
     sourceTag: "الطريق إلى القرآن",
     versionTag: "صوت مباشر • حفص عن عاصم",
+    url: "https://way2quran.com/api/public/v1/audio/ahmed-kaseb/hafs-an-asim/25",
     way2quran: { reciterSlug: "ahmed-kaseb", recitationSlug: "hafs-an-asim", surah: 25 }
   },
   {
