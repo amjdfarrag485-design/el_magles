@@ -1850,7 +1850,7 @@ function commitReferencePlayerSeek(value) {
 async function downloadCurrentTrack() {
   const track=STATE.modernPlayer.track;
   if(!track||!track.url){showToast('لا يوجد تسجيل لتحميله');return;}
-  if(track.credit&&track.credit.url&&/way2quran\\.com$/i.test(new URL(track.credit.url).hostname)){showToast('مصدر Way2Quran يتيح الاستماع المباشر فقط ولا يسمح بتنزيل الملف أو إعادة استضافته.');return;}
+  if(track.credit&&track.credit.url&&new URL(track.credit.url).hostname.endsWith('way2quran.com')){showToast('مصدر Way2Quran يتيح الاستماع المباشر فقط ولا يسمح بتنزيل الملف أو إعادة استضافته.');return;}
   showToast('جاري تجهيز ملف التحميل…');
   try {
     const response=await fetch(track.url,{mode:'cors'});
@@ -2923,7 +2923,6 @@ async function loadWay2QuranProfileCatalog(reciter) {
     );
     const matches = Array.isArray(results) ? results : [];
     const exact = matches.find(item =>
-      normalizeRareLibraryName(item.nameAr) === queryName ||
       normalizeRareLibraryName(item.nameAr) === queryName
     );
     if (!exact || !exact.slug) {
