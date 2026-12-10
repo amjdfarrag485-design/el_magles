@@ -2178,3 +2178,8 @@ html:has(:root:not([data-theme="light"])){
   .reference-player-controls .reference-main-play{flex-basis:50px!important;width:50px!important;height:50px!important}
   .reference-player-tools button{min-height:63px!important}
 }
+
+/* تصحيح خلفية أزرار التحكم */
+.reference-player-controls button{
+  background:linear-gradient(145deg,#24221c,#111111)!important;
+}
