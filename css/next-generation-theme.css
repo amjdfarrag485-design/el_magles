@@ -1522,3 +1522,139 @@ select option{background:var(--ui-card)!important;color:var(--ui-ink)!important}
 @media(max-width:430px){
  .reader-field select,#reader-surah-select,#reader-reciter-select{font-size:.76rem!important;padding:9px 6px!important}
 }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   المجلس — طبقة الصقل الاحترافية
+   توحيد الهوية بين الصفحات مع الحفاظ على الوضعين والوظائف الحالية.
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --council-emerald-950:#08130d;
+  --council-emerald-900:#0d1c13;
+  --council-emerald-800:#173725;
+  --council-emerald-700:#214a34;
+  --council-gold:#d2b66f;
+  --council-gold-soft:#ead9a8;
+  --council-outline:rgba(210,182,111,.24);
+  --council-shadow:0 14px 34px rgba(0,0,0,.20);
+}
+:root[data-theme="light"]{
+  --council-outline:rgba(132,105,49,.22);
+  --council-shadow:0 10px 26px rgba(50,58,42,.08);
+}
+html,body{min-height:100%;background-color:var(--ui-page)}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(38,91,57,.15),transparent 42%),
+    radial-gradient(ellipse at 100% 34%,rgba(190,157,83,.055),transparent 32%),
+    var(--ui-page)!important;
+}
+.brand-top-banner{
+  background:linear-gradient(118deg,#193b29 0%,#10271a 58%,#182d20 100%)!important;
+  border-color:rgba(210,182,111,.34)!important;
+  box-shadow:0 16px 36px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+.brand-subtitle{color:#d5c28e!important}
+.brand-main-title{
+  background:linear-gradient(115deg,#fff8e8 8%,#e9d59e 58%,#c8a65a)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
+.brand-bismillah{color:#f0e4c2!important}
+.home-prayer-hero{
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(65,119,77,.30),transparent 58%),
+    linear-gradient(145deg,#193c2a,#10271b 68%,#0b1b12)!important;
+  border-color:rgba(210,182,111,.34)!important;
+  box-shadow:var(--council-shadow),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.home-prayer-hero .prayer-hero-time,
+.home-prayer-hero .prayer-hero-badge,
+.home-prayer-hero .prayer-hero-location,
+.home-prayer-hero .prayer-hero-location span{color:#f1e5c4!important}
+.home-prayer-hero .prayer-hero-time{color:#f0d991!important}
+#page-home .home-grid-item{
+  background:linear-gradient(145deg,#172e21,#0e1d14)!important;
+  border:1px solid rgba(210,182,111,.20)!important;
+  box-shadow:0 10px 25px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#page-home .home-grid-icon{
+  background:rgba(210,182,111,.11)!important;
+  border-color:rgba(210,182,111,.23)!important;
+  color:#f0dfad!important;
+}
+#page-home .home-grid-name{color:#f2e8d0!important}
+#page-home .home-grid-desc{color:#b9c7bb!important}
+.page-header{border-bottom-color:var(--council-outline)!important}
+.page-header-title{color:var(--ui-gold-ink)!important}
+.bottom-nav-bar{
+  background:rgba(8,19,13,.96)!important;
+  border-top:1px solid rgba(210,182,111,.25)!important;
+  box-shadow:0 -12px 32px rgba(0,0,0,.18)!important;
+  backdrop-filter:blur(20px) saturate(145%)!important;
+}
+.nav-tab-item.active{color:#f0d991!important}
+.nav-tab-item.active::after{background:linear-gradient(90deg,transparent,#d2b66f,transparent)!important}
+.sleek-bottom-player{
+  background:linear-gradient(110deg,#1b3b29,#0e2116 78%)!important;
+  border:1px solid rgba(210,182,111,.32)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.30)!important;
+}
+.reference-player-sheet{
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(57,105,68,.24),transparent 52%),
+    linear-gradient(155deg,#183323,#0d1e14 68%,#09140d)!important;
+  border-color:rgba(210,182,111,.34)!important;
+}
+.reference-player-title,.reference-track-title{color:#f5eddb!important}
+.reference-track-reciter{color:#ead49a!important}
+button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--council-gold)!important;
+  outline-offset:3px!important;
+}
+button{touch-action:manipulation}
+@media(hover:hover){
+  #page-home .home-grid-item:hover{
+    transform:translateY(-2px);
+    border-color:rgba(234,217,168,.48)!important;
+    box-shadow:0 15px 30px rgba(0,0,0,.22)!important;
+  }
+}
+@media(max-width:480px){
+  .page{padding-inline:14px}
+  .brand-top-banner{border-radius:22px}
+  .home-prayer-hero{border-radius:22px}
+  #page-home .home-grid-item{border-radius:19px}
+  .bottom-nav-bar{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home .home-grid-item{transition:none!important}
+}
+
+/* الوضع النهاري: صفحات فاتحة دافئة مع بقاء الهوية الخضراء في الترويسة والمشغل. */
+:root[data-theme="light"] body{
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(50,111,72,.07),transparent 42%),
+    #f5f1e7!important;
+}
+:root[data-theme="light"] #page-home .home-grid-item{
+  background:linear-gradient(145deg,#fffdf7,#f0eadb)!important;
+  border-color:rgba(132,105,49,.20)!important;
+  box-shadow:0 9px 22px rgba(50,58,42,.07)!important;
+}
+:root[data-theme="light"] #page-home .home-grid-name{color:#263b2d!important}
+:root[data-theme="light"] #page-home .home-grid-desc{color:#637064!important}
+:root[data-theme="light"] #page-home .home-grid-icon{
+  background:rgba(132,105,49,.09)!important;
+  border-color:rgba(132,105,49,.18)!important;
+  color:#80652d!important;
+}
+:root[data-theme="light"] .bottom-nav-bar{
+  background:rgba(250,247,239,.97)!important;
+  border-top-color:rgba(132,105,49,.22)!important;
+  box-shadow:0 -10px 28px rgba(50,58,42,.08)!important;
+}
+:root[data-theme="light"] .nav-tab-item{color:#687366!important}
+:root[data-theme="light"] .nav-tab-item.active{color:#80652d!important}
+:root[data-theme="light"] .page-header-title{color:#344b39!important}
