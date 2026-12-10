@@ -238,3 +238,70 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #ead49a;outli
   border-color:#f0d98f!important;
   box-shadow:0 0 0 2px rgba(201,170,91,.12),0 0 18px rgba(201,170,91,.14)!important;
 }
+
+/* مكتبة القراء — بطاقات زمردية موحدة ومتجاوبة */
+#page-reciters .reciters-welcome-panel{
+  background:radial-gradient(ellipse at 80% 0,rgba(47,104,66,.28),transparent 60%),linear-gradient(145deg,#14271c,#0b150f)!important;
+  border:1px solid rgba(201,170,91,.38)!important;
+  box-shadow:inset 0 1px 0 rgba(240,217,143,.07),0 12px 28px rgba(0,0,0,.18);
+}
+#page-reciters .reciters-welcome-kicker{color:#e5cb83!important;letter-spacing:.02em}
+#page-reciters .reciters-featured-picks button{
+  border:1px solid rgba(201,170,91,.48)!important;
+  background:rgba(4,13,8,.38)!important;color:#f0d98f!important;
+  border-radius:999px!important;padding:8px 13px!important;
+}
+#page-reciters .search-wrapper .search-input{
+  background:linear-gradient(145deg,#13231a,#0b150f)!important;
+  border:1px solid rgba(201,170,91,.36)!important;color:#f7f4e9!important;
+}
+#page-reciters .reciters-directory-tools{
+  background:rgba(12,25,17,.76);border:1px solid rgba(201,170,91,.2);
+  border-radius:18px;padding:12px;margin:12px 0 16px;
+}
+#page-reciters .reciters-filter-chips{gap:8px}
+#page-reciters .reciters-filter-chips .chip-btn{
+  border-color:rgba(201,170,91,.3)!important;background:#101d15!important;color:#cbd1c5!important;
+}
+#page-reciters .reciters-filter-chips .chip-btn.active{
+  background:linear-gradient(135deg,#e9d18d,#b78c38)!important;
+  border-color:#f0d98f!important;color:#172016!important;font-weight:800;
+}
+#page-reciters .reciter-card{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;
+  padding:14px!important;border:1px solid rgba(201,170,91,.3)!important;
+  border-radius:20px!important;
+  background:radial-gradient(ellipse at 0 50%,rgba(44,86,55,.2),transparent 58%),linear-gradient(145deg,#14251b,#0b150f)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.18),inset 0 1px 0 rgba(240,217,143,.045);
+}
+#page-reciters .reciter-card:active{transform:scale(.985)}
+#page-reciters .reciter-list-avatar{
+  width:66px!important;height:66px!important;flex:0 0 66px;
+  border:2px solid #c9aa5b!important;box-shadow:0 0 0 4px rgba(201,170,91,.1);
+  object-fit:cover;
+}
+#page-reciters .reciter-name-bold{color:#f4e5b5!important}
+#page-reciters .reciter-subtitle{color:#b8c3b8!important;line-height:1.55}
+#page-reciters .reciter-capability-tag{
+  display:inline-flex;margin-top:6px;padding:4px 8px;border-radius:999px;
+  border:1px solid rgba(201,170,91,.28);background:rgba(5,13,8,.42);
+  color:#e0c77e!important;font-size:.72rem;
+}
+#page-reciters .reciter-favorite-btn{
+  color:#e5ca81!important;border-color:rgba(201,170,91,.38)!important;
+  background:rgba(5,13,8,.45)!important;
+}
+#page-reciters .reciter-favorite-btn.is-favorite{
+  color:#f4c7bd!important;border-color:rgba(244,199,189,.45)!important;
+}
+#page-reciters .reciter-open-btn{
+  border:1px solid rgba(201,170,91,.52)!important;
+  background:linear-gradient(135deg,#e9d18d,#b78c38)!important;color:#152016!important;
+}
+@media(max-width:430px){
+  #page-reciters .reciter-card{gap:9px;padding:11px!important;border-radius:17px!important}
+  #page-reciters .reciter-list-avatar{width:56px!important;height:56px!important;flex-basis:56px}
+  #page-reciters .reciter-subtitle{font-size:.76rem}
+  #page-reciters .reciter-open-btn{padding:7px 9px!important;font-size:.74rem}
+  #page-reciters .reciters-directory-tools{padding:9px}
+}
