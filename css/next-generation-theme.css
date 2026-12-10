@@ -1454,3 +1454,21 @@ select option{background:var(--ui-card)!important;color:var(--ui-ink)!important}
  -webkit-text-fill-color:var(--ui-ink)!important;
 }
 :root[data-theme="light"] .toast-alert{background:var(--ui-toast-bg)!important;color:var(--ui-toast-ink)!important}
+
+
+/* زر واحد واضح لتبديل الثيم */
+.council-theme-toggle{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+ min-height:42px!important;padding:9px 16px!important;
+ border:1px solid var(--ui-border)!important;border-radius:999px!important;
+ background:var(--ui-control-bg)!important;color:var(--ui-control-ink)!important;
+ -webkit-text-fill-color:var(--ui-control-ink)!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.13);
+ font:800 .84rem var(--font-ui)!important;line-height:1.2;white-space:nowrap
+}
+.council-theme-toggle .council-theme-icon{display:inline-grid;place-items:center;min-width:20px;font-size:1.08rem}
+.council-theme-toggle .council-theme-label{display:inline-block;opacity:1!important;visibility:visible!important}
+.council-theme-toggle:focus-visible{outline:3px solid var(--ui-gold);outline-offset:3px}
+:root[data-theme="light"] .council-theme-toggle{
+ background:#eee8d8!important;color:#394b39!important;-webkit-text-fill-color:#394b39!important;
+}
