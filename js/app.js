@@ -1850,6 +1850,7 @@ function commitReferencePlayerSeek(value) {
 async function downloadCurrentTrack() {
   const track=STATE.modernPlayer.track;
   if(!track||!track.url){showToast('لا يوجد تسجيل لتحميله');return;}
+  if(track.credit&&track.credit.url&&/way2quran\\.com$/i.test(new URL(track.credit.url).hostname)){showToast('مصدر Way2Quran يتيح الاستماع المباشر فقط ولا يسمح بتنزيل الملف أو إعادة استضافته.');return;}
   showToast('جاري تجهيز ملف التحميل…');
   try {
     const response=await fetch(track.url,{mode:'cors'});
@@ -2923,7 +2924,7 @@ async function loadWay2QuranProfileCatalog(reciter) {
     const matches = Array.isArray(results) ? results : [];
     const exact = matches.find(item =>
       normalizeRareLibraryName(item.nameAr) === queryName ||
-      normalizeRareLibraryName(item.nameAr).replace(/^الشيخ\\s*/, '') === queryName.replace(/^الشيخ\\s*/, '')
+      normalizeRareLibraryName(item.nameAr) === queryName
     );
     if (!exact || !exact.slug) {
       mount.innerHTML = '<div class="reciter-profile-empty">لم نعثر على تسجيلات مطابقة لهذا القارئ في مكتبة الطريق إلى القرآن. التسجيلات الموجودة في المجلس تظل كما هي.</div>';
