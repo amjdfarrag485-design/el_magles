@@ -172,3 +172,63 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #ead49a;outli
 .council-saved-remove{border:1px solid var(--border-gold);background:transparent;color:#e6ce91;font-size:.78rem}
 .council-saved-empty{padding:30px 16px;text-align:center;border:1px dashed var(--border-gold);border-radius:17px;color:var(--text-secondary);line-height:1.9}
 @media(max-width:420px){.council-saved-track{gap:7px;padding:8px}.council-saved-copy strong{font-size:.82rem}.council-saved-remove{padding:7px 8px}}
+
+
+/* المجلس — الضبط النهائي للوحة الألوان والمشغل الموسع */
+:root{
+  --bg-primary:#080f0c;
+  --bg-secondary:#101b15;
+  --bg-tertiary:#17271e;
+  --bg-input:#0c1711;
+  --gold:#c9aa5b;
+  --gold-light:#f0d98f;
+  --gold-dark:#80682b;
+  --gold-glow:rgba(201,170,91,.32);
+  --gold-glow-soft:rgba(201,170,91,.12);
+  --text-secondary:#c1c8bd;
+  --text-muted:#8d9a8e;
+  --border-gold:rgba(201,170,91,.34);
+  --border-gold-strong:#c9aa5b;
+}
+.reference-player-overlay{background:rgba(2,8,5,.8)!important;backdrop-filter:blur(10px)}
+.reference-player-sheet{
+  max-height:88dvh!important;overflow:auto;overscroll-behavior:contain;
+  background:radial-gradient(ellipse at 50% 0,rgba(38,88,57,.34),transparent 58%),linear-gradient(155deg,#14271c,#0c1912 58%,#09120d)!important;
+  border:1px solid rgba(201,170,91,.44)!important;
+  box-shadow:0 -12px 42px rgba(0,0,0,.58),inset 0 1px 0 rgba(240,217,143,.08)!important;
+}
+.reference-player-collapse{background:linear-gradient(90deg,#9d7b32,#f0d98f,#9d7b32)!important}
+.reference-vinyl{background:repeating-radial-gradient(circle at center,#030806 0 5px,#26382c 6px 9px,#080f0b 10px 14px)!important;box-shadow:0 0 0 1px rgba(201,170,91,.42),0 10px 28px rgba(0,0,0,.38),0 0 24px rgba(201,170,91,.13)!important}
+.reference-vinyl-label{border-color:#f0d98f!important;background:#142219!important}
+.reference-track-title{color:#f7f4e9!important}
+.reference-track-reciter{color:#f0d98f!important}
+.reference-track-source{background:rgba(4,12,7,.58)!important;border-color:rgba(201,170,91,.3)!important;color:#bdc5b9!important}
+.reference-track-source b{color:#f0d98f!important}
+#reference-player-seek{accent-color:#f0d98f!important;cursor:pointer}
+.reference-player-times{color:#c3cbbf!important}
+.reference-player-controls{gap:7px!important;margin:18px 0 24px!important}
+.reference-player-controls button{width:48px!important;height:48px!important;border:1px solid rgba(201,170,91,.58)!important;background:rgba(5,13,8,.76)!important;color:#f0d98f!important}
+.reference-player-controls .reference-main-play{width:66px!important;height:66px!important;border-radius:50%!important;background:linear-gradient(145deg,#f4dfa0,#c49b43)!important;color:#10180f!important;box-shadow:0 5px 24px rgba(201,170,91,.22)!important}
+.reference-player-tools{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 7px!important;padding-top:16px!important;border-top-color:rgba(201,170,91,.24)!important}
+.reference-player-tools button{min-height:82px!important;justify-content:center!important;padding:7px 4px!important;border:1px solid rgba(201,170,91,.16)!important;border-radius:15px!important;background:rgba(4,13,8,.3)!important}
+.reference-player-tools button span{width:49px!important;height:49px!important;border:1px solid rgba(201,170,91,.65)!important;background:linear-gradient(145deg,rgba(201,170,91,.12),rgba(5,14,8,.3))!important;color:#f0d98f!important}
+.reference-player-tools button small{color:#d6d9ce!important}
+.reader-player-card{background:linear-gradient(155deg,#17291e,#0b150f 76%)!important;border-color:rgba(201,170,91,.38)!important}
+.sleek-bottom-player{background:linear-gradient(120deg,#14251b,#09130d 75%)!important;border-top:1px solid rgba(201,170,91,.52)!important}
+@media(max-width:430px){
+  .reference-player-sheet{max-height:86dvh!important;padding:15px 13px calc(17px + env(safe-area-inset-bottom))!important;border-radius:26px 26px 0 0!important}
+  .reference-player-top{min-height:126px!important;gap:11px!important}
+  .reference-vinyl{width:92px!important;height:92px!important;flex-basis:92px!important}
+  .reference-vinyl-label{width:52px!important;height:52px!important}
+  .reference-track-title{font-size:.91rem!important;margin-bottom:5px!important}
+  .reference-track-reciter{font-size:1rem!important;margin-bottom:6px!important}
+  .reference-track-source{font-size:.67rem!important;padding:5px 7px!important}
+  .reference-player-progress-wrap{margin:16px 0 12px!important}
+  .reference-player-controls{gap:5px!important;margin:14px 0 20px!important}
+  .reference-player-controls button{width:42px!important;height:42px!important;font-size:1.12rem!important}
+  .reference-player-controls .reference-main-play{width:60px!important;height:60px!important;font-size:2rem!important}
+  .reference-player-tools{gap:8px 5px!important}
+  .reference-player-tools button{min-height:76px!important;gap:5px!important}
+  .reference-player-tools button span{width:45px!important;height:45px!important;font-size:1.28rem!important}
+  .reference-player-tools button small{font-size:.7rem!important}
+}
