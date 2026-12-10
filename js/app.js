@@ -2818,7 +2818,7 @@ async function loadMp3QuranV4Catalog() {
       }));
     } catch (_) {}
   }
-  const normalize = value => normalizeArabicSearchText(value).replace(/[\\sـ]/g, '');
+  const normalize = value => normalizeArabicSearchText(value).replace(/\s/g, '');
   let added = 0, linked = 0;
   catalogue.forEach(sourceReciter => {
     if (!sourceReciter || !sourceReciter.name || !sourceReciter.code) return;
