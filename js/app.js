@@ -2055,8 +2055,9 @@ async function playWay2QuranAudio(track) {
     showToast('جاري تجهيز التلاوة داخل المجلس…');
     pauseCompetingMedia('main');
     const cfg = track.way2quran;
-    const endpoint = 'https://way2quran.com/api/public/v1/audio/' + encodeURIComponent(cfg.reciterSlug) + '/' + encodeURIComponent(cfg.recitationSlug) + '/' + encodeURIComponent(cfg.surah);
-    const response = await fetch(endpoint, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    const styleQuery = cfg.style ? '?style=' + encodeURIComponent(cfg.style) : '';
+    const endpoint = 'https://way2quran.com/api/public/v1/audio/' + encodeURIComponent(cfg.reciterSlug) + '/' + encodeURIComponent(cfg.recitationSlug) + '/' + encodeURIComponent(cfg.surah) + styleQuery;
+    const response = await fetch(endpoint, { headers: { Accept: 'application/json' }, cache: 'default' });
     const payload = await response.json();
     if (!response.ok || payload.status !== 'success' || !payload.data || !payload.data.url) throw new Error(payload.message || 'Audio source unavailable');
     playModernTrack({ ...track, url: payload.data.url, credit: payload.data.credit || null, sourceTag: payload.data.credit && payload.data.credit.text ? payload.data.credit.text : 'Way2Quran' });
@@ -2879,7 +2880,118 @@ function renderReciterProfile() {
     '<button type="button" class="reciter-profile-favorite ' + (favorite ? 'is-favorite' : '') + '" onclick="toggleFavoriteReciterFromProfile(\'' + reciter.id + '\')">' + (favorite ? '♥ إزالة من المفضلين' : '♡ أضف إلى القراء المفضلين') + '</button>' +
     (modes.length ? '<h3 class="reciter-profile-section-title">المصحف الشريف</h3><div class="reciter-profile-modes">' + modes.join('') + '</div>' : '') +
     '<div class="reciter-profile-section-heading"><h3 class="reciter-profile-section-title">التلاوات والتسجيلات</h3><span>' + tracks.length + ' تسجيل</span></div>' +
-    '<div class="reciter-profile-tracks">' + trackMarkup + '</div>';
+    '<div class="reciter-profile-tracks">' + trackMarkup + '</div>' +
+    '<section class="way2quran-profile-section"><div class="reciter-profile-section-heading"><h3 class="reciter-profile-section-title">مكتبة إضافية من الطريق إلى القرآن</h3><span>مصدر صوتي موثق</span></div><div id="way2quran-profile-catalog" class="way2quran-profile-catalog"><div class="reciter-profile-empty">جاري البحث عن تسجيلات هذا القارئ في المكتبة الصوتية…</div></div></section>';
+  loadWay2QuranProfileCatalog(reciter);
+}
+
+const WAY2QURAN_API_BASE = 'https://way2quran.com/api/public/v1';
+const WAY2QURAN_PROFILE_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+
+async function fetchWay2QuranCached(path, cacheKey) {
+  const key = 'el-magles-way2quran-' + cacheKey;
+  try {
+    const cached = JSON.parse(localStorage.getItem(key) || 'null');
+    if (cached && cached.expiresAt > Date.now() && cached.data) return cached.data;
+  } catch (_) {}
+  const response = await fetch(WAY2QURAN_API_BASE + path, {
+    headers: { Accept: 'application/json' },
+    cache: 'default'
+  });
+  const payload = await response.json();
+  if (!response.ok || payload.status !== 'success' || !payload.data) {
+    throw new Error(payload.message || 'Way2Quran catalogue unavailable');
+  }
+  try {
+    localStorage.setItem(key, JSON.stringify({
+      expiresAt: Date.now() + WAY2QURAN_PROFILE_CACHE_TTL,
+      data: payload.data
+    }));
+  } catch (_) {}
+  return payload.data;
+}
+
+async function loadWay2QuranProfileCatalog(reciter) {
+  const mount = document.getElementById('way2quran-profile-catalog');
+  if (!mount || !reciter) return;
+  const queryName = normalizeRareLibraryName(reciter.name);
+  try {
+    const results = await fetchWay2QuranCached(
+      '/reciters?q=' + encodeURIComponent(queryName) + '&page=1&pageSize=30',
+      'search-' + queryName
+    );
+    const matches = Array.isArray(results) ? results : [];
+    const exact = matches.find(item =>
+      normalizeRareLibraryName(item.nameAr) === queryName ||
+      normalizeRareLibraryName(item.nameAr).replace(/^الشيخ\\s*/, '') === queryName.replace(/^الشيخ\\s*/, '')
+    );
+    if (!exact || !exact.slug) {
+      mount.innerHTML = '<div class="reciter-profile-empty">لم نعثر على تسجيلات مطابقة لهذا القارئ في مكتبة الطريق إلى القرآن. التسجيلات الموجودة في المجلس تظل كما هي.</div>';
+      return;
+    }
+    const detail = await fetchWay2QuranCached(
+      '/reciters/' + encodeURIComponent(exact.slug),
+      'reciter-' + exact.slug
+    );
+    const recitations = Array.isArray(detail.recitations) ? detail.recitations : [];
+    if (!recitations.length) {
+      mount.innerHTML = '<div class="reciter-profile-empty">القارئ موجود في الفهرس، لكن لا توجد تسجيلات متاحة له حاليًا.</div>';
+      return;
+    }
+    mount.replaceChildren();
+    recitations.forEach(recitation => {
+      const surahs = Array.isArray(recitation.surahs) ? recitation.surahs : [];
+      if (!surahs.length) return;
+      const group = document.createElement('details');
+      group.className = 'way2quran-recitation-group';
+      const summary = document.createElement('summary');
+      const styleName = recitation.style === 'mujawwad' ? 'مجود' : recitation.style === 'murattal' ? 'مرتل' : 'تلاوة';
+      summary.textContent = (recitation.nameAr || 'حفص عن عاصم') + ' • ' + styleName + ' • ' + surahs.length + ' سورة';
+      group.appendChild(summary);
+      const list = document.createElement('div');
+      list.className = 'way2quran-surah-list';
+      surahs.forEach(number => {
+        const surah = SURAHS_LIST.find(item => Number(item.number) === Number(number));
+        if (!surah) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'way2quran-surah-button';
+        button.textContent = '▶  سورة ' + surah.name;
+        button.addEventListener('click', () => playWay2QuranProfileTrack({
+          reciterSlug: detail.slug,
+          recitationSlug: recitation.slug,
+          surah: Number(number),
+          style: recitation.style || 'none',
+          reciterName: reciter.name,
+          surahName: 'سورة ' + surah.name
+        }));
+        list.appendChild(button);
+      });
+      group.appendChild(list);
+      mount.appendChild(group);
+    });
+    if (!mount.children.length) {
+      mount.innerHTML = '<div class="reciter-profile-empty">لا توجد سور متاحة للتشغيل لهذا القارئ حاليًا.</div>';
+    }
+  } catch (error) {
+    console.warn('[المجلس] تعذر تحميل فهرس Way2Quran:', error);
+    if (mount.isConnected) mount.innerHTML = '<div class="reciter-profile-empty">تعذر الاتصال بمكتبة الطريق إلى القرآن الآن. جرّب لاحقًا، والتسجيلات الموجودة عندنا لم تتأثر.</div>';
+  }
+}
+
+async function playWay2QuranProfileTrack(cfg) {
+  if (!cfg || !cfg.reciterSlug || !cfg.recitationSlug || !cfg.surah) return;
+  const styleName = cfg.style === 'mujawwad' ? 'مجود' : cfg.style === 'murattal' ? 'مرتل' : 'تلاوة';
+  const track = {
+    id: 'way2quran_' + cfg.reciterSlug + '_' + cfg.recitationSlug + '_' + cfg.style + '_' + cfg.surah,
+    title: cfg.surahName + ' • ' + styleName,
+    reciter: cfg.reciterName,
+    badge: 'مكتبة صوتية خارجية',
+    sourceTag: 'Way2Quran',
+    versionTag: 'بث مباشر من المصدر',
+    way2quran: cfg
+  };
+  await playWay2QuranAudio(track);
 }
 
 function toggleFavoriteReciterFromProfile(id) {
