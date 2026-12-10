@@ -120,10 +120,13 @@ function applyCouncilTheme(mode) {
   const button = document.getElementById('council-theme-toggle');
   if (button) {
     button.setAttribute('aria-pressed', String(light));
+    const nextLabel = light ? 'الوضع الليلي' : 'الوضع النهاري';
+    button.setAttribute('aria-label', 'التبديل إلى ' + nextLabel);
+    button.setAttribute('title', 'التبديل إلى ' + nextLabel);
     const icon = button.querySelector('.council-theme-icon');
     const label = button.querySelector('.council-theme-label');
     if (icon) icon.textContent = light ? '🌙' : '☀️';
-    if (label) label.textContent = light ? 'الوضع الليلي' : 'الوضع النهاري';
+    if (label) label.textContent = nextLabel;
   }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', light ? '#f5f1e7' : '#090f0d');
