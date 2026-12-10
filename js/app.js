@@ -2053,9 +2053,12 @@ function playModernTrack(track) {
     const timeEl = document.getElementById('sleek-player-time');
     if (timeEl) timeEl.textContent = `00:00 / ${track.duration || '--:--'}`;
 
-    const avatarSvg = track.avatar || getSheikhAvatarSvg(track.reciter || track.sheikh, !!track.lyricsQuote);
+    const avatarImage = track.avatar || getSheikhAvatarImage(track.reciter || track.sheikh, !!track.lyricsQuote);
     const avatarEl = document.getElementById('sleek-player-avatar');
-    if (avatarEl) avatarEl.src = avatarSvg;
+    if (avatarEl) {
+      avatarEl.onerror = () => { avatarEl.onerror = null; avatarEl.src = getSheikhAvatarSvg(track.reciter || track.sheikh, !!track.lyricsQuote); };
+      avatarEl.src = avatarImage;
+    }
 
     const fillEl = document.getElementById('sleek-player-progress-fill');
     if (fillEl) fillEl.style.width = '0%';
