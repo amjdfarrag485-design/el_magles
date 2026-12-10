@@ -232,3 +232,9 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #ead49a;outli
   .reference-player-tools button span{width:45px!important;height:45px!important;font-size:1.28rem!important}
   .reference-player-tools button small{font-size:.7rem!important}
 }
+
+.reference-player-controls .player-repeat-control.active{
+  background:linear-gradient(145deg,rgba(201,170,91,.24),rgba(5,13,8,.9))!important;
+  border-color:#f0d98f!important;
+  box-shadow:0 0 0 2px rgba(201,170,91,.12),0 0 18px rgba(201,170,91,.14)!important;
+}
