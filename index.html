@@ -6,18 +6,10 @@
     <meta name="theme-color" content="#050505" id="council-theme-color">
   <script>
     (function () {
-      var mode = null;
-      try { mode = localStorage.getItem('el-magles-color-mode'); } catch (_) {}
-      if (mode !== 'light' && mode !== 'dark') {
-        mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-      document.documentElement.dataset.theme = mode;
-      document.documentElement.style.colorScheme = mode;
-      document.documentElement.dataset.themePreference = (function () {
-        try { return localStorage.getItem('el-magles-color-mode') || 'system'; } catch (_) { return 'system'; }
-      })();
-      var themeMeta = document.getElementById('council-theme-color');
-      if (themeMeta) themeMeta.content = mode === 'light' ? '#f5f1e7' : '#050505';
+      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.dataset.themePreference = 'dark';
+      document.documentElement.style.colorScheme = 'dark';
+      try { localStorage.setItem('el-magles-color-mode', 'dark'); } catch (_) {}
     })();
   </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,7 +29,7 @@
   <link rel="stylesheet" href="css/style.css?v=32">
   <link rel="stylesheet" href="css/reader-enhancements.css?v=5">
   <link rel="stylesheet" href="css/media-enhancements.css?v=1">
-  <link rel="stylesheet" href="css/next-generation-theme.css?v=19">
+  <link rel="stylesheet" href="css/next-generation-theme.css?v=20">
 
   <!-- App icons for browser and installed PWA -->
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
@@ -74,7 +66,7 @@
       </div>
       <div class="brand-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <button type="button" class="winter-season-toggle" id="winter-season-toggle" aria-pressed="true">❄️ أجواء الشتاء</button>
-      <button type="button" class="council-theme-toggle" id="council-theme-toggle" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false"><span class="council-theme-icon" aria-hidden="true">☀️</span><span class="council-theme-label">الوضع النهاري</span></button>
+      
       </header>
 
     <!-- كارت مواقيت الصلاة في صدارة الصفحة الرئيسية فور فتح التطبيق -->
