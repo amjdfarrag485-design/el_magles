@@ -215,6 +215,7 @@ function navigateTo(pageId) {
 
   // تحديث محتوى اليوم عند العودة للرئيسية أو حصن المسلم، حتى لو ظل التطبيق مفتوحاً بعد منتصف الليل.
   if (pageId === 'home' && typeof initDailyRenewalSystem === 'function') initDailyRenewalSystem();
+  if ((pageId === 'home' || pageId === 'azkar') && typeof updateDailyDhikrUI === 'function') updateDailyDhikrUI();
 
   // إخفاء كافة الصفحات وتفعيل الصفحة المطلوبة
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -757,6 +758,7 @@ function initDailyRenewalSystem() {
   if (badgeEl) {
     badgeEl.textContent = `اليوم ${toArabicDigits(dayOfMonth)} من الشهر`;
   }
+  if (typeof updateDailyDhikrUI === 'function') updateDailyDhikrUI();
 
   // التجديد التلقائي لذكر ودعاء اليوم من مصفوفة الـ 31 يوماً الشاملة
   if (typeof DAILY_ROTATING_ADHKAR !== 'undefined' && DAILY_ROTATING_ADHKAR.length > 0) {
@@ -3286,7 +3288,61 @@ function renderPersonalLibraryPage(tab) {
 // 16. حصن المسلم: الأذكار والعدادات التفاعلية المتقدمة
 // ═══════════════════════════════════════════════════════════════
 // اختيار ذكر ثابت طوال اليوم، ويتغير تلقائياً مع بداية كل يوم جديد.
-function initAzkarSection() {}
+function initAzkarSection() { updateDailyDhikrUI(); }
+
+function getLocalCalendarKey(date = new Date()) {
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+}
+
+function getDailyDhikrEntry(date = new Date()) {
+  const list = typeof DAILY_ROTATING_ADHKAR !== 'undefined' ? DAILY_ROTATING_ADHKAR : [];
+  if (!list.length) return null;
+  const localMidnight = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const dayNumber = Math.floor(Date.UTC(localMidnight.getFullYear(), localMidnight.getMonth(), localMidnight.getDate()) / 86400000);
+  return list[((dayNumber % list.length) + list.length) % list.length];
+}
+
+function updateDailyDhikrUI() {
+  const item = getDailyDhikrEntry();
+  if (!item) return;
+  const today = getLocalCalendarKey();
+  const key = 'el-magles-daily-dhikr-progress';
+  let progress = { date: today, count: 0 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || 'null');
+    if (saved && saved.date === today) progress = saved;
+    else localStorage.setItem(key, JSON.stringify(progress));
+  } catch (_) {}
+  document.querySelectorAll('.daily-dhikr-card').forEach(card => {
+    const set = (selector, value) => { const el = card.querySelector(selector); if (el) el.textContent = value; };
+    set('[data-daily-dhikr-date]', 'اليوم ' + toArabicDigits(new Date().getDate()));
+    set('[data-daily-dhikr-title]', item.title || 'ذكر اليوم');
+    set('[data-daily-dhikr-text]', item.text);
+    set('[data-daily-dhikr-target]', 'العدد المقترح: ' + toArabicDigits(item.count || 1));
+    set('[data-daily-dhikr-progress]', toArabicDigits(progress.count || 0) + ' / ' + toArabicDigits(item.count || 1));
+  });
+}
+
+function tapDailyDhikrCounter() {
+  const item = getDailyDhikrEntry();
+  if (!item) return;
+  const today = getLocalCalendarKey();
+  const key = 'el-magles-daily-dhikr-progress';
+  let progress = { date: today, count: 0 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || 'null');
+    if (saved && saved.date === today) progress = saved;
+  } catch (_) {}
+  const target = Math.max(1, Number(item.count) || 1);
+  progress.count = Math.min(target, (Number(progress.count) || 0) + 1);
+  progress.date = today;
+  try { localStorage.setItem(key, JSON.stringify(progress)); } catch (_) {}
+  updateDailyDhikrUI();
+  if (progress.count >= target) {
+    if (navigator.vibrate) navigator.vibrate([50, 35, 70]);
+    showToast('ما شاء الله، أتممت ورد ذكر اليوم 🤲');
+  } else if (navigator.vibrate) navigator.vibrate(25);
+}
 
 function openAzkarCategory(catKey) {
   if (catKey === 'sleep') catKey = 'sleep_wake';
@@ -3384,16 +3440,16 @@ function switchStoriesTab(tab) {
 function renderStoriesList(type) {
   const container = document.getElementById('stories-list-container');
   if (!container || typeof STORIES_DATA === 'undefined') return;
-
   const list = STORIES_DATA[type] || [];
-  container.innerHTML = list.map(story => `
-    <div class="card" style="margin-bottom: 12px; padding: 18px;">
-      <h3 style="color: var(--gold-light); font-size: 1.15rem; margin-bottom: 6px;">${story.title}</h3>
-      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;">${story.summary}</p>
-      <button class="action-btn action-btn-primary" onclick="openStoryDetail('${type}', '${story.id}')">
-        <span>📖</span> قراءة واستماع صوتي
-      </button>
-    </div>
+  container.innerHTML = list.map((story, index) => `
+    <article class="story-library-card">
+      <div class="story-card-index">${toArabicDigits(index + 1)}</div>
+      <div class="story-card-copy">
+        <span class="story-card-kicker">${type === 'prophets' ? 'من قصص الوحي' : 'قصة تربوية'}</span>
+        <h3>${story.title}</h3><p>${story.summary}</p>
+        <button type="button" class="story-open-btn" onclick="openStoryDetail('${type}', '${story.id}')">اقرأ القصة <span>←</span></button>
+      </div><span class="story-card-ornament" aria-hidden="true">۞</span>
+    </article>
   `).join('');
 }
 
@@ -3410,9 +3466,14 @@ function openStoryDetail(type, storyId) {
 
   const textEl = document.getElementById('story-detail-text');
   if (textEl) {
-    textEl.innerHTML = story.content.split('\n\n').map(p =>
-      `<p style="margin-bottom: 16px;">${p}</p>`
-    ).join('');
+    textEl.replaceChildren();
+    story.content.split('\\n\\n').filter(Boolean).forEach((paragraph, index) => {
+      const p = document.createElement('p');
+      p.className = 'story-reading-paragraph';
+      p.textContent = paragraph;
+      if (index === 0) p.classList.add('story-reading-lead');
+      textEl.appendChild(p);
+    });
   }
 
   window._currentStoryContent = story.content;
@@ -3438,8 +3499,8 @@ function toggleStorySpeech() {
 
   const utterance = new SpeechSynthesisUtterance(window._currentStoryContent);
   utterance.lang = 'ar-SA';
-  utterance.rate = 0.88;
-  utterance.pitch = 0.85;
+  utterance.rate = 0.86;
+  utterance.pitch = 0.9;
 
   const voices = window.speechSynthesis.getVoices();
   const arabicVoice = voices.find(v => v.lang.startsWith('ar'));
