@@ -1387,3 +1387,70 @@ body.winter-effects-off #winter-snow{opacity:0!important}
 .reader-verses-container .verse.active{
   background:var(--quran-active-paper)!important;
 }
+
+
+/* منظومة ألوان دلالية موحدة لكل شاشات المجلس */
+:root{
+ --ui-page:var(--bg-primary);
+ --ui-card:var(--bg-secondary);
+ --ui-raised:var(--bg-tertiary);
+ --ui-input:var(--bg-input);
+ --ui-overlay:rgba(7,12,9,.96);
+ --ui-ink:var(--text-primary);
+ --ui-copy:var(--text-secondary);
+ --ui-muted:#a4aea4;
+ --ui-gold:var(--gold);
+ --ui-gold-ink:var(--gold-light);
+ --ui-border:var(--border-gold);
+ --ui-control-bg:#18251f;
+ --ui-control-ink:#f5f2e9;
+ --ui-quran-ink:var(--quran-ink);
+ --ui-quran-paper:var(--quran-paper);
+ --ui-toast-bg:#17251c;
+ --ui-toast-ink:#f5f2e9;
+}
+:root[data-theme="light"]{
+ --ui-page:#f5f1e7;
+ --ui-card:#fffdf7;
+ --ui-raised:#eee8d8;
+ --ui-input:#fffdf8;
+ --ui-overlay:rgba(250,247,239,.97);
+ --ui-ink:#202b23;
+ --ui-copy:#465447;
+ --ui-muted:#626e61;
+ --ui-gold:#8d7134;
+ --ui-gold-ink:#705827;
+ --ui-border:rgba(145,116,54,.32);
+ --ui-control-bg:#f0eadb;
+ --ui-control-ink:#263329;
+ --ui-quran-ink:#202b23;
+ --ui-quran-paper:#fffdf7;
+ --ui-toast-bg:#fffdf7;
+ --ui-toast-ink:#263329;
+}
+html,body{background-color:var(--ui-page);color:var(--ui-ink)}
+.page{color:var(--ui-ink)}
+.page-header,.page-header-title{color:var(--ui-ink)}
+.card,.modal-content,.council-auth-dialog,.rare-library-track{
+ color:var(--ui-ink);
+}
+input,select,textarea{
+ color:var(--ui-ink)!important;
+ background-color:var(--ui-input)!important;
+ border-color:var(--ui-border)!important;
+}
+input::placeholder,textarea::placeholder,.prayer-city-hint,
+.prayer-hero-location,.reader-quick-status,.reader-quick-last-read{
+ color:var(--ui-muted)!important;
+}
+select option{background:var(--ui-card)!important;color:var(--ui-ink)!important}
+:root[data-theme="light"] .verse,
+:root[data-theme="light"] .verse-text,
+:root[data-theme="light"] .quran-word,
+:root[data-theme="light"] .azkar-text-arabic,
+:root[data-theme="light"] .zikr-text-large,
+:root[data-theme="light"] .story-body-text{
+ color:var(--ui-ink)!important;
+ -webkit-text-fill-color:var(--ui-ink)!important;
+}
+:root[data-theme="light"] .toast-alert{background:var(--ui-toast-bg)!important;color:var(--ui-toast-ink)!important}
