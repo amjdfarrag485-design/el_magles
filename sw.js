@@ -16,9 +16,9 @@
 // 1. أسماء التخزين المؤقت (Cache Names)
 // ═══════════════════════════════════════════════════
 
-const CACHE_NAME = 'el-magles-v134';
-const STATIC_CACHE = 'el-magles-static-v134';
-const DYNAMIC_CACHE = 'el-magles-dynamic-v134';
+const CACHE_NAME = 'el-magles-v135';
+const STATIC_CACHE = 'el-magles-static-v135';
+const DYNAMIC_CACHE = 'el-magles-dynamic-v135';
 
 // ═══════════════════════════════════════════════════
 // 2. الملفات الثابتة المطلوب تخزينها عند التثبيت
@@ -45,6 +45,7 @@ const STATIC_ASSETS = [
   './icons/icon-384x384.png',
   './icons/icon-512x512.png',
   './icons/icon.svg',
+  './assets/audio/adhan.ogg',
 ];
 
 // خطوط Google المستخدمة في التطبيق
@@ -194,6 +195,8 @@ self.addEventListener('fetch', (event) => {
  * @returns {boolean}
  */
 function isAudioRequest(url) {
+  // ملفات الصوت المحلية المرفقة بالتطبيق (مثل الأذان) تُخزّن وتعمل دون اتصال.
+  if (url.origin === self.location.origin && /\.(mp3|ogg|wav|m4a|aac)$/i.test(url.pathname)) return false;
   return NO_CACHE_PATTERNS.some((pattern) => pattern.test(url.href));
 }
 
