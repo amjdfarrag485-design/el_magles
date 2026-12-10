@@ -880,6 +880,141 @@ function scheduleQuranOfflineWarmup() {
 // ═══════════════════════════════════════════════════════════════
 // 8. المصحف التفاعلي المتقدم وتزامن الكلمات (Word-by-Word Sync)
 // ═══════════════════════════════════════════════════════════════
+
+/* قوائم اختيار مخصصة للمصحف: سور وقراء بهوية المجلس */
+let READER_PICKER_STATE = { type: null, selectId: null, query: '' };
+
+function ensureReaderPickerButton(selectId) {
+  const select = document.getElementById(selectId);
+  if (!select) return;
+  let button = document.getElementById(selectId + '-custom-trigger');
+  if (!button) {
+    button = document.createElement('button');
+    button.type = 'button';
+    button.id = selectId + '-custom-trigger';
+    button.className = 'reader-custom-picker-trigger';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => openReaderPicker(selectId));
+    select.insertAdjacentElement('afterend', button);
+    select.classList.add('reader-native-select-source');
+  }
+  syncReaderPickerButton(selectId);
+}
+
+function syncReaderPickerButton(selectId) {
+  const select = document.getElementById(selectId);
+  const button = document.getElementById(selectId + '-custom-trigger');
+  if (!select || !button) return;
+  const option = select.options[select.selectedIndex];
+  const label = option ? option.textContent.trim() : 'اختر';
+  button.innerHTML = '';
+  const text = document.createElement('span');
+  text.className = 'reader-custom-picker-value';
+  text.textContent = label;
+  const arrow = document.createElement('span');
+  arrow.className = 'reader-custom-picker-arrow';
+  arrow.textContent = '⌄';
+  button.append(text, arrow);
+}
+
+function openReaderPicker(selectId) {
+  const select = document.getElementById(selectId);
+  if (!select) return;
+  ensureReaderPickerButton(selectId);
+  READER_PICKER_STATE = {
+    type: selectId === 'reader-surah-select' ? 'surah' : 'reciter',
+    selectId,
+    query: ''
+  };
+  renderReaderPickerDialog();
+}
+
+function closeReaderPicker() {
+  const overlay = document.getElementById('reader-custom-picker-overlay');
+  if (overlay) overlay.remove();
+  READER_PICKER_STATE = { type: null, selectId: null, query: '' };
+}
+
+function renderReaderPickerDialog() {
+  const select = document.getElementById(READER_PICKER_STATE.selectId);
+  if (!select) return closeReaderPicker();
+  let overlay = document.getElementById('reader-custom-picker-overlay');
+  if (overlay) overlay.remove();
+
+  overlay = document.createElement('div');
+  overlay.id = 'reader-custom-picker-overlay';
+  overlay.className = 'reader-custom-picker-overlay';
+  overlay.innerHTML = `
+    <section class="reader-custom-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="reader-custom-picker-title">
+      <div class="reader-custom-picker-handle"></div>
+      <header class="reader-custom-picker-header">
+        <div><span class="reader-custom-picker-kicker">المجلس • المصحف الشريف</span>
+        <h2 id="reader-custom-picker-title">${READER_PICKER_STATE.type === 'surah' ? 'اختيار السورة' : 'اختيار القارئ'}</h2></div>
+        <button type="button" class="reader-custom-picker-close" aria-label="إغلاق">×</button>
+      </header>
+      <label class="reader-custom-picker-search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input class="reader-custom-picker-search" type="search" placeholder="${READER_PICKER_STATE.type === 'surah' ? 'ابحث عن اسم السورة أو رقمها...' : 'ابحث عن اسم الشيخ...'}" autocomplete="off">
+      </label>
+      <div class="reader-custom-picker-count"></div>
+      <div class="reader-custom-picker-list" role="listbox"></div>
+    </section>`;
+  overlay.addEventListener('click', event => { if (event.target === overlay) closeReaderPicker(); });
+  overlay.querySelector('.reader-custom-picker-close').addEventListener('click', closeReaderPicker);
+  const search = overlay.querySelector('.reader-custom-picker-search');
+  search.addEventListener('input', () => {
+    READER_PICKER_STATE.query = search.value.trim().toLocaleLowerCase('ar');
+    paintReaderPickerOptions(select, overlay);
+  });
+  document.body.appendChild(overlay);
+  paintReaderPickerOptions(select, overlay);
+  requestAnimationFrame(() => search.focus());
+}
+
+function paintReaderPickerOptions(select, overlay) {
+  const list = overlay.querySelector('.reader-custom-picker-list');
+  const count = overlay.querySelector('.reader-custom-picker-count');
+  const query = READER_PICKER_STATE.query;
+  const options = Array.from(select.options).filter(option => {
+    const label = option.textContent.trim().toLocaleLowerCase('ar');
+    return !query || label.includes(query) || String(option.value).includes(query);
+  });
+  count.textContent = `${options.length} اختيار متاح`;
+  list.innerHTML = '';
+  if (!options.length) {
+    const empty = document.createElement('div');
+    empty.className = 'reader-custom-picker-empty';
+    empty.textContent = 'مفيش نتائج مطابقة.. جرّب كلمة تانية';
+    list.appendChild(empty);
+    return;
+  }
+  options.forEach(option => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'reader-custom-picker-option' + (option.value === select.value ? ' is-selected' : '');
+    item.setAttribute('role', 'option');
+    item.setAttribute('aria-selected', option.value === select.value ? 'true' : 'false');
+    const name = document.createElement('span');
+    name.className = 'reader-custom-picker-option-name';
+    name.textContent = option.textContent.trim();
+    const marker = document.createElement('span');
+    marker.className = 'reader-custom-picker-radio';
+    marker.textContent = option.value === select.value ? '✓' : '';
+    item.append(name, marker);
+    item.addEventListener('click', () => {
+      select.value = option.value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      syncReaderPickerButton(select.id);
+      closeReaderPicker();
+    });
+    list.appendChild(item);
+  });
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.getElementById('reader-custom-picker-overlay')) closeReaderPicker();
+});
+
 function initQuranReader() {
   // ملء قائمة السور الـ 114
   const surahSelect = document.getElementById('reader-surah-select');
@@ -887,6 +1022,7 @@ function initQuranReader() {
     surahSelect.innerHTML = SURAHS_LIST.map(s =>
       `<option value="${s.number}">سورة ${s.name} (${s.ayahCount} آية)</option>`
     ).join('');
+    ensureReaderPickerButton('reader-surah-select');
   }
 
   // تعيين القارئ الافتراضي وتحديث قائمة القراء حسب وضع المرتل / المجود
@@ -955,6 +1091,7 @@ function populateReaderReciters() {
   }
 
   reciterSelect.value = selectedReciter.id;
+  ensureReaderPickerButton('reader-reciter-select');
   updateReaderHudReciterDisplay();
 }
 
@@ -1011,7 +1148,10 @@ async function loadSurah(surahNumber) {
   if (hudSurah) hudSurah.textContent = `سورة ${surahName}`;
 
   const surahSelect = document.getElementById('reader-surah-select');
-  if (surahSelect) surahSelect.value = surahNumber;
+  if (surahSelect) {
+    surahSelect.value = surahNumber;
+    syncReaderPickerButton('reader-surah-select');
+  }
 
   const bismillahBanner = document.getElementById('reader-bismillah-banner');
   if (bismillahBanner) {
