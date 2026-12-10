@@ -3288,7 +3288,12 @@ function renderPersonalLibraryPage(tab) {
 // 16. حصن المسلم: الأذكار والعدادات التفاعلية المتقدمة
 // ═══════════════════════════════════════════════════════════════
 // اختيار ذكر ثابت طوال اليوم، ويتغير تلقائياً مع بداية كل يوم جديد.
-function initAzkarSection() { updateDailyDhikrUI(); }
+function initAzkarSection() {
+  updateDailyDhikrUI();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateDailyDhikrUI();
+  });
+}
 
 function getLocalCalendarKey(date = new Date()) {
   return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
@@ -3467,7 +3472,7 @@ function openStoryDetail(type, storyId) {
   const textEl = document.getElementById('story-detail-text');
   if (textEl) {
     textEl.replaceChildren();
-    story.content.split('\\n\\n').filter(Boolean).forEach((paragraph, index) => {
+    story.content.split('\n\n').filter(Boolean).forEach((paragraph, index) => {
       const p = document.createElement('p');
       p.className = 'story-reading-paragraph';
       p.textContent = paragraph;
