@@ -2938,3 +2938,167 @@ select:-webkit-autofill {
 }
 .council-update-banner button:disabled { opacity: .65; }
 @media (max-width: 360px) { .council-update-banner { right: 8px; left: 8px; padding: 11px; } .council-update-banner small { font-size: .7rem; } }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   المجلس — الهوية الزمردية الملكية + مشغل صوت محسّن للموبايل
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg-primary: #080f0c;
+  --bg-secondary: #101b15;
+  --bg-tertiary: #17271e;
+  --bg-input: #0c1711;
+  --gold: #c9aa5b;
+  --gold-light: #f0d98f;
+  --gold-dark: #80682b;
+  --gold-glow: rgba(201, 170, 91, .32);
+  --gold-glow-soft: rgba(201, 170, 91, .12);
+  --text-secondary: #c1c8bd;
+  --text-muted: #8d9a8e;
+  --border-gold: rgba(201, 170, 91, .34);
+  --border-gold-strong: #c9aa5b;
+  --shadow-gold: 0 5px 22px rgba(201, 170, 91, .14);
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(31, 75, 51, .24), transparent 55%),
+    linear-gradient(180deg, #080f0c 0%, #0a120e 100%);
+}
+.card,
+.date-strip {
+  background: linear-gradient(145deg, #142219, #0e1712);
+  border-color: rgba(201, 170, 91, .25);
+}
+.brand-top-banner,
+.home-prayer-hero {
+  background: linear-gradient(145deg, #17291e 0%, #0b140f 100%);
+}
+.reference-player-overlay {
+  background: rgba(2, 8, 5, .78);
+  backdrop-filter: blur(10px);
+}
+.reference-player-sheet {
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(38, 88, 57, .34), transparent 58%),
+    linear-gradient(155deg, #14271c 0%, #0c1912 58%, #09120d 100%);
+  border: 1px solid rgba(201, 170, 91, .42);
+  box-shadow: 0 -12px 42px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(240, 217, 143, .08);
+}
+.reference-player-collapse {
+  background: linear-gradient(90deg, #9d7b32, #f0d98f, #9d7b32) !important;
+  margin-bottom: 20px;
+}
+.reference-vinyl {
+  background: repeating-radial-gradient(circle at center, #030806 0 5px, #26382c 6px 9px, #080f0b 10px 14px);
+  box-shadow: 0 0 0 1px rgba(201, 170, 91, .42), 0 10px 28px rgba(0, 0, 0, .38), 0 0 24px rgba(201, 170, 91, .13);
+}
+.reference-vinyl-label {
+  border-color: var(--gold-light);
+  background: #142219;
+}
+.reference-track-title { color: #f7f4e9; }
+.reference-track-reciter {
+  color: var(--gold-light);
+  text-shadow: 0 2px 16px rgba(201, 170, 91, .14);
+}
+.reference-track-source {
+  background: rgba(4, 12, 7, .54);
+  border-color: rgba(201, 170, 91, .28);
+  color: #bdc5b9;
+}
+.reference-track-source b { color: var(--gold-light); }
+#reference-player-seek {
+  accent-color: var(--gold-light);
+  cursor: pointer;
+}
+.reference-player-times { color: #c3cbbf; }
+.reference-player-controls {
+  gap: 8px;
+  margin: 22px 0 30px;
+}
+.reference-player-controls button {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(201, 170, 91, .56);
+  background: rgba(5, 13, 8, .72) !important;
+  color: var(--gold-light) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+.reference-player-controls .reference-main-play {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f4dfa0, #c49b43) !important;
+  color: #10180f !important;
+  box-shadow: 0 5px 24px rgba(201, 170, 91, .22);
+}
+.reference-player-tools {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 8px;
+  padding-top: 18px;
+  border-top-color: rgba(201, 170, 91, .24);
+}
+.reference-player-tools button {
+  min-height: 92px;
+  justify-content: center;
+  padding: 8px 4px;
+  border: 1px solid rgba(201, 170, 91, .12);
+  border-radius: 16px;
+  background: rgba(4, 13, 8, .28) !important;
+}
+.reference-player-tools button span {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(201, 170, 91, .65);
+  background: linear-gradient(145deg, rgba(201, 170, 91, .12), rgba(5, 14, 8, .3));
+  color: var(--gold-light);
+}
+.reference-player-tools button small {
+  color: #d6d9ce;
+}
+.reference-player-controls button:active,
+.reference-player-tools button:active {
+  transform: scale(.95);
+}
+.reader-player-card {
+  background: linear-gradient(155deg, #17291e, #0b150f 76%);
+  border-color: rgba(201, 170, 91, .38);
+}
+.sleek-bottom-player {
+  background: linear-gradient(120deg, #14251b, #09130d 75%) !important;
+  border-top: 1px solid rgba(201, 170, 91, .52) !important;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, .45) !important;
+}
+@media (max-width: 430px) {
+  .reference-player-sheet {
+    max-height: 88dvh;
+    padding: 16px 14px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 26px 26px 0 0;
+  }
+  .reference-player-top {
+    min-height: 132px;
+    gap: 12px;
+  }
+  .reference-vinyl {
+    width: 96px;
+    height: 96px;
+    flex-basis: 96px;
+  }
+  .reference-vinyl-label {
+    width: 54px;
+    height: 54px;
+  }
+  .reference-track-title { font-size: .92rem; margin-bottom: 6px; }
+  .reference-track-reciter { font-size: 1.02rem; margin-bottom: 7px; }
+  .reference-track-source { font-size: .68rem; padding: 5px 7px; }
+  .reference-player-progress-wrap { margin: 18px 0 14px; }
+  .reference-player-controls { gap: 6px; margin: 16px 0 22px; }
+  .reference-player-controls button { width: 44px; height: 44px; font-size: 1.15rem; }
+  .reference-player-controls .reference-main-play { width: 62px; height: 62px; font-size: 2rem; }
+  .reference-player-tools { gap: 10px 6px; }
+  .reference-player-tools button { min-height: 82px; gap: 6px; }
+  .reference-player-tools button span { width: 48px; height: 48px; font-size: 1.35rem; }
+  .reference-player-tools button small { font-size: .72rem; }
+}
