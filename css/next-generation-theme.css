@@ -482,3 +482,45 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #ead49a;outli
 .reciter-profile-track>button{width:39px;height:39px;flex:0 0 39px;border:0;border-radius:50%;background:linear-gradient(135deg,#e9d18d,#b78c38);color:#172016;font-size:1rem}
 .reciter-profile-empty{padding:20px 14px;border:1px dashed rgba(201,170,91,.3);border-radius:15px;color:#b8c3b8;text-align:center;font-size:.82rem;line-height:1.9}
 @media(max-width:390px){.reciter-profile-hero{gap:10px;padding:12px}.reciter-profile-hero img{width:72px;height:72px;flex-basis:72px}.reciter-profile-hero h2{font-size:1rem}.reciter-profile-modes{grid-template-columns:1fr}}
+
+
+/* أجواء الشتاء — طبقة ثلج خفيفة فوق كل الصفحات */
+#winter-snow{position:fixed;inset:0;z-index:850;pointer-events:none;overflow:hidden;opacity:.48;transition:opacity .35s ease}
+#winter-snow::before,#winter-snow::after{content:"";position:absolute;inset:-110% -8% 0;pointer-events:none;will-change:transform}
+#winter-snow::before{
+ background-image:
+ radial-gradient(2px 2px at 22px 34px,rgba(255,255,255,.88) 48%,transparent 55%),
+ radial-gradient(1.5px 1.5px at 88px 112px,rgba(222,241,255,.82) 48%,transparent 56%),
+ radial-gradient(2.5px 2.5px at 164px 74px,rgba(255,255,255,.8) 48%,transparent 56%),
+ radial-gradient(1.5px 1.5px at 212px 166px,rgba(235,246,255,.7) 48%,transparent 56%);
+ background-size:260px 220px;
+ animation:councilSnowFall 18s linear infinite;
+}
+#winter-snow::after{
+ background-image:
+ radial-gradient(3px 3px at 48px 68px,rgba(255,255,255,.78) 45%,transparent 58%),
+ radial-gradient(2px 2px at 138px 154px,rgba(225,241,255,.74) 45%,transparent 58%),
+ radial-gradient(2.5px 2.5px at 228px 38px,rgba(255,255,255,.68) 45%,transparent 58%);
+ background-size:310px 270px;
+ filter:blur(.45px);
+ animation:councilSnowFall 27s linear infinite reverse,councilSnowDrift 7s ease-in-out infinite alternate;
+}
+@keyframes councilSnowFall{from{transform:translate3d(0,-8%,0)}to{transform:translate3d(-4%,48%,0)}}
+@keyframes councilSnowDrift{from{margin-left:-1.2%}to{margin-left:1.2%}}
+body.winter-effects-off #winter-snow{opacity:0}
+.winter-season-toggle{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;
+ margin-top:10px;padding:5px 11px;border:1px solid rgba(205,226,241,.25);
+ border-radius:999px;background:rgba(8,24,35,.4);color:#dcecf5;
+ font:inherit;font-size:.72rem;cursor:pointer;backdrop-filter:blur(8px);
+}
+.winter-season-toggle[aria-pressed="false"]{opacity:.58}
+.brand-top-banner{background-image:radial-gradient(ellipse at 88% 0,rgba(104,156,190,.17),transparent 48%),linear-gradient(112deg,rgba(20,43,59,.97),rgba(11,24,32,.98) 62%,rgba(24,35,38,.98))}
+.home-prayer-hero{background:radial-gradient(ellipse at 50% 0,rgba(69,119,151,.2),transparent 58%),linear-gradient(150deg,#172c39,#101b22 72%)}
+#page-home .home-grid-item{background:linear-gradient(145deg,rgba(23,43,57,.96),rgba(11,23,31,.98));border-color:rgba(177,207,226,.19)}
+.card{background:linear-gradient(145deg,rgba(22,39,51,.96),rgba(11,23,30,.98));border-color:rgba(201,170,91,.2)}
+.page-header-title{color:#e8d7ad}
+.sleek-bottom-player{background:linear-gradient(110deg,#1c3545,#101e28)!important}
+.reference-player-sheet{background:radial-gradient(ellipse at 50% 0,rgba(64,115,150,.24),transparent 50%),linear-gradient(160deg,#182d3b,#0b1720)!important}
+.bottom-nav-bar{background:rgba(7,17,24,.95)!important;border-top-color:rgba(190,215,231,.22)!important}
+@media(prefers-reduced-motion:reduce){#winter-snow::before,#winter-snow::after{animation:none!important;inset:0;background-position:0 0}}
