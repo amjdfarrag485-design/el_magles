@@ -189,6 +189,7 @@ function navigateTo(pageId) {
   STATE.currentPage = pageId;
 
   if (pageId === 'library' && typeof renderPersonalLibraryPage === 'function') renderPersonalLibraryPage();
+  if (pageId === 'reciter-profile' && typeof renderReciterProfile === 'function') renderReciterProfile();
 
   // تحديث محتوى اليوم عند العودة للرئيسية أو حصن المسلم، حتى لو ظل التطبيق مفتوحاً بعد منتصف الليل.
   if (pageId === 'home' && typeof initDailyRenewalSystem === 'function') initDailyRenewalSystem();
@@ -2818,20 +2819,58 @@ function openReciterInReader(reciterId) {
 function openReciterDirectoryItem(id, category) {
   const reciter = ALL_RECITERS_DATA.find(item => item.id === id);
   if (!reciter) return;
-  if (reciter.supportsMurattal || reciter.supportsMojawwad) {
-    openReciterInReader(id);
-    return;
+  openReciterProfile(id);
+}
+
+const RECITER_PROFILE_STATE = { id: '' };
+
+function openReciterProfile(id) {
+  const reciter = ALL_RECITERS_DATA.find(item => item.id === id);
+  if (!reciter) return;
+  RECITER_PROFILE_STATE.id = id;
+  navigateTo('reciter-profile');
+  renderReciterProfile();
+}
+
+function renderReciterProfile() {
+  const root = document.getElementById('reciter-profile-content');
+  const reciter = ALL_RECITERS_DATA.find(item => item.id === RECITER_PROFILE_STATE.id);
+  if (!root || !reciter) return;
+  const allTracks = getRareLibraryItems();
+  const reciterName = normalizeRareLibraryName(reciter.name);
+  const tracks = allTracks.filter(track =>
+    track.category === reciter.id ||
+    normalizeRareLibraryName(track.reciter) === reciterName ||
+    normalizeRareLibraryName(track.reciter).replace(/^الشيخ\\s*/, '') === reciterName.replace(/^الشيخ\\s*/, '')
+  );
+  const favorite = getFavoriteReciterIds().includes(reciter.id);
+  const hasMurattal = !!reciter.supportsMurattal;
+  const hasMojawwad = !!reciter.supportsMojawwad;
+  const modes = [];
+  if (hasMurattal) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\\'' + reciter.id + '\\')"><span>📖</span><strong>المصحف المرتل</strong><small>استمع إلى سور القرآن الكريم</small></button>');
+  if (hasMojawwad) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\\'' + reciter.id + '\\')"><span>🎙️</span><strong>المصحف المجود</strong><small>استمع إلى التلاوات المجودة</small></button>');
+  const trackMarkup = tracks.length ? tracks.map(track => {
+    const playing = STATE.modernPlayer.track && STATE.modernPlayer.track.id === track.id && STATE.isGlobalPlaying;
+    return '<article class="reciter-profile-track"><div class="reciter-profile-track-copy"><strong>' + escapeRareLibraryText(track.title) + '</strong><small>' + escapeRareLibraryText(track.badge || track.sourceTag || 'تسجيل صوتي') + ' • ' + escapeRareLibraryText(track.duration || 'المدة غير محددة') + '</small></div><button type="button" aria-label="تشغيل ' + escapeRareLibraryText(track.title) + '" onclick="playAudioItem(\\'' + escapeRareLibraryText(track.id) + '\\')">' + (playing ? 'Ⅱ' : '▶') + '</button></article>';
+  }).join('') : '<div class="reciter-profile-empty">لا توجد تسجيلات مستقلة موثقة لهذا القارئ في المكتبة حاليًا. لن نعرض تسجيلات منسوبة إليه دون مصدر.</div>';
+  root.innerHTML =
+    '<div class="reciter-profile-hero"><img src="' + escapeRareLibraryText(getSheikhAvatarImage(reciter.name, false)) + '" alt="' + escapeRareLibraryText(reciter.name) + '" onerror="this.onerror=null;this.src=\\'' + escapeRareLibraryText(getSheikhAvatarSvg(reciter.name, false)) + '\\'"><div><span>موسوعة قراء المجلس</span><h2>' + escapeRareLibraryText(reciter.name) + '</h2><p>' + escapeRareLibraryText(reciter.info || 'من أعلام التلاوة') + '</p></div></div>' +
+    '<button type="button" class="reciter-profile-favorite ' + (favorite ? 'is-favorite' : '') + '" onclick="toggleFavoriteReciterFromProfile(\\'' + reciter.id + '\\')">' + (favorite ? '♥ إزالة من المفضلين' : '♡ أضف إلى القراء المفضلين') + '</button>' +
+    (modes.length ? '<h3 class="reciter-profile-section-title">المصحف الشريف</h3><div class="reciter-profile-modes">' + modes.join('') + '</div>' : '') +
+    '<div class="reciter-profile-section-heading"><h3 class="reciter-profile-section-title">التلاوات والتسجيلات</h3><span>' + tracks.length + ' تسجيل</span></div>' +
+    '<div class="reciter-profile-tracks">' + trackMarkup + '</div>';
+}
+
+function toggleFavoriteReciterFromProfile(id) {
+  const favorites = getFavoriteReciterIds();
+  const next = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
+  try {
+    localStorage.setItem('el_magles_favorite_reciters', JSON.stringify(next));
+    renderReciterProfile();
+    showToast(next.includes(id) ? 'تمت إضافة القارئ إلى المفضلة ♥' : 'تمت إزالة القارئ من المفضلة');
+  } catch (error) {
+    showToast('تعذر حفظ المفضلة على هذا الجهاز');
   }
-  navigateTo('rare-ibtehalat');
-  rareLibraryState = {
-    view: 'tracks',
-    reciter: normalizeRareLibraryName(reciter.name),
-    group: 'all',
-    track: '',
-    search: '',
-    directoryId: reciter.id
-  };
-  renderRareLibrary();
 }
 
 function renderRecitersGrid(list) {
