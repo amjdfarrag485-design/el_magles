@@ -45,7 +45,7 @@
     const feedback = tools.querySelector('#majlis-reader-feedback');
     const setFont = () => {
       verses.style.setProperty('--majlis-verse-size', font + 'rem');
-      fontLabel.textContent = font.toFixed(2) + 'rem';
+      fontLabel.textContent = Math.round((font / 1.45) * 100) + '%';
       save({ fontSize: font });
     };
 
