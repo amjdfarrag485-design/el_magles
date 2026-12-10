@@ -3104,3 +3104,6 @@ body {
   .reference-player-tools button span { width:48px; height: 48px; font-size:1.35rem; }
   .reference-player-tools button small { font-size:.72rem; }
 }
+
+/* لا تترك مساحة أو سطرًا فارغًا للمدة عند عدم توفرها */
+.rare-track-meta small:empty{display:none!important}
