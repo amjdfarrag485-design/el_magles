@@ -1844,16 +1844,49 @@ async function downloadCurrentTrack() {
     showToast(opened?'المصدر لا يسمح بالتنزيل المباشر؛ فتحنا ملف الصوت للاستماع أو الحفظ':'تعذر فتح رابط الصوت. جرّب من مصدر التسجيل');
   }
 }
+function readSavedTracks() {
+  try { return JSON.parse(localStorage.getItem('el-magles-saved-tracks') || '[]').filter(x => x && x.id && x.url); }
+  catch (_) { return []; }
+}
 function toggleReferenceAutoSave() {
   const track=STATE.modernPlayer.track;if(!track)return;
   try{
-    const list=JSON.parse(localStorage.getItem('el-magles-saved-tracks')||'[]');
+    const list=readSavedTracks();
     const exists=list.some(x=>x.id===track.id);
-    const next=exists?list.filter(x=>x.id!==track.id):[...list,{id:track.id,title:track.title,reciter:track.reciter,url:track.url}];
+    const keep=['id','title','reciter','url','category','sourceTag','way2quran','youtubeId','duration','avatar','sheikh','lyricsQuote','credit'];
+    const saved=keep.reduce((o,k)=>{if(track[k]!==undefined)o[k]=track[k];return o;},{});
+    const next=exists?list.filter(x=>x.id!==track.id):[...list,saved];
     localStorage.setItem('el-magles-saved-tracks',JSON.stringify(next));
-    const label=document.getElementById('reference-auto-save-label');if(label)label.textContent=exists?'حفظ تلقائي':'تم الحفظ';
-    showToast(exists?'تمت إزالة التسجيل من المحفوظات':'تم حفظ التسجيل على جهازك');
+    const label=document.getElementById('reference-auto-save-label');if(label)label.textContent=exists?'حفظ':'تم الحفظ';
+    showToast(exists?'تمت إزالة التسجيل من مكتبتي':'تم حفظ التسجيل في مكتبتي');
   }catch(e){showToast('تعذر الحفظ على هذا الجهاز');}
+}
+function showSavedTracksLibrary() {
+  let panel=document.getElementById('council-saved-library-panel');
+  if(!panel){
+    panel=document.createElement('div');panel.id='council-saved-library-panel';
+    panel.className='council-saved-library-backdrop';
+    panel.innerHTML='<section class="council-saved-library" role="dialog" aria-modal="true" aria-labelledby="council-saved-library-title"><header><div><span>مكتبتك الشخصية</span><h2 id="council-saved-library-title">التسجيلات المحفوظة</h2></div><button type="button" data-saved-close aria-label="إغلاق">×</button></header><p class="council-saved-library-count" data-saved-count></p><div class="council-saved-library-list" data-saved-items></div></section>';
+    document.body.appendChild(panel);
+    panel.addEventListener('click',e=>{if(e.target===panel||e.target.closest('[data-saved-close]'))panel.remove();});
+    document.addEventListener('keydown',function closeSavedLibrary(e){if(e.key==='Escape'&&document.getElementById('council-saved-library-panel')){document.getElementById('council-saved-library-panel').remove();document.removeEventListener('keydown',closeSavedLibrary);}});
+  }
+  const saved=readSavedTracks(),list=panel.querySelector('[data-saved-items]');
+  panel.querySelector('[data-saved-count]').textContent=saved.length+' تسجيل محفوظ على هذا الجهاز';
+  list.replaceChildren();
+  if(!saved.length){const empty=document.createElement('div');empty.className='council-saved-empty';empty.textContent='مكتبتك لسه فاضية. أثناء تشغيل أي تلاوة اضغط على زر «حفظ» علشان تضيفها هنا.';list.appendChild(empty);return;}
+  saved.forEach(track=>{
+    const row=document.createElement('article');row.className='council-saved-track';
+    const avatar=document.createElement('img');avatar.alt='';avatar.loading='lazy';avatar.src=track.avatar||getSheikhAvatarImage(track.reciter||track.sheikh,false);avatar.onerror=()=>{avatar.onerror=null;avatar.src=getSheikhAvatarSvg(track.reciter||track.sheikh,false);};
+    const copy=document.createElement('div');copy.className='council-saved-copy';
+    const title=document.createElement('strong');title.textContent=track.title||'تسجيل صوتي';
+    const reciter=document.createElement('small');reciter.textContent=track.reciter||track.sheikh||'قارئ';
+    copy.append(title,reciter);
+    const play=document.createElement('button');play.type='button';play.className='council-saved-play';play.textContent='▶';play.setAttribute('aria-label','تشغيل '+(track.title||'التسجيل'));
+    play.addEventListener('click',()=>{if(track.way2quran)playWay2QuranAudio(track);else playModernTrack(track);panel.remove();});
+    const remove=document.createElement('button');remove.type='button';remove.className='council-saved-remove';remove.textContent='إزالة';remove.addEventListener('click',()=>{localStorage.setItem('el-magles-saved-tracks',JSON.stringify(readSavedTracks().filter(x=>x.id!==track.id)));showSavedTracksLibrary();});
+    row.append(avatar,copy,play,remove);list.appendChild(row);
+  });
 }
 function addCurrentTrackToQueue() {
   const track=STATE.modernPlayer.track;if(!track)return;
