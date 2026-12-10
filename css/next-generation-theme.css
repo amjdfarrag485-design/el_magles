@@ -2273,3 +2273,122 @@ html:has(:root:not([data-theme="light"])){
   .reader-custom-picker-option{min-height:57px;font-size:.91rem!important}
   .reader-custom-picker-trigger{font-size:.8rem!important}
 }
+
+
+/* مشغل المجلس — النسخة المدمجة للموبايل */
+.reference-player-overlay{
+  padding:0!important;
+  background:rgba(0,0,0,.68)!important;
+}
+.reference-player-sheet{
+  width:100%!important;
+  max-height:54dvh!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  padding:7px 12px calc(8px + env(safe-area-inset-bottom))!important;
+  border-radius:20px 20px 0 0!important;
+  border-bottom:0!important;
+  background:linear-gradient(160deg,#171717 0%,#101010 72%,#090909 100%)!important;
+  box-shadow:0 -9px 30px rgba(0,0,0,.48)!important;
+}
+.reference-player-collapse{
+  width:44px!important;height:4px!important;
+  margin:0 auto 7px!important;
+}
+.reference-player-top{
+  min-height:58px!important;
+  gap:9px!important;
+  padding:0 1px 5px!important;
+}
+.reference-vinyl{
+  flex:0 0 54px!important;width:54px!important;height:54px!important;
+  border-width:1px!important;
+  box-shadow:0 0 0 2px rgba(196,162,83,.1)!important;
+}
+.reference-vinyl-label{
+  width:38px!important;height:38px!important;border-width:1px!important;
+}
+.reference-track-title{
+  margin:0 0 2px!important;font-size:.82rem!important;line-height:1.3!important;
+}
+.reference-track-reciter{
+  margin:0 0 4px!important;font-size:.9rem!important;line-height:1.25!important;
+}
+.reference-track-source{
+  margin:1px 2px 0 0!important;padding:2px 6px!important;
+  font-size:.58rem!important;line-height:1.25!important;
+}
+.reference-player-progress-wrap{
+  margin:1px 0 2px!important;padding:0 1px!important;
+}
+#reference-player-seek{
+  height:17px!important;margin:0!important;
+}
+.reference-player-times{
+  margin-top:0!important;font-size:.68rem!important;
+}
+.reference-player-controls{
+  gap:7px!important;margin:5px 0 8px!important;padding:0!important;
+}
+.reference-player-controls button{
+  flex:0 0 34px!important;width:34px!important;height:34px!important;
+  font-size:.9rem!important;box-shadow:none!important;
+}
+.reference-player-controls .player-skip-track{
+  flex:0 0 36px!important;width:36px!important;height:36px!important;
+  border-radius:11px!important;font-size:.9rem!important;
+}
+.reference-player-controls .player-skip-track small{font-size:.46rem!important}
+.reference-player-controls .reference-main-play{
+  flex:0 0 45px!important;width:45px!important;height:45px!important;
+  border-width:1.5px!important;font-size:1.35rem!important;
+  box-shadow:0 0 0 2px rgba(210,176,99,.1)!important;
+}
+.reference-player-controls .player-repeat-control{
+  flex:0 0 34px!important;width:34px!important;height:34px!important;
+}
+.reference-player-tools{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:5px!important;margin:0!important;padding:7px 0 0!important;
+}
+.reference-player-tools button{
+  min-height:45px!important;height:45px!important;
+  flex-direction:row!important;justify-content:center!important;
+  gap:6px!important;padding:4px 5px!important;
+  border-radius:11px!important;box-shadow:none!important;
+}
+.reference-player-tools button span{
+  flex:0 0 27px!important;width:27px!important;height:27px!important;
+  font-size:.9rem!important;border-width:1px!important;
+}
+.reference-player-tools button small{
+  font-size:.64rem!important;white-space:nowrap!important;
+}
+@media(max-width:430px){
+  .reference-player-sheet{
+    max-height:54dvh!important;
+    padding:6px 10px calc(7px + env(safe-area-inset-bottom))!important;
+  }
+  .reference-player-collapse{margin-bottom:6px!important}
+  .reference-player-top{min-height:53px!important;gap:8px!important;padding-bottom:4px!important}
+  .reference-vinyl{flex-basis:49px!important;width:49px!important;height:49px!important}
+  .reference-vinyl-label{width:35px!important;height:35px!important}
+  .reference-track-title{font-size:.76rem!important}
+  .reference-track-reciter{font-size:.83rem!important}
+  .reference-track-source{font-size:.53rem!important;padding:2px 5px!important}
+  .reference-player-controls{gap:5px!important;margin:4px 0 6px!important}
+  .reference-player-controls button{flex-basis:31px!important;width:31px!important;height:31px!important}
+  .reference-player-controls .player-skip-track{flex-basis:33px!important;width:33px!important;height:33px!important}
+  .reference-player-controls .reference-main-play{flex-basis:41px!important;width:41px!important;height:41px!important}
+  .reference-player-controls .player-repeat-control{flex-basis:31px!important;width:31px!important;height:31px!important}
+  .reference-player-tools{gap:4px!important;padding-top:6px!important}
+  .reference-player-tools button{min-height:40px!important;height:40px!important;gap:4px!important}
+  .reference-player-tools button span{flex-basis:24px!important;width:24px!important;height:24px!important;font-size:.82rem!important}
+  .reference-player-tools button small{font-size:.59rem!important}
+}
+@media(max-height:740px){
+  .reference-player-sheet{max-height:58dvh!important}
+  .reference-player-top{min-height:48px!important}
+  .reference-player-controls{margin:3px 0 5px!important}
+  .reference-player-tools button{min-height:37px!important;height:37px!important}
+}
