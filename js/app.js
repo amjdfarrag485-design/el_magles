@@ -126,6 +126,7 @@ function initIslamicApp() {
     runInitStep('إذاعة القرآن', initRadioSection);
     runInitStep('النوادر والابتهالات', initRareAndIbtehalatSection);
     runInitStep('موسوعة القراء', initRecitersEncyclopedia);
+    runInitStep('تحديث مكتبة القراء الرسمية', loadMp3QuranV4Catalog);
     runInitStep('حصن المسلم', initAzkarSection);
     runInitStep('قصص الأنبياء', initStoriesSection);
     runInitStep('المسبحة', initTasbeehSection);
@@ -2790,6 +2791,96 @@ function normalizeArabicSearchText(value) {
     .replace(/ة/g, 'ه')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+
+// فهرس MP3Quran v4: نضيف فقط المصاحف الكاملة التي يعلن المصدر عن ملفاتها بوضوح.
+// لا نخمّن أسماء الملفات أو روابط السيرفرات؛ نستخدم audio.base والنمط الرسمي الموثق.
+const MP3QURAN_V4_CACHE_KEY = 'el-magles-mp3quran-v4-catalog';
+const MP3QURAN_V4_CACHE_TTL = 24 * 60 * 60 * 1000;
+
+async function loadMp3QuranV4Catalog() {
+  let catalogue = null;
+  try {
+    const cached = JSON.parse(localStorage.getItem(MP3QURAN_V4_CACHE_KEY) || 'null');
+    if (cached && cached.expiresAt > Date.now() && Array.isArray(cached.data)) catalogue = cached.data;
+  } catch (_) {}
+
+  if (!catalogue) {
+    const response = await fetch('https://api.mp3quran.net/v4/reciters?all=true&include=recitations&locale=ar', {
+      headers: { Accept: 'application/json' },
+      cache: 'default'
+    });
+    if (!response.ok) throw new Error('MP3Quran v4 catalogue unavailable: ' + response.status);
+    const payload = await response.json();
+    catalogue = payload && payload.data;
+    if (!Array.isArray(catalogue)) throw new Error('Unexpected MP3Quran v4 response');
+    try {
+      localStorage.setItem(MP3QURAN_V4_CACHE_KEY, JSON.stringify({
+        expiresAt: Date.now() + MP3QURAN_V4_CACHE_TTL,
+        data: catalogue
+      }));
+    } catch (_) {}
+  }
+
+  const normalize = value => normalizeArabicSearchText(value).replace(/[\\sـ]/g, '');
+  let added = 0;
+  let updated = 0;
+
+  catalogue.forEach(sourceReciter => {
+    if (!sourceReciter || !sourceReciter.name || !sourceReciter.code) return;
+    const recitations = Array.isArray(sourceReciter.recitations) ? sourceReciter.recitations : [];
+    recitations.forEach(recitation => {
+      const style = String(recitation.style || '').toLowerCase();
+      if (style !== 'murattal' && style !== 'mojawwad') return;
+      const coverage = recitation.coverage && Array.isArray(recitation.coverage.surahs)
+        ? recitation.coverage.surahs
+        : Array.isArray(recitation.surahs) ? recitation.surahs : [];
+      const hasAllSurahs = coverage.length === 114 &&
+        new Set(coverage.map(Number)).size === 114 &&
+        Array.from({ length: 114 }, (_, index) => coverage.some(number => Number(number) === index + 1)).every(Boolean);
+      const audio = recitation.audio || {};
+      const files = audio.files || {};
+      const base = typeof audio.base === 'string' ? audio.base : '';
+      const originalPattern = typeof files.original === 'string' ? files.original : '';
+      // هذا الإصدار من مشغل المصحف يستخدم نمط 001.mp3؛ أي نمط آخر يُترك دون تخمين.
+      if (!hasAllSurahs || !/^https:\\/\\//i.test(base) || !/\\/$/.test(base) || originalPattern !== '{surah:03d}.mp3') return;
+
+      const nameKey = normalize(sourceReciter.name);
+      let existing = ALL_RECITERS_DATA.find(item => normalize(item.name) === nameKey);
+      const isMojawwad = style === 'mojawwad';
+      const serverKey = isMojawwad ? 'serverMojawwad' : 'serverMurattal';
+      const supportKey = isMojawwad ? 'supportsMojawwad' : 'supportsMurattal';
+      if (existing) {
+        if (!existing[serverKey] || !existing[supportKey]) {
+          existing[serverKey] = base;
+          existing[supportKey] = true;
+          existing.info = (existing.info || '') + (isMojawwad ? ' • مصحف مجود كامل من MP3Quran' : ' • مصحف مرتل كامل من MP3Quran');
+          updated++;
+        }
+      } else {
+        existing = {
+          id: 'mp3quran_v4_' + sourceReciter.code.replace(/[^a-z0-9_-]/gi, '_') + '_' + style,
+          name: sourceReciter.name,
+          category: 'golden',
+          supportsMurattal: !isMojawwad,
+          supportsMojawwad: isMojawwad,
+          serverMurattal: isMojawwad ? '' : base,
+          serverMojawwad: isMojawwad ? base : '',
+          info: 'مصحف كامل موثق من مكتبة MP3Quran الرسمية'
+        };
+        ALL_RECITERS_DATA.push(existing);
+        added++;
+      }
+    });
+  });
+
+  if (added || updated) {
+    renderRecitersGrid(getFilteredReciters());
+    populateReaderReciters();
+    console.info('[المجلس] تم تحديث فهرس MP3Quran v4:', { added, updated });
+  }
+  return { added, updated };
 }
 
 function getFilteredReciters() {
