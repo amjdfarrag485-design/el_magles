@@ -1893,3 +1893,112 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 @media(prefers-reduced-motion:reduce){
   .card,#page-home .home-grid-item{transition:none!important}
 }
+
+
+
+/* المجلس — الوضع الليلي الأسود الفاخر (مع الحفاظ على الوضع النهاري) */
+:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg-primary:#050505;
+  --bg-secondary:#101010;
+  --bg-tertiary:#191919;
+  --bg-input:#0c0c0c;
+  --ui-page:#050505;
+  --ui-card:#101010;
+  --ui-raised:#191919;
+  --ui-input:#0c0c0c;
+  --ui-overlay:rgba(0,0,0,.97);
+  --ui-ink:#f5f2e9;
+  --ui-copy:#c9c5ba;
+  --ui-muted:#99958b;
+  --ui-gold:#c9aa63;
+  --ui-gold-ink:#ead9a5;
+  --ui-border:rgba(201,170,99,.23);
+  --ui-control-bg:#191919;
+  --ui-control-ink:#f5f2e9;
+  --quran-ink:#f2ecd9;
+  --quran-paper:#101010;
+  --quran-active-paper:#242018;
+  --surface-card:#101010;
+  --surface-overlay:#090909;
+  --surface-input:#0c0c0c;
+  --text-primary:#f5f2e9;
+  --text-secondary:#c9c5ba;
+  --text-muted:#99958b;
+  --council-emerald-950:#050505;
+  --council-emerald-900:#101010;
+  --council-emerald-800:#191919;
+  --council-emerald-700:#242424;
+}
+:root:not([data-theme="light"]) html,
+:root:not([data-theme="light"]) body,
+html:has(:root:not([data-theme="light"])){
+  background:#050505!important;
+}
+:root:not([data-theme="light"]) body{
+  background:#050505!important;
+}
+:root:not([data-theme="light"]) .brand-top-banner,
+:root:not([data-theme="light"]) .home-prayer-hero,
+:root:not([data-theme="light"]) #page-home .home-grid-item,
+:root:not([data-theme="light"]) .sleek-bottom-player,
+:root:not([data-theme="light"]) .reference-player-sheet{
+  background:#101010!important;
+  border-color:rgba(201,170,99,.27)!important;
+}
+:root:not([data-theme="light"]) .card,
+:root:not([data-theme="light"]) .modal-content,
+:root:not([data-theme="light"]) .council-auth-dialog,
+:root:not([data-theme="light"]) .daily-dhikr-card,
+:root:not([data-theme="light"]) .story-library-card,
+:root:not([data-theme="light"]) .stories-intro-panel,
+:root:not([data-theme="light"]) #page-reciters .reciter-card,
+:root:not([data-theme="light"]) #page-reciters .reciters-welcome-panel{
+  background:#111!important;
+  color:#f5f2e9!important;
+  border-color:rgba(201,170,99,.22)!important;
+}
+:root:not([data-theme="light"]) .bottom-nav-bar{
+  background:rgba(5,5,5,.98)!important;
+  border-top-color:rgba(201,170,99,.24)!important;
+}
+:root:not([data-theme="light"]) .mini-prayer-item,
+:root:not([data-theme="light"]) .date-strip,
+:root:not([data-theme="light"]) .reader-player-card,
+:root:not([data-theme="light"]) .reference-player-tools button,
+:root:not([data-theme="light"]) .reference-player-controls button{
+  background:#191919!important;
+}
+:root:not([data-theme="light"]) #reader-verses-container,
+:root:not([data-theme="light"]) .reader-verses-container,
+:root:not([data-theme="light"]) #reader-verses-container .verse,
+:root:not([data-theme="light"]) .reader-verses-container .verse{
+  background-color:#101010!important;
+  color:#f2ecd9!important;
+}
+:root:not([data-theme="light"]) #reader-verses-container .verse.active,
+:root:not([data-theme="light"]) .reader-verses-container .verse.active{
+  background:#242018!important;
+}
+:root:not([data-theme="light"]) .brand-main-title{
+  background:linear-gradient(115deg,#fff8e8 8%,#ead9a5 58%,#c9aa63)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+}
+:root:not([data-theme="light"]) .home-prayer-hero{
+  background:#101010!important;
+}
+:root:not([data-theme="light"]) .home-prayer-hero .prayer-hero-time,
+:root:not([data-theme="light"]) .home-prayer-hero .prayer-hero-badge,
+:root:not([data-theme="light"]) .home-prayer-hero .prayer-hero-location,
+:root:not([data-theme="light"]) .home-prayer-hero .prayer-hero-location span{
+  color:#ead9a5!important;
+}
+:root:not([data-theme="light"]) #page-home .home-grid-name,
+:root:not([data-theme="light"]) .reference-player-title,
+:root:not([data-theme="light"]) .reference-track-title{color:#f5f2e9!important}
+:root:not([data-theme="light"]) #page-home .home-grid-desc{color:#c9c5ba!important}
+:root:not([data-theme="light"]) input,
+:root:not([data-theme="light"]) select,
+:root:not([data-theme="light"]) textarea{
+  background:#0c0c0c!important;color:#f5f2e9!important;
+}
