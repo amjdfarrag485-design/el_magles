@@ -2649,12 +2649,17 @@ function getAllAudioItems() {
 
 let rareLibraryState={view:'sheikhs',reciter:'',group:'',track:'',search:''};
 function normalizeRareLibraryName(v){return String(v||'').replace(/الشيخ\s*/g,'').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
+function isValidReciterDisplayName(value){
+ const normalized=normalizeArabicSearchText(value).replace(/\\s/g,'');
+ const invalid=new Set(['اخيلعبدالحي روا'.replace(/\\s/g,''),'استاذزامري','غيرمحدد','غيرمعروف','']);
+ return !invalid.has(normalized) && /[\\u0621-\\u064A]/.test(String(value||'')) && String(value||'').trim().length>=4;
+}
 function escapeRareLibraryText(v){return String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function getRareLibraryItems(){
  // اعرض كل تلاوة أو ابتهال كعنصر مستقل قابل للتشغيل داخل المجلس.
  // لا نعرض صفحات الفهارس والقوائم الخارجية كأنها تسجيلات منفردة.
  return getAllAudioItems().filter(x=>{
-  if(!x||!x.id||!x.title||!x.reciter)return false;
+  if(!x||!x.id||!x.title||!isValidReciterDisplayName(x.reciter))return false;
   if(x.way2quran||x.youtubeId)return true;
   const url=String(x.url||x.audioUrl||'').trim().toLowerCase();
   return /\.(mp3|m4a|aac|ogg|opus|wav)(?:[?#]|$)/.test(url) ||
@@ -2769,7 +2774,7 @@ function renderRareLibrary(){
    const playing=STATE.modernPlayer.track&&STATE.modernPlayer.track.id===x.id&&STATE.isGlobalPlaying;
    const avatar=escapeRareLibraryText(getSheikhAvatarImage(x.reciter,false));
    const fallback=escapeRareLibraryText(getSheikhAvatarSvg(x.reciter,false));
-   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(x.reciter)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(x.reciter)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+escapeRareLibraryText(x.duration||'المدة غير محددة')+'</small></div></div>'+renderRareTrackActions(x,playing)+'</article>';
+   return '<article class="rare-library-track rare-library-track-classic '+(playing?'is-playing':'')+'"><span class="rare-track-avatar"><img src="'+avatar+'" alt="'+escapeRareLibraryText(x.reciter)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+fallback+'\'"></span><div class="rare-track-copy"><strong>'+escapeRareLibraryText(x.title)+'</strong><span>'+escapeRareLibraryText(x.reciter)+'</span><div class="rare-track-meta"><span>'+escapeRareLibraryText(x.badge||x.sourceTag||'تسجيل نادر')+'</span><small>'+(x.duration && !/غير محدد|غير محددة|غير معروف/.test(String(x.duration)) ? escapeRareLibraryText(x.duration) : '')+'</small></div></div>'+renderRareTrackActions(x,playing)+'</article>';
   }).join('')+'</div>';
   if(!list.length)body='<div class="rare-library-empty">لا توجد تسجيلات مطابقة للبحث.</div>';
  }else if(rareLibraryState.view==='sheikhs'){
