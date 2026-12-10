@@ -85,51 +85,23 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initCouncilTheme() {
-  const key = 'el-magles-color-mode';
   const root = document.documentElement;
-  let mode = root.dataset.theme;
-  if (mode !== 'light' && mode !== 'dark') {
-    try { mode = localStorage.getItem(key); } catch (_) {}
-  }
-  if (mode !== 'light' && mode !== 'dark') {
-    mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-  applyCouncilTheme(mode);
-  const button = document.getElementById('council-theme-toggle');
-  if (button) button.addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    applyCouncilTheme(next);
-    try { localStorage.setItem(key, next); root.dataset.themePreference = next; } catch (_) {}
-  });
-  if (window.matchMedia) {
-    const media = window.matchMedia('(prefers-color-scheme: light)');
-    const onSystemChange = event => {
-      let saved = null;
-      try { saved = localStorage.getItem(key); } catch (_) {}
-      if (!saved) applyCouncilTheme(event.matches ? 'light' : 'dark');
-    };
-    if (media.addEventListener) media.addEventListener('change', onSystemChange);
-    else if (media.addListener) media.addListener(onSystemChange);
-  }
+  root.dataset.theme = 'dark';
+  root.dataset.themePreference = 'dark';
+  root.style.colorScheme = 'dark';
+  try { localStorage.setItem('el-magles-color-mode', 'dark'); } catch (_) {}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', '#050505');
 }
 
-function applyCouncilTheme(mode) {
-  const light = mode === 'light';
-  document.documentElement.dataset.theme = light ? 'light' : 'dark';
-  document.documentElement.style.colorScheme = light ? 'light' : 'dark';
-  const button = document.getElementById('council-theme-toggle');
-  if (button) {
-    button.setAttribute('aria-pressed', String(light));
-    const nextLabel = light ? 'الوضع الليلي' : 'الوضع النهاري';
-    button.setAttribute('aria-label', 'التبديل إلى ' + nextLabel);
-    button.setAttribute('title', 'التبديل إلى ' + nextLabel);
-    const icon = button.querySelector('.council-theme-icon');
-    const label = button.querySelector('.council-theme-label');
-    if (icon) icon.textContent = light ? '🌙' : '☀️';
-    if (label) label.textContent = nextLabel;
-  }
+function applyCouncilTheme() {
+  const root = document.documentElement;
+  root.dataset.theme = 'dark';
+  root.dataset.themePreference = 'dark';
+  root.style.colorScheme = 'dark';
+  try { localStorage.setItem('el-magles-color-mode', 'dark'); } catch (_) {}
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', light ? '#f5f1e7' : '#090f0d');
+  if (meta) meta.setAttribute('content', '#050505');
 }
 
 function initWinterSeasonEffect() {
