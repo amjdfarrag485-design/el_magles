@@ -2823,7 +2823,7 @@ async function loadMp3QuranV4Catalog() {
     } catch (_) {}
   }
 
-  const normalize = value => normalizeArabicSearchText(value).replace(/[\\sـ]/g, '');
+  const normalize = value => normalizeArabicSearchText(value).replace(/[\sـ]/g, '');
   let added = 0;
   let updated = 0;
 
@@ -2844,7 +2844,7 @@ async function loadMp3QuranV4Catalog() {
       const base = typeof audio.base === 'string' ? audio.base : '';
       const originalPattern = typeof files.original === 'string' ? files.original : '';
       // هذا الإصدار من مشغل المصحف يستخدم نمط 001.mp3؛ أي نمط آخر يُترك دون تخمين.
-      if (!hasAllSurahs || !/^https:\\/\\//i.test(base) || !/\\/$/.test(base) || originalPattern !== '{surah:03d}.mp3') return;
+      if (!hasAllSurahs || !/^https:\/\//i.test(base) || !/\/$/.test(base) || originalPattern !== '{surah:03d}.mp3') return;
 
       const nameKey = normalize(sourceReciter.name);
       let existing = ALL_RECITERS_DATA.find(item => normalize(item.name) === nameKey);
