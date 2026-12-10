@@ -83,8 +83,29 @@ document.addEventListener('DOMContentLoaded', () => {
   initIslamicApp();
 });
 
+function initWinterSeasonEffect() {
+  const snow = document.getElementById('winter-snow');
+  if (!snow) return;
+  let enabled = true;
+  try { enabled = localStorage.getItem('el-magles-winter-effects') !== 'off'; } catch (_) {}
+  document.body.classList.toggle('winter-effects-off', !enabled);
+  const button = document.getElementById('winter-season-toggle');
+  if (button) {
+    button.setAttribute('aria-pressed', String(enabled));
+    button.textContent = enabled ? '❄️ أجواء الشتاء' : '❄️ تشغيل أجواء الشتاء';
+    button.addEventListener('click', () => {
+      enabled = !enabled;
+      document.body.classList.toggle('winter-effects-off', !enabled);
+      button.setAttribute('aria-pressed', String(enabled));
+      button.textContent = enabled ? '❄️ أجواء الشتاء' : '❄️ تشغيل أجواء الشتاء';
+      try { localStorage.setItem('el-magles-winter-effects', enabled ? 'on' : 'off'); } catch (_) {}
+    });
+  }
+}
+
 function initIslamicApp() {
   console.log('🕌 بدء تشغيل تطبيق المجلس - الموسوعة القرآنية والابتهالات...');
+  initWinterSeasonEffect();
 
   // لا نسمح بتعطل قسم واحد بإيقاف التطبيق بالكامل.
   const runInitStep = (label, task) => {
