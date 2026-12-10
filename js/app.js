@@ -2103,7 +2103,7 @@ function playModernTrack(track) {
   const minBar = document.getElementById('minimized-floating-bar');
   if (minBar) minBar.style.display = 'none';
 
-  updateModernPlayBtn(true);
+  // تتولى أحداث play/playing تحديث حالة الزر بعد بدء التشغيل الفعلي.
 
   // تحديث تمييز الكارت النشط في القوائم
   document.querySelectorAll('.audio-item-card, .media-audio-card').forEach(c => {
