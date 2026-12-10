@@ -188,6 +188,8 @@ function navigateTo(pageId) {
 
   STATE.currentPage = pageId;
 
+  if (pageId === 'library' && typeof renderPersonalLibraryPage === 'function') renderPersonalLibraryPage();
+
   // تحديث محتوى اليوم عند العودة للرئيسية أو حصن المسلم، حتى لو ظل التطبيق مفتوحاً بعد منتصف الليل.
   if (pageId === 'home' && typeof initDailyRenewalSystem === 'function') initDailyRenewalSystem();
 
@@ -2875,6 +2877,109 @@ function filterRecitersCategory(category) {
 
 function searchReciters() {
   renderRecitersGrid(getFilteredReciters());
+}
+
+
+
+// ═══════════════════════════════════════════════════════════════
+// مكتبتي — التسجيلات المحفوظة وقائمة الاستماع والقراء المفضلون
+// البيانات محلية على الجهاز ولا تتطلب حساباً.
+const PERSONAL_LIBRARY_STATE = { tab: 'saved' };
+
+function renderPersonalLibraryPage(tab) {
+  if (tab) PERSONAL_LIBRARY_STATE.tab = tab;
+  const root = document.getElementById('personal-library-content');
+  if (!root) return;
+  const saved = readSavedTracks();
+  const queue = readAudioQueue();
+  const favoriteIds = getFavoriteReciterIds();
+  const favorites = ALL_RECITERS_DATA.filter(r => favoriteIds.includes(r.id));
+  const counts = {
+    saved: saved.length,
+    queue: queue.length,
+    favorites: favorites.length
+  };
+  root.innerHTML = `
+    <div class="personal-library-summary">
+      <div class="personal-library-summary-card"><strong>${counts.saved}</strong><span>تسجيل محفوظ</span></div>
+      <div class="personal-library-summary-card"><strong>${counts.queue}</strong><span>في قائمة الاستماع</span></div>
+      <div class="personal-library-summary-card"><strong>${counts.favorites}</strong><span>قارئ مفضل</span></div>
+    </div>
+    <div class="personal-library-tabs" role="tablist" aria-label="أقسام مكتبتي">
+      <button type="button" role="tab" aria-selected="${PERSONAL_LIBRARY_STATE.tab === 'saved'}" class="${PERSONAL_LIBRARY_STATE.tab === 'saved' ? 'active' : ''}" onclick="renderPersonalLibraryPage('saved')">المحفوظات</button>
+      <button type="button" role="tab" aria-selected="${PERSONAL_LIBRARY_STATE.tab === 'queue'}" class="${PERSONAL_LIBRARY_STATE.tab === 'queue' ? 'active' : ''}" onclick="renderPersonalLibraryPage('queue')">قائمة الاستماع</button>
+      <button type="button" role="tab" aria-selected="${PERSONAL_LIBRARY_STATE.tab === 'favorites'}" class="${PERSONAL_LIBRARY_STATE.tab === 'favorites' ? 'active' : ''}" onclick="renderPersonalLibraryPage('favorites')">القراء المفضلون</button>
+    </div>
+    <div class="personal-library-list" id="personal-library-list"></div>`;
+  const list = root.querySelector('#personal-library-list');
+  const items = PERSONAL_LIBRARY_STATE.tab === 'saved' ? saved : PERSONAL_LIBRARY_STATE.tab === 'queue' ? queue : favorites;
+  if (!items.length) {
+    const empty = document.createElement('div');
+    empty.className = 'personal-library-empty';
+    empty.textContent = PERSONAL_LIBRARY_STATE.tab === 'saved'
+      ? 'لسه مفيش تسجيلات محفوظة. احفظ أي تلاوة من المشغل وهتظهر هنا.'
+      : PERSONAL_LIBRARY_STATE.tab === 'queue'
+        ? 'قائمة الاستماع فاضية. أضف التلاوات إليها من زر «القائمة» في المشغل.'
+        : 'لسه مفيش قراء في المفضلة. اضغط على علامة القلب في بطاقة القارئ.';
+    list.appendChild(empty);
+    return;
+  }
+  items.forEach((item, index) => {
+    const row = document.createElement('article');
+    row.className = 'personal-library-item';
+    const avatar = document.createElement('img');
+    avatar.loading = 'lazy';
+    avatar.alt = '';
+    const isReciter = PERSONAL_LIBRARY_STATE.tab === 'favorites';
+    const personName = isReciter ? item.name : (item.reciter || item.sheikh || 'قارئ');
+    avatar.src = isReciter ? getSheikhAvatarImage(personName) : (item.avatar || getSheikhAvatarImage(personName));
+    avatar.onerror = () => { avatar.onerror = null; avatar.src = getSheikhAvatarSvg(personName); };
+    const copy = document.createElement('div');
+    copy.className = 'personal-library-item-copy';
+    const title = document.createElement('strong');
+    title.textContent = isReciter ? item.name : (item.title || 'تسجيل صوتي');
+    const subtitle = document.createElement('small');
+    subtitle.textContent = isReciter ? (item.info || 'قارئ من موسوعة المجلس') : personName;
+    copy.append(title, subtitle);
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.className = 'personal-library-item-play';
+    action.textContent = isReciter ? 'استكشف' : '▶';
+    action.setAttribute('aria-label', isReciter ? 'فتح صفحة القارئ ' + personName : 'تشغيل ' + (item.title || 'التسجيل'));
+    action.addEventListener('click', () => {
+      if (isReciter) {
+        openReciterDirectoryItem(item.id, item.category);
+      } else {
+        if (item.way2quran) playWay2QuranAudio(item);
+        else playModernTrack(item);
+      }
+    });
+    row.append(avatar, copy, action);
+    if (!isReciter) {
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'personal-library-item-remove';
+      remove.textContent = 'إزالة';
+      remove.addEventListener('click', () => {
+        const key = PERSONAL_LIBRARY_STATE.tab === 'saved' ? 'el-magles-saved-tracks' : 'el-magles-audio-queue';
+        const current = PERSONAL_LIBRARY_STATE.tab === 'saved' ? readSavedTracks() : readAudioQueue();
+        current.splice(index, 1);
+        if (PERSONAL_LIBRARY_STATE.tab === 'saved') localStorage.setItem(key, JSON.stringify(current));
+        else writeAudioQueue(current);
+        renderPersonalLibraryPage();
+      });
+      row.appendChild(remove);
+    }
+    list.appendChild(row);
+  });
+  if (PERSONAL_LIBRARY_STATE.tab === 'queue' && queue.length) {
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'personal-library-clear';
+    clear.textContent = 'مسح قائمة الاستماع';
+    clear.addEventListener('click', () => { writeAudioQueue([]); renderPersonalLibraryPage(); showToast('تم مسح قائمة الاستماع'); });
+    list.appendChild(clear);
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════
