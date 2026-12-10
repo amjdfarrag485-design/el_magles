@@ -1472,3 +1472,21 @@ select option{background:var(--ui-card)!important;color:var(--ui-ink)!important}
 :root[data-theme="light"] .council-theme-toggle{
  background:#eee8d8!important;color:#394b39!important;-webkit-text-fill-color:#394b39!important;
 }
+
+
+/* أيقونة الحساب وصور الابتهالات: خلفية ثابتة وبديل مرئي */
+.council-account-trigger{
+ display:grid!important;place-items:center;padding:0!important;
+ background:var(--ui-control-bg)!important;color:var(--ui-gold-ink)!important;
+ border:1px solid var(--ui-border)!important;
+ -webkit-text-fill-color:var(--ui-gold-ink)!important;
+ font-size:1.35rem!important;line-height:1
+}
+.council-account-trigger span{display:block;line-height:1}
+.rare-track-avatar{
+ display:grid;place-items:center;flex:0 0 68px;
+ background:linear-gradient(145deg,#203d2d,#101b15)!important;
+ border-color:var(--ui-border)!important;
+}
+.rare-track-avatar img{display:block;width:100%;height:100%;object-fit:cover;background:transparent}
+:root[data-theme="light"] .rare-track-avatar{background:#e9e2d0!important}
