@@ -3013,7 +3013,7 @@ async function loadMp3QuranProfileCatalog(reciter) {
     if (!mount.children.length) mount.innerHTML = '<div class="reciter-profile-empty">لا توجد ملفات صوتية متاحة للعرض حاليًا.</div>';
   } catch (error) {
     console.warn('[المجلس] تعذر تحميل تلاوات MP3Quran:', error);
-    if (mount.isConnected) mount.innerHTML = '<div class="reciter-profile-empty">تعذر الاتصال بمكتبة MP3Quran الآن. حاول مرة أخرى لاحقًا.</div>';
+    if (mount.isConnected) mount.innerHTML = '<div class="reciter-profile-empty">تعذر الاتصال بمكتبة MP3Quran الآن. <button type="button" class="way2quran-surah-button" onclick="loadMp3QuranProfileCatalog(ALL_RECITERS_DATA.find(item => item.id === RECITER_PROFILE_STATE.id))">إعادة المحاولة</button></div>';
   }
 }
 
@@ -3021,7 +3021,8 @@ async function playMp3QuranV4Track(cfg) {
   if (!cfg || !cfg.recitationCode || !cfg.surahNumber) return;
   try {
     showToast('جاري تجهيز التلاوة من MP3Quran…');
-    const endpoint = 'https://api.mp3quran.net/v4/recitations/' + encodeURIComponent(cfg.recitationCode) + '/surahs/' + cfg.surahNumber;
+    const recitationPath = String(cfg.recitationCode).split('/').map(part => encodeURIComponent(part)).join('/');
+    const endpoint = 'https://api.mp3quran.net/v4/recitations/' + recitationPath + '/surahs/' + Number(cfg.surahNumber);
     const response = await fetch(endpoint, { headers: { Accept: 'application/json' }, cache: 'default' });
     if (!response.ok) throw new Error('Audio URL unavailable: ' + response.status);
     const payload = await response.json();
