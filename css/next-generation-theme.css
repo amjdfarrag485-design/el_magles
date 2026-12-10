@@ -2002,3 +2002,9 @@ html:has(:root:not([data-theme="light"])){
 :root:not([data-theme="light"]) textarea{
   background:#0c0c0c!important;color:#f5f2e9!important;
 }
+
+
+/* الوضع الداكن فقط: منع أي تفضيل قديم من إعادة الألوان الفاتحة */
+:root, :root[data-theme="light"], :root[data-theme="dark"] {
+  color-scheme: dark !important;
+}
