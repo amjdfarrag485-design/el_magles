@@ -3006,7 +3006,7 @@ function getFilteredReciters() {
       filter === 'favorites' && favorites.includes(reciter.id) ||
       reciter.category === filter;
     const searchable = normalizeArabicSearchText(reciter.name + ' ' + (reciter.info || ''));
-    return matchesFilter && (!query || searchable.includes(query));
+    return isValidReciterDisplayName(reciter.name) && matchesFilter && (!query || searchable.includes(query));
   });
 }
 
