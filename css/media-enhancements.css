@@ -1,37 +1,37 @@
 /* المجلس — تحسينات واجهة الصوت والفيديو */
-.rare-library-track-classic { gap: 10px; }
-.rare-library-track-classic .rare-track-copy { min-width: 0; }
-.rare-track-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.rare-library-track-classic { gap:10px; }
+.rare-library-track-classic .rare-track-copy { min-width:0; }
+.rare-track-actions { display:flex; align-items: center; gap:7px; flex-shrink: 0; }
 .rare-track-video,
 .rare-track-play {
-  min-width: 42px;
+  min-width:42px;
   min-height: 42px;
-  border-radius: 14px;
+  border-radius:14px;
   border: 1px solid rgba(205, 174, 83, .62);
-  display: inline-flex;
+  display:inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content:center;
   font: inherit;
-  font-weight: 800;
+  font-weight:800;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color:transparent;
 }
 .rare-track-video {
-  padding: 0 12px;
+  padding:0 12px;
   color: #f4df9c;
-  background: rgba(205, 174, 83, .09);
+  background:var(--palette-bg-6fd03bf6);
   font-size: .78rem;
 }
 .rare-track-play {
-  width: 44px;
+  width:44px;
   color: #17150f;
-  background: linear-gradient(145deg, #f5df9a, #c49a35);
+  background:linear-gradient(145deg, var(--palette-bg-944f53ba), var(--palette-bg-bf70563e));
   font-size: 1rem;
 }
 .rare-track-video:active,
-.rare-track-play:active { transform: scale(.96); }
+.rare-track-play:active { transform:scale(.96); }
 @media (max-width: 380px) {
-  .rare-library-track-classic { gap: 7px; }
-  .rare-track-actions { gap: 5px; }
-  .rare-track-video { padding: 0 8px; }
+  .rare-library-track-classic { gap:7px; }
+  .rare-track-actions { gap:5px; }
+  .rare-track-video { padding:0 8px; }
 }
