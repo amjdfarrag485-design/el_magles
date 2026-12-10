@@ -2442,7 +2442,20 @@ function getAllAudioItems() {
 let rareLibraryState={view:'sheikhs',reciter:'',group:'',track:'',search:''};
 function normalizeRareLibraryName(v){return String(v||'').replace(/الشيخ\s*/g,'').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
 function escapeRareLibraryText(v){return String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-function getRareLibraryItems(){return getAllAudioItems().filter(x=>x&&x.id&&x.title&&x.reciter&&(x.url||x.audioUrl||x.externalUrl));}
+function getRareLibraryItems(){
+ // اعرض كل تلاوة أو ابتهال كعنصر مستقل قابل للتشغيل داخل المجلس.
+ // لا نعرض صفحات الفهارس والقوائم الخارجية كأنها تسجيلات منفردة.
+ return getAllAudioItems().filter(x=>{
+  if(!x||!x.id||!x.title||!x.reciter)return false;
+  if(x.way2quran||x.youtubeId)return true;
+  const url=String(x.url||x.audioUrl||'').trim().toLowerCase();
+  return /\\.(mp3|m4a|aac|ogg|opus|wav)(?:[?#]|$)/.test(url) ||
+   url.includes('/download?original=1') ||
+   url.includes('archive.org/download/') ||
+   url.includes('cdn.mp3quran.net') ||
+   /server\\d+\\.mp3quran\\.net/.test(url);
+ });
+}
 function getRareLibraryGroups(items){
  const text=x=>[x.sourceTag,x.badge,x.desc,x.title,x.versionTag].filter(Boolean).join(' ');
  const mushaf=items.filter(x=>/المصحف|مصحف|مرتل|مجود/.test(text(x)));
