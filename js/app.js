@@ -2794,9 +2794,8 @@ function normalizeArabicSearchText(value) {
 }
 
 
-// فهرس MP3Quran v4: نضيف فقط المصاحف الكاملة التي يعلن المصدر عن ملفاتها بوضوح.
-// لا نخمّن أسماء الملفات أو روابط السيرفرات؛ نستخدم audio.base والنمط الرسمي الموثق.
-const MP3QURAN_V4_CACHE_KEY = 'el-magles-mp3quran-v4-catalog';
+// فهرس القراء الرسمي من MP3Quran v4.
+const MP3QURAN_V4_CACHE_KEY = 'el-magles-mp3quran-v4-catalog-v2';
 const MP3QURAN_V4_CACHE_TTL = 24 * 60 * 60 * 1000;
 
 async function loadMp3QuranV4Catalog() {
@@ -2805,82 +2804,45 @@ async function loadMp3QuranV4Catalog() {
     const cached = JSON.parse(localStorage.getItem(MP3QURAN_V4_CACHE_KEY) || 'null');
     if (cached && cached.expiresAt > Date.now() && Array.isArray(cached.data)) catalogue = cached.data;
   } catch (_) {}
-
   if (!catalogue) {
-    const response = await fetch('https://api.mp3quran.net/v4/reciters?all=true&include=recitations&locale=ar', {
-      headers: { Accept: 'application/json' },
-      cache: 'default'
+    const response = await fetch('https://api.mp3quran.net/v4/reciters?all=true&locale=ar', {
+      headers: { Accept: 'application/json' }, cache: 'no-store'
     });
-    if (!response.ok) throw new Error('MP3Quran v4 catalogue unavailable: ' + response.status);
+    if (!response.ok) throw new Error('MP3Quran reciters unavailable: ' + response.status);
     const payload = await response.json();
     catalogue = payload && payload.data;
-    if (!Array.isArray(catalogue)) throw new Error('Unexpected MP3Quran v4 response');
+    if (!Array.isArray(catalogue)) throw new Error('Unexpected MP3Quran reciters response');
     try {
       localStorage.setItem(MP3QURAN_V4_CACHE_KEY, JSON.stringify({
-        expiresAt: Date.now() + MP3QURAN_V4_CACHE_TTL,
-        data: catalogue
+        expiresAt: Date.now() + MP3QURAN_V4_CACHE_TTL, data: catalogue
       }));
     } catch (_) {}
   }
-
-  const normalize = value => normalizeArabicSearchText(value).replace(/[\sـ]/g, '');
-  let added = 0;
-  let updated = 0;
-
+  const normalize = value => normalizeArabicSearchText(value).replace(/[\\sـ]/g, '');
+  let added = 0, linked = 0;
   catalogue.forEach(sourceReciter => {
     if (!sourceReciter || !sourceReciter.name || !sourceReciter.code) return;
-    const recitations = Array.isArray(sourceReciter.recitations) ? sourceReciter.recitations : [];
-    recitations.forEach(recitation => {
-      const style = String(recitation.style || '').toLowerCase();
-      if (style !== 'murattal' && style !== 'mojawwad') return;
-      const coverage = recitation.coverage && Array.isArray(recitation.coverage.surahs)
-        ? recitation.coverage.surahs
-        : Array.isArray(recitation.surahs) ? recitation.surahs : [];
-      const hasAllSurahs = coverage.length === 114 &&
-        new Set(coverage.map(Number)).size === 114 &&
-        Array.from({ length: 114 }, (_, index) => coverage.some(number => Number(number) === index + 1)).every(Boolean);
-      const audio = recitation.audio || {};
-      const files = audio.files || {};
-      const base = typeof audio.base === 'string' ? audio.base : '';
-      const originalPattern = typeof files.original === 'string' ? files.original : '';
-      // هذا الإصدار من مشغل المصحف يستخدم نمط 001.mp3؛ أي نمط آخر يُترك دون تخمين.
-      if (!hasAllSurahs || !/^https:\/\//i.test(base) || !/\/$/.test(base) || originalPattern !== '{surah:03d}.mp3') return;
-
-      const nameKey = normalize(sourceReciter.name);
-      let existing = ALL_RECITERS_DATA.find(item => normalize(item.name) === nameKey);
-      const isMojawwad = style === 'mojawwad';
-      const serverKey = isMojawwad ? 'serverMojawwad' : 'serverMurattal';
-      const supportKey = isMojawwad ? 'supportsMojawwad' : 'supportsMurattal';
-      if (existing) {
-        if (!existing[serverKey] || !existing[supportKey]) {
-          existing[serverKey] = base;
-          existing[supportKey] = true;
-          existing.info = (existing.info || '') + (isMojawwad ? ' • مصحف مجود كامل من MP3Quran' : ' • مصحف مرتل كامل من MP3Quran');
-          updated++;
-        }
-      } else {
-        existing = {
-          id: 'mp3quran_v4_' + sourceReciter.code.replace(/[^a-z0-9_-]/gi, '_') + '_' + style,
-          name: sourceReciter.name,
-          category: 'golden',
-          supportsMurattal: !isMojawwad,
-          supportsMojawwad: isMojawwad,
-          serverMurattal: isMojawwad ? '' : base,
-          serverMojawwad: isMojawwad ? base : '',
-          info: 'مصحف كامل موثق من مكتبة MP3Quran الرسمية'
-        };
-        ALL_RECITERS_DATA.push(existing);
-        added++;
-      }
+    let existing = ALL_RECITERS_DATA.find(item => normalize(item.name) === normalize(sourceReciter.name));
+    if (existing) {
+      if (existing.mp3quranCode !== sourceReciter.code) { existing.mp3quranCode = sourceReciter.code; linked++; }
+      existing.mp3quranRecitationCount = Number(sourceReciter.recitation_count || existing.mp3quranRecitationCount || 0);
+      return;
+    }
+    ALL_RECITERS_DATA.push({
+      id: 'mp3quran_v4_' + sourceReciter.code.replace(/[^a-z0-9_-]/gi, '_'),
+      name: sourceReciter.name, category: 'golden',
+      supportsMurattal: false, supportsMojawwad: false,
+      serverMurattal: '', serverMojawwad: '',
+      mp3quranCode: sourceReciter.code,
+      mp3quranRecitationCount: Number(sourceReciter.recitation_count || 0),
+      info: 'قارئ من المكتبة الرسمية • ' + Number(sourceReciter.recitation_count || 0) + ' تلاوة متاحة'
     });
+    added++;
   });
-
-  if (added || updated) {
-    renderRecitersGrid(getFilteredReciters());
-    populateReaderReciters();
-    console.info('[المجلس] تم تحديث فهرس MP3Quran v4:', { added, updated });
-  }
-  return { added, updated };
+  renderRecitersGrid(getFilteredReciters());
+  populateReaderReciters();
+  console.info('[المجلس] فهرس MP3Quran v4:', { total: catalogue.length, added, linked, displayed: ALL_RECITERS_DATA.length });
+  return { total: catalogue.length, added, linked };
 }
 
 function getFilteredReciters() {
@@ -2973,8 +2935,8 @@ function renderReciterProfile() {
     (modes.length ? '<h3 class="reciter-profile-section-title">المصحف الشريف</h3><div class="reciter-profile-modes">' + modes.join('') + '</div>' : '') +
     '<div class="reciter-profile-section-heading"><h3 class="reciter-profile-section-title">التلاوات والتسجيلات</h3><span>' + tracks.length + ' تسجيل</span></div>' +
     '<div class="reciter-profile-tracks">' + trackMarkup + '</div>' +
-    '<section class="way2quran-profile-section"><div class="reciter-profile-section-heading"><h3 class="reciter-profile-section-title">مكتبة إضافية من الطريق إلى القرآن</h3><span>مصدر صوتي موثق</span></div><div id="way2quran-profile-catalog" class="way2quran-profile-catalog"><div class="reciter-profile-empty">جاري البحث عن تسجيلات هذا القارئ في المكتبة الصوتية…</div></div></section>';
-  loadWay2QuranProfileCatalog(reciter);
+     '<section class="way2quran-profile-section"><div class="reciter-profile-section-heading"><h3 class="reciter-profile-section-title">مكتبة MP3Quran الرسمية</h3><span>تلاوات موثقة</span></div><div id="mp3quran-profile-catalog" class="way2quran-profile-catalog"><div class="reciter-profile-empty">جاري تحميل المصاحف والتلاوات المتاحة…</div></div></section>';
+  if (reciter.mp3quranCode) loadMp3QuranProfileCatalog(reciter); else loadWay2QuranProfileCatalog(reciter);
 }
 
 const WAY2QURAN_API_BASE = 'https://way2quran.com/api/public/v1';
@@ -3001,6 +2963,80 @@ async function fetchWay2QuranCached(path, cacheKey) {
     }));
   } catch (_) {}
   return payload.data;
+}
+
+async function loadMp3QuranProfileCatalog(reciter) {
+  const mount = document.getElementById('mp3quran-profile-catalog');
+  if (!mount || !reciter || !reciter.mp3quranCode) return;
+  try {
+    const response = await fetch('https://api.mp3quran.net/v4/recitations?reciter=' + encodeURIComponent(reciter.mp3quranCode) + '&all=true&locale=ar', {
+      headers: { Accept: 'application/json' }, cache: 'no-store'
+    });
+    if (!response.ok) throw new Error('Recitations unavailable: ' + response.status);
+    const payload = await response.json();
+    const recitations = payload && Array.isArray(payload.data) ? payload.data : [];
+    if (!recitations.length) {
+      mount.innerHTML = '<div class="reciter-profile-empty">لا توجد تلاوات متاحة لهذا القارئ في المصدر الرسمي حاليًا.</div>';
+      return;
+    }
+    mount.replaceChildren();
+    recitations.forEach(recitation => {
+      if (!recitation.code) return;
+      const coverage = recitation.coverage || {};
+      const surahs = Array.isArray(coverage.surahs) ? coverage.surahs : [];
+      const group = document.createElement('details');
+      group.className = 'way2quran-recitation-group';
+      const summary = document.createElement('summary');
+      const style = recitation.style || 'archival';
+      const styleName = style === 'mujawwad' ? 'مجود' : style === 'murattal' ? 'مرتل' : style === 'muallim' ? 'معلم' : style === 'archival' ? 'أرشيفية' : 'تلاوة';
+      const riwayah = Array.isArray(recitation.riwayahs) && recitation.riwayahs[0] ? recitation.riwayahs[0].code : '';
+      summary.textContent = styleName + (riwayah ? ' • ' + riwayah : '') + ' • ' + (coverage.complete ? 'مصحف كامل' : surahs.length + ' سورة');
+      group.appendChild(summary);
+      const list = document.createElement('div');
+      list.className = 'way2quran-surah-list';
+      surahs.forEach(number => {
+        const surah = SURAHS_LIST.find(item => Number(item.number) === Number(number));
+        if (!surah) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'way2quran-surah-button';
+        button.textContent = '▶ سورة ' + surah.name;
+        button.addEventListener('click', () => playMp3QuranV4Track({
+          recitationCode: recitation.code, reciterName: reciter.name,
+          surahNumber: Number(number), surahName: 'سورة ' + surah.name, styleName
+        }));
+        list.appendChild(button);
+      });
+      group.appendChild(list);
+      mount.appendChild(group);
+    });
+    if (!mount.children.length) mount.innerHTML = '<div class="reciter-profile-empty">لا توجد ملفات صوتية متاحة للعرض حاليًا.</div>';
+  } catch (error) {
+    console.warn('[المجلس] تعذر تحميل تلاوات MP3Quran:', error);
+    if (mount.isConnected) mount.innerHTML = '<div class="reciter-profile-empty">تعذر الاتصال بمكتبة MP3Quran الآن. حاول مرة أخرى لاحقًا.</div>';
+  }
+}
+
+async function playMp3QuranV4Track(cfg) {
+  if (!cfg || !cfg.recitationCode || !cfg.surahNumber) return;
+  try {
+    showToast('جاري تجهيز التلاوة من MP3Quran…');
+    const endpoint = 'https://api.mp3quran.net/v4/recitations/' + encodeURIComponent(cfg.recitationCode) + '/surahs/' + cfg.surahNumber;
+    const response = await fetch(endpoint, { headers: { Accept: 'application/json' }, cache: 'default' });
+    if (!response.ok) throw new Error('Audio URL unavailable: ' + response.status);
+    const payload = await response.json();
+    const audioUrl = payload && payload.data && payload.data.files && payload.data.files.original && payload.data.files.original.url;
+    if (!audioUrl) throw new Error('No original audio URL returned');
+    playModernTrack({
+      id: 'mp3quran_v4_' + cfg.recitationCode.replace(/[^a-z0-9_-]/gi, '_') + '_' + cfg.surahNumber,
+      title: cfg.surahName + ' • ' + cfg.styleName, reciter: cfg.reciterName,
+      url: audioUrl, sourceTag: 'MP3Quran API v4',
+      versionTag: 'المكتبة الرسمية', badge: 'MP3Quran'
+    });
+  } catch (error) {
+    console.warn('[المجلس] تعذر تشغيل ملف MP3Quran:', error);
+    showToast('التلاوة غير متاحة من المصدر حاليًا. جرّب سورة أخرى.');
+  }
 }
 
 async function loadWay2QuranProfileCatalog(reciter) {
