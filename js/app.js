@@ -86,18 +86,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initCouncilTheme() {
   const key = 'el-magles-color-mode';
-  let mode = 'dark';
-  try {
-    const saved = localStorage.getItem(key);
-    if (saved === 'light' || saved === 'dark') mode = saved;
-  } catch (_) {}
+  const root = document.documentElement;
+  let mode = root.dataset.theme;
+  if (mode !== 'light' && mode !== 'dark') {
+    try { mode = localStorage.getItem(key); } catch (_) {}
+  }
+  if (mode !== 'light' && mode !== 'dark') {
+    mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
   applyCouncilTheme(mode);
   const button = document.getElementById('council-theme-toggle');
   if (button) button.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     applyCouncilTheme(next);
-    try { localStorage.setItem(key, next); } catch (_) {}
+    try { localStorage.setItem(key, next); root.dataset.themePreference = next; } catch (_) {}
   });
+  if (window.matchMedia) {
+    const media = window.matchMedia('(prefers-color-scheme: light)');
+    const onSystemChange = event => {
+      let saved = null;
+      try { saved = localStorage.getItem(key); } catch (_) {}
+      if (!saved) applyCouncilTheme(event.matches ? 'light' : 'dark');
+    };
+    if (media.addEventListener) media.addEventListener('change', onSystemChange);
+    else if (media.addListener) media.addListener(onSystemChange);
+  }
 }
 
 function applyCouncilTheme(mode) {

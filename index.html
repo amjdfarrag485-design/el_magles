@@ -2,8 +2,24 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#121212">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090f0d" id="council-theme-color">
+  <script>
+    (function () {
+      var mode = null;
+      try { mode = localStorage.getItem('el-magles-color-mode'); } catch (_) {}
+      if (mode !== 'light' && mode !== 'dark') {
+        mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.dataset.theme = mode;
+      document.documentElement.style.colorScheme = mode;
+      document.documentElement.dataset.themePreference = (function () {
+        try { return localStorage.getItem('el-magles-color-mode') || 'system'; } catch (_) { return 'system'; }
+      })();
+      var themeMeta = document.getElementById('council-theme-color');
+      if (themeMeta) themeMeta.content = mode === 'light' ? '#f5f1e7' : '#090f0d';
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="المجلس">
