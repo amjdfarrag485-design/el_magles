@@ -1506,3 +1506,19 @@ select option{background:var(--ui-card)!important;color:var(--ui-ink)!important}
 :root[data-theme="light"] .reader-mode-row{
  color:#465447!important;opacity:1!important
 }
+
+
+/* قوائم الاختيار على الشاشات الصغيرة: لا تخرج عن حدود البطاقة */
+.reader-field select,.reader-sleep-row select,
+#reader-surah-select,#reader-reciter-select{
+ display:block;width:100%;max-width:100%;min-width:0;
+ box-sizing:border-box;text-overflow:ellipsis;white-space:nowrap;
+ overflow:hidden;padding-inline:8px!important;
+}
+.reader-field{min-width:0;overflow:hidden}
+.reader-field select option,#reader-surah-select option,#reader-reciter-select option{
+ max-width:100%;white-space:normal;overflow-wrap:anywhere
+}
+@media(max-width:430px){
+ .reader-field select,#reader-surah-select,#reader-reciter-select{font-size:.76rem!important;padding:9px 6px!important}
+}
