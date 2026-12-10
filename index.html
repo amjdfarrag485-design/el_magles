@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=31">
   <link rel="stylesheet" href="css/reader-enhancements.css?v=4">
   <link rel="stylesheet" href="css/media-enhancements.css?v=1">
-  <link rel="stylesheet" href="css/next-generation-theme.css?v=6">
+  <link rel="stylesheet" href="css/next-generation-theme.css?v=7">
 
   <!-- App icons for browser and installed PWA -->
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
@@ -725,6 +725,21 @@
   <!-- ========================================================================= -->
   <!-- 11. شريط التنقل السفلي الفاخر (الأقسام الـ 5 الرئيسية)                     -->
   <!-- ========================================================================= -->
+
+  <!-- مكتبتي الشخصية -->
+  <section class="page" id="page-library">
+    <div class="page-header">
+      <div class="page-header-title"><span>▤</span><span>مكتبتي</span></div>
+      <button class="back-btn" onclick="navigateTo('home')" aria-label="العودة للرئيسية">✕</button>
+    </div>
+    <div class="personal-library-hero">
+      <span class="personal-library-kicker">مساحتك الخاصة في المجلس</span>
+      <h2>كل ما تحب سماعه، في مكان واحد</h2>
+      <p>تسجيلاتك المحفوظة، وقائمة استماعك، والقراء الذين تفضلهم.</p>
+    </div>
+    <div id="personal-library-content" aria-live="polite"></div>
+  </section>
+
   <nav class="bottom-nav-bar" id="bottom-nav">
     <!-- 1. الرئيسية -->
     <button class="nav-tab-item active" data-page="home" onclick="navigateTo('home')">
@@ -756,6 +771,12 @@
       <span class="nav-tab-label">الإذاعة</span>
     </button>
 
+    <!-- مكتبتي الشخصية -->
+    <button class="nav-tab-item" data-page="library" onclick="navigateTo('library')">
+      <span class="nav-tab-icon">▤</span>
+      <span class="nav-tab-label">مكتبتي</span>
+    </button>
+
     <!-- 5. الأذكار -->
     <button class="nav-tab-item" data-page="azkar" onclick="navigateTo('azkar')">
       <span class="nav-tab-icon">📿</span>
@@ -765,7 +786,7 @@
 
   <!-- ملفات البيانات والتطبيق البرمجية (مع كسر الكاش) -->
   <script src="js/data.js?v=45"></script>
-  <script src="js/app.js?v=86"></script>
+  <script src="js/app.js?v=87"></script>
   <script src="js/reader-enhancements.js?v=4"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/auth.js?v=2"></script>
