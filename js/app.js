@@ -3427,9 +3427,33 @@ function renderPersonalLibraryPage(tab) {
 // اختيار ذكر ثابت طوال اليوم، ويتغير تلقائياً مع بداية كل يوم جديد.
 function initAzkarSection() {
   updateDailyDhikrUI();
+  initAzkarFontControls();
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) updateDailyDhikrUI();
   });
+}
+
+function initAzkarFontControls() {
+  const key = 'majlis_azkar_font_size_v1';
+  let size = 1.25;
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (Number.isFinite(saved) && saved >= 1 && saved <= 2.2) size = saved;
+  } catch (_) {}
+  const apply = () => {
+    document.documentElement.style.setProperty('--azkar-font-size', size.toFixed(2) + 'rem');
+    document.querySelectorAll('.azkar-font-value').forEach(node => { node.textContent = size.toFixed(2) + 'rem'; });
+    try { localStorage.setItem(key, String(size)); } catch (_) {}
+  };
+  document.querySelectorAll('.azkar-font-up').forEach(button => button.addEventListener('click', () => {
+    size = Math.min(2.2, Math.round((size + 0.1) * 100) / 100);
+    apply();
+  }));
+  document.querySelectorAll('.azkar-font-down').forEach(button => button.addEventListener('click', () => {
+    size = Math.max(1, Math.round((size - 0.1) * 100) / 100);
+    apply();
+  }));
+  apply();
 }
 
 function getLocalCalendarKey(date = new Date()) {

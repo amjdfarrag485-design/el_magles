@@ -751,3 +751,15 @@ body.winter-effects-off #winter-snow{opacity:0!important}
 .prayer-time-row.is-next-prayer{border-color:var(--border-gold-strong)!important;box-shadow:0 0 0 1px var(--gold-glow),var(--shadow-card)!important}
 .prayer-time-row.is-next-prayer>div:first-child span:last-child{color:var(--text-gold)}
 .prayer-unavailable{text-align:center;color:var(--text-secondary);padding:18px!important}
+
+
+/* تحكم مريح في حجم خط الأذكار */
+:root{--azkar-font-size:1.25rem}
+.azkar-font-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 16px;padding:11px 13px;border:1px solid var(--border-gold);border-radius:14px;background:var(--surface-card);color:var(--text-secondary);font-size:.88rem}
+.azkar-font-buttons{display:flex;align-items:center;gap:9px}
+.azkar-font-buttons button{min-width:38px;min-height:36px;border:1px solid var(--border-gold-strong);border-radius:10px;background:var(--surface-raised);color:var(--text-primary);font-weight:800}
+.azkar-font-value{min-width:58px;text-align:center;color:var(--text-gold);font-variant-numeric:tabular-nums}
+.azkar-text-arabic,.daily-dhikr-text{font-size:var(--azkar-font-size)!important;line-height:2.05}
+:root[data-theme="light"] .azkar-font-tools{background:var(--surface-card);color:var(--text-secondary)}
+:root[data-theme="light"] .azkar-font-buttons button{background:var(--surface-raised);color:var(--text-primary)}
+:root[data-theme="light"] .azkar-text-arabic{color:#202b23}
