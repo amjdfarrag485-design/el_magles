@@ -1351,3 +1351,39 @@ body.winter-effects-off #winter-snow{opacity:0!important}
   --palette-shadow-3e947f6f: rgba(55, 62, 49, 0.067);
   --palette-bg-5ee398eb: #f4f0e6;
 }
+
+
+/* إصلاح مقروئية نص الآيات في الوضعين — لا يعتمد على متغيرات الألوان القديمة */
+:root{
+  --quran-ink:#f4eedc;
+  --quran-paper:#14231b;
+  --quran-active-paper:#1b3023;
+}
+:root[data-theme="light"]{
+  --quran-ink:#202b23;
+  --quran-paper:#fffdf7;
+  --quran-active-paper:#f3ecd9;
+}
+#reader-verses-container,
+.reader-verses-container{
+  background-color:var(--quran-paper)!important;
+  color:var(--quran-ink)!important;
+}
+#reader-verses-container .verse,
+.reader-verses-container .verse{
+  background:var(--quran-paper)!important;
+  color:var(--quran-ink)!important;
+}
+#reader-verses-container .verse-text,
+#reader-verses-container .quran-word,
+.reader-verses-container .verse-text,
+.reader-verses-container .quran-word{
+  color:var(--quran-ink)!important;
+  -webkit-text-fill-color:var(--quran-ink)!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+#reader-verses-container .verse.active,
+.reader-verses-container .verse.active{
+  background:var(--quran-active-paper)!important;
+}
