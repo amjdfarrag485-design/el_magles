@@ -3189,7 +3189,7 @@ async function playMp3QuranV4Track(cfg) {
 }
 
 async function loadWay2QuranProfileCatalog(reciter) {
-  const mount = document.getElementById('way2quran-profile-catalog');
+  const mount = document.getElementById('mp3quran-profile-catalog');
   if (!mount || !reciter) return;
   const queryName = normalizeRareLibraryName(reciter.name);
   try {
