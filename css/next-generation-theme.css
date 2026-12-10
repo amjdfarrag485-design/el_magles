@@ -613,3 +613,40 @@ body.winter-effects-off #winter-snow{opacity:0}
 :root[data-theme="light"] .nav-item.active,:root[data-theme="light"] .bottom-nav-item.active{color:#80652d}
 :root[data-theme="light"] .modal-content,:root[data-theme="light"] .player-modal,:root[data-theme="light"] .audio-player-modal{background:#fffdf7!important;color:#263329!important}
 @media(max-width:600px){.council-theme-toggle{min-height:36px;padding:7px 12px;font-size:.78rem}}
+
+
+/* توحيد هوية الرئيسية: زمردي وذهبي بلا بطاقات زرقاء */
+#page-home .home-grid .card,
+#page-home .home-grid .home-grid-item,
+#page-home .home-grid-item.card{
+  background:linear-gradient(145deg,#17291f 0%,#101b15 68%,#0c1510 100%)!important;
+  border:1px solid rgba(199,166,90,.28)!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.16)!important;
+}
+#page-home .home-grid .home-grid-icon{
+  background:rgba(199,166,90,.11)!important;
+  border-color:rgba(199,166,90,.25)!important;
+}
+#page-home .home-grid .home-grid-name{color:#f0dfaa!important}
+#page-home .home-grid .home-grid-desc{color:#c1c9bd!important}
+
+/* الثلج خلفي وهادئ حتى لا يبدو كنقاط أو تشويش فوق النص */
+#winter-snow{opacity:.12!important;z-index:2!important}
+#winter-snow::before{background-size:340px 300px!important;animation-duration:26s!important}
+#winter-snow::after{background-size:420px 360px!important;opacity:.55;animation-duration:36s,11s!important}
+body.winter-effects-off #winter-snow{opacity:0!important}
+
+/* بطاقة مفتاح الذكر أخف وأقصر مع بقاء النص واضحاً */
+.daily-dhikr-card{padding:15px!important;margin:12px 0 16px!important;border-radius:18px!important}
+.daily-dhikr-head{margin-bottom:9px!important}
+.daily-dhikr-text{font-size:1.08rem!important;line-height:1.85!important}
+.daily-dhikr-footer{margin-top:10px!important;padding-top:9px!important}
+:root[data-theme="light"] #page-home .home-grid .card,
+:root[data-theme="light"] #page-home .home-grid .home-grid-item,
+:root[data-theme="light"] #page-home .home-grid-item.card{
+ background:linear-gradient(145deg,#fffdf7,#f0eadb)!important;
+ border-color:rgba(145,116,54,.28)!important;
+ box-shadow:0 8px 20px rgba(74,67,45,.07)!important;
+}
+:root[data-theme="light"] #page-home .home-grid .home-grid-name{color:#526b50!important}
+:root[data-theme="light"] #page-home .home-grid .home-grid-desc{color:#586257!important}
