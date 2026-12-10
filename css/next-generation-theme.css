@@ -572,3 +572,17 @@ body.winter-effects-off #winter-snow{opacity:0}
   .reference-player-controls .player-repeat-control{width:35px!important;height:35px!important}
   .reference-player-tools button span{width:31px!important;height:31px!important}
 }
+
+
+/* مفتاح ذكر اليوم */
+.daily-dhikr-card{position:relative;overflow:hidden;margin:14px 0 18px;padding:17px;border:1px solid rgba(198,169,91,.48);border-radius:20px;background:radial-gradient(circle at 8% 8%,rgba(197,166,83,.12),transparent 42%),linear-gradient(145deg,#14251b,#0d1711 72%);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.daily-dhikr-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.daily-dhikr-key{display:grid;place-items:center;width:43px;height:43px;border:1px solid rgba(216,190,112,.55);border-radius:14px;background:rgba(209,177,94,.1);font-size:1.45rem}
+.daily-dhikr-kicker,.story-card-kicker,.stories-intro-kicker{display:block;color:#c9b779;font-size:.72rem;letter-spacing:.04em}.daily-dhikr-head h3{margin:2px 0 0;color:#f1e3b3;font-size:1.05rem}.daily-dhikr-date{margin-inline-start:auto;color:#c7c9bd;font-size:.75rem}
+.daily-dhikr-title{margin:0 0 7px;color:#e8d69a;font-weight:700;font-size:.95rem}.daily-dhikr-text{margin:0;color:#fff7dc;font-family:var(--font-uthmani,serif);font-size:1.18rem;line-height:2.05}
+.daily-dhikr-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(198,169,91,.2);color:#c9c9bd;font-size:.78rem}.daily-dhikr-count-btn{border:1px solid #b99c52;border-radius:999px;background:linear-gradient(135deg,#e3cf8e,#b99b4d);color:#172016;padding:9px 14px;font-weight:800;font-size:.8rem}
+.stories-intro-panel{display:flex;align-items:center;gap:13px;margin:10px 0 18px;padding:18px;border:1px solid rgba(190,164,91,.35);border-radius:20px;background:linear-gradient(135deg,#17291e,#101811)}.stories-intro-mark{color:#c9ad65;font-size:2.6rem}.stories-intro-panel h2{margin:4px 0 5px;color:#f2e5b9;font-size:1.08rem}.stories-intro-panel p{margin:0;color:#c2c7bb;font-size:.83rem;line-height:1.8}
+.story-library-card{position:relative;display:flex;gap:13px;align-items:flex-start;overflow:hidden;margin:0 0 12px;padding:16px;border:1px solid rgba(190,164,91,.3);border-radius:18px;background:linear-gradient(145deg,rgba(23,39,29,.97),rgba(13,22,16,.98))}
+.story-card-index{display:grid;place-items:center;flex:0 0 38px;height:38px;border:1px solid rgba(198,169,91,.55);border-radius:50%;color:#e7d28f;font-weight:800}.story-card-copy{position:relative;z-index:1;min-width:0;flex:1}.story-card-copy h3{margin:3px 0 7px;color:#f1e3b3;font-size:1.02rem;line-height:1.6}.story-card-copy p{margin:0 0 12px;color:#c5c9bd;font-size:.82rem;line-height:1.9}.story-open-btn{border:1px solid rgba(198,169,91,.55);border-radius:999px;background:rgba(196,165,84,.1);color:#e6d49b;padding:8px 14px;font-weight:700}.story-card-ornament{position:absolute;left:12px;bottom:-18px;color:rgba(197,170,94,.09);font-size:4.6rem}
+#story-detail-text{padding:18px 17px!important;border:1px solid rgba(190,164,91,.28);border-radius:19px;background:linear-gradient(150deg,#17271e,#0d1711)}.story-reading-paragraph{margin:0 0 17px;color:#e6e5d9;font-size:1rem;line-height:2.15;text-align:justify}.story-reading-lead{color:#f0dfaa;font-size:1.04rem}
+@media(max-width:390px){.daily-dhikr-card{padding:14px}.daily-dhikr-text{font-size:1.08rem}.story-library-card{padding:14px;gap:10px}.stories-intro-panel{padding:14px}}
+
