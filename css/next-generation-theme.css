@@ -538,3 +538,37 @@ body.winter-effects-off #winter-snow{opacity:0}
 .way2quran-surah-button{min-width:0;min-height:38px;padding:7px 8px;border:1px solid rgba(201,170,91,.17);border-radius:10px;background:rgba(4,14,9,.42);color:#dce8d9;text-align:right;font:inherit;font-size:.72rem}
 .way2quran-surah-button:active{background:rgba(201,170,91,.18)}
 @media(max-width:370px){.way2quran-surah-list{grid-template-columns:1fr}}
+
+
+/* مشغل المجلس المدمج: مساحة أقل مع بقاء كل أدوات التحكم واضحة */
+.reference-player-sheet{
+  max-height:min(59dvh,520px)!important;
+  padding:10px 13px calc(12px + env(safe-area-inset-bottom))!important;
+  border-radius:21px 21px 15px 15px!important;
+  background:linear-gradient(155deg,#17271e 0%,#101a13 68%,#09110c 100%)!important;
+}
+.reference-player-top{min-height:62px!important;gap:10px!important;padding:2px 2px 7px!important}
+.reference-vinyl{width:56px!important;height:56px!important;flex-basis:56px!important}
+.reference-vinyl-label{width:35px!important;height:35px!important}
+.reference-track-title{font-size:.88rem!important;line-height:1.4}
+.reference-track-reciter{font-size:.98rem!important;line-height:1.4}
+.reference-track-source{font-size:.66rem!important;padding:4px 7px!important}
+.reference-player-progress-wrap{margin:4px 0 0!important}
+.reference-player-controls{gap:clamp(5px,1.7vw,9px)!important;margin:8px 0 10px!important}
+.reference-player-controls button{width:37px!important;height:37px!important;font-size:.98rem!important}
+.reference-player-controls .player-skip-track{width:40px!important;height:40px!important;border-radius:13px!important}
+.reference-player-controls .reference-main-play{width:51px!important;height:51px!important;font-size:1.62rem!important}
+.reference-player-controls .player-repeat-control{width:39px!important;height:39px!important;font-size:1.2rem!important}
+.reference-player-tools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;padding:9px 0 1px!important}
+.reference-player-tools button{gap:4px!important;min-height:55px!important}
+.reference-player-tools button span{width:34px!important;height:34px!important;font-size:1rem!important}
+.reference-player-tools button small{font-size:.59rem!important}
+@media(max-width:390px){
+  .reference-player-sheet{max-height:min(57dvh,470px)!important;padding:9px 10px calc(10px + env(safe-area-inset-bottom))!important}
+  .reference-player-controls{gap:4px!important}
+  .reference-player-controls button{width:34px!important;height:34px!important}
+  .reference-player-controls .player-skip-track{width:36px!important;height:36px!important}
+  .reference-player-controls .reference-main-play{width:47px!important;height:47px!important}
+  .reference-player-controls .player-repeat-control{width:35px!important;height:35px!important}
+  .reference-player-tools button span{width:31px!important;height:31px!important}
+}
