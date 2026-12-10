@@ -16,9 +16,9 @@
 // 1. أسماء التخزين المؤقت (Cache Names)
 // ═══════════════════════════════════════════════════
 
-const CACHE_NAME = 'el-magles-v135';
-const STATIC_CACHE = 'el-magles-static-v135';
-const DYNAMIC_CACHE = 'el-magles-dynamic-v135';
+const CACHE_NAME = 'el-magles-v136';
+const STATIC_CACHE = 'el-magles-static-v136';
+const DYNAMIC_CACHE = 'el-magles-dynamic-v136';
 
 // ═══════════════════════════════════════════════════
 // 2. الملفات الثابتة المطلوب تخزينها عند التثبيت
@@ -209,6 +209,7 @@ function isApiRequest(url) {
   return (
     url.hostname.includes('api.alquran.cloud') ||
     url.hostname.includes('api.aladhan.com') ||
+    url.hostname === 'api.quran.com' ||
     url.hostname.includes('mp3quran.net')
   );
 }
@@ -271,7 +272,8 @@ async function cacheFirstStrategy(request) {
 async function networkFirstStrategy(request) {
   try {
     // محاولة الجلب من الشبكة مع timeout
-    const networkResponse = await fetchWithTimeout(request, 8000);
+    const timeout = request.url.includes('/quran/quran-uthmani') ? 30000 : 8000;
+    const networkResponse = await fetchWithTimeout(request, timeout);
 
     if (networkResponse.ok) {
       // تخزين الاستجابة الناجحة

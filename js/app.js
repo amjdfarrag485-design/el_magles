@@ -168,6 +168,7 @@ function initIslamicApp() {
     runInitStep('مواقيت الصلاة', initPrayerSystem);
     runInitStep('ورد اليوم', initDailyRenewalSystem);
     runInitStep('المصحف التفاعلي', initQuranReader);
+    runInitStep('تجهيز نص المصحف دون اتصال', scheduleQuranOfflineWarmup);
     runInitStep('علامة الختمة', initBookmarkSystem);
     runInitStep('إذاعة القرآن', initRadioSection);
     runInitStep('النوادر والابتهالات', initRareAndIbtehalatSection);
@@ -878,6 +879,29 @@ function initDailyRenewalSystem() {
   }
 }
 
+// تنزيل نسخة نصية كاملة مرة واحدة وتخزينها عبر Service Worker لقراءة جميع السور دون اتصال.
+function scheduleQuranOfflineWarmup() {
+  const key = 'majlis_quran_offline_ready_v1';
+  try { if (localStorage.getItem(key) === 'yes') return; } catch (_) {}
+  const warm = async () => {
+    if (navigator.onLine === false) return;
+    try {
+      const response = await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Quran offline corpus HTTP ' + response.status);
+      const payload = await response.json();
+      if (!payload.data || !Array.isArray(payload.data.surahs) || payload.data.surahs.length !== 114) {
+        throw new Error('Quran offline corpus is incomplete');
+      }
+      try { localStorage.setItem(key, 'yes'); } catch (_) {}
+      console.info('[المجلس] تم تجهيز نص المصحف للاستخدام دون اتصال.');
+    } catch (error) {
+      console.info('[المجلس] سيُعاد تجهيز نسخة المصحف دون اتصال لاحقًا:', error);
+    }
+  };
+  if ('requestIdleCallback' in window) window.requestIdleCallback(warm, { timeout: 12000 });
+  else window.setTimeout(warm, 5000);
+}
+
 // ═══════════════════════════════════════════════════════════════
 // 8. المصحف التفاعلي المتقدم وتزامن الكلمات (Word-by-Word Sync)
 // ═══════════════════════════════════════════════════════════════
@@ -1075,40 +1099,59 @@ function renderVersesWithWords(verses, surahNumber) {
 
 async function fallbackLoadSurahVerses(surahNumber) {
   const container = document.getElementById('reader-verses-container');
+  let ayahs = null;
+
+  // المصدر الأول: بيانات السورة المعتادة، وتُحفظ تلقائيًا بواسطة Service Worker.
   try {
-    const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}`);
-    const data = await res.json();
-    if (data.code === 200 && data.data && data.data.ayahs) {
-      resetQuranSyncState();
-      const ayahs = data.data.ayahs;
-      container.innerHTML = ayahs.map((a, idx) => {
-        let text = a.text;
-        if (surahNumber !== 1 && surahNumber !== 9 && idx === 0) {
-          text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, '')
-                     .replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/, '')
-                     .trim();
-        }
-
-        const words = text.split(/\s+/);
-        const wordsHtml = words.map((w, wIdx) => {
-          const pos = wIdx + 1;
-          return `<span class="quran-word" id="word-${a.numberInSurah}-${pos}" data-ayah="${a.numberInSurah}" data-pos="${pos}" onclick="onWordClicked(${a.numberInSurah}, ${pos})">${w}</span>`;
-        }).join(' ');
-
-        return `
-          <div class="verse" id="verse-${a.numberInSurah}" data-verse="${a.numberInSurah}" onclick="playAyahByNumber(${a.numberInSurah})">
-            <span class="verse-text">${wordsHtml}</span>
-            <span class="verse-number-badge">﴿${toArabicDigits(a.numberInSurah)}﴾</span>
-          </div>
-        `;
-      }).join('');
+    const response = await fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}`);
+    if (!response.ok) throw new Error('Surah endpoint HTTP ' + response.status);
+    const payload = await response.json();
+    if (payload.code === 200 && payload.data && Array.isArray(payload.data.ayahs)) {
+      ayahs = payload.data.ayahs;
     }
-  } catch (e) {
-    console.error('All quran text sources failed:', e);
-    if (container) {
-      container.innerHTML = `<div class="card" style="text-align: center; color: var(--danger);">تعذر تحميل الآيات. يرجى التحقق من اتصالك بالإنترنت.</div>`;
+  } catch (error) {
+    console.info('[المجلس] تعذر مصدر السورة المباشر، نجرب النسخة الكاملة المخزنة:', error);
+  }
+
+  // المصدر الثاني: النسخة الكاملة المخزنة مسبقًا؛ تتيح فتح أي سورة بعد انقطاع الشبكة.
+  if (!ayahs) {
+    try {
+      const response = await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani');
+      if (!response.ok) throw new Error('Offline Quran corpus HTTP ' + response.status);
+      const payload = await response.json();
+      const surah = payload.data && payload.data.surahs && payload.data.surahs[surahNumber - 1];
+      if (surah && Array.isArray(surah.ayahs)) ayahs = surah.ayahs;
+    } catch (error) {
+      console.warn('[المجلس] تعذر الوصول إلى النسخة الكاملة من نص المصحف:', error);
     }
   }
+
+  if (!ayahs || !ayahs.length) {
+    if (container) container.innerHTML = `<div class="card" style="text-align:center;color:var(--danger);">تعذر تحميل الآيات. افتح السورة مرة أثناء الاتصال أو أعد الاتصال بالإنترنت.</div>`;
+    return;
+  }
+
+  resetQuranSyncState();
+  container.innerHTML = ayahs.map((a, idx) => {
+    let text = a.text;
+    if (surahNumber !== 1 && surahNumber !== 9 && idx === 0) {
+      text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\\s*/, '')
+                 .replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\\s*/, '')
+                 .trim();
+    }
+    const ayahNumber = a.numberInSurah || idx + 1;
+    const words = text.split(/\\s+/);
+    const wordsHtml = words.map((word, wordIndex) => {
+      const pos = wordIndex + 1;
+      return `<span class="quran-word" id="word-${ayahNumber}-${pos}" data-ayah="${ayahNumber}" data-pos="${pos}" onclick="onWordClicked(${ayahNumber}, ${pos})">${word}</span>`;
+    }).join(' ');
+    return `
+      <div class="verse" id="verse-${ayahNumber}" data-verse="${ayahNumber}" onclick="playAyahByNumber(${ayahNumber})">
+        <span class="verse-text">${wordsHtml}</span>
+        <span class="verse-number-badge">﴿${toArabicDigits(ayahNumber)}﴾</span>
+      </div>
+    `;
+  }).join('');
 }
 
 // ═══════════════════════════════════════════════════════════════
