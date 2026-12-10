@@ -80,8 +80,41 @@ const STATE = {
 // 2. تشغيل التطبيق (DOM Initialization)
 // ═══════════════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
+  initCouncilTheme();
   initIslamicApp();
 });
+
+function initCouncilTheme() {
+  const key = 'el-magles-color-mode';
+  let mode = 'dark';
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') mode = saved;
+  } catch (_) {}
+  applyCouncilTheme(mode);
+  const button = document.getElementById('council-theme-toggle');
+  if (button) button.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applyCouncilTheme(next);
+    try { localStorage.setItem(key, next); } catch (_) {}
+  });
+}
+
+function applyCouncilTheme(mode) {
+  const light = mode === 'light';
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  document.documentElement.style.colorScheme = light ? 'light' : 'dark';
+  const button = document.getElementById('council-theme-toggle');
+  if (button) {
+    button.setAttribute('aria-pressed', String(light));
+    const icon = button.querySelector('.council-theme-icon');
+    const label = button.querySelector('.council-theme-label');
+    if (icon) icon.textContent = light ? '🌙' : '☀️';
+    if (label) label.textContent = light ? 'الوضع الليلي' : 'الوضع النهاري';
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', light ? '#f5f1e7' : '#090f0d');
+}
 
 function initWinterSeasonEffect() {
   const snow = document.getElementById('winter-snow');
