@@ -485,7 +485,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #ead49a;outli
 
 
 /* أجواء الشتاء — طبقة ثلج خفيفة فوق كل الصفحات */
-#winter-snow{position:fixed;inset:0;z-index:850;pointer-events:none;overflow:hidden;opacity:.48;transition:opacity .35s ease}
+#winter-snow{position:fixed;inset:0;z-index:850;pointer-events:none;overflow:hidden;opacity:.30;transition:opacity .35s ease}
 #winter-snow::before,#winter-snow::after{content:"";position:absolute;inset:-110% -8% 0;pointer-events:none;will-change:transform}
 #winter-snow::before{
  background-image:
