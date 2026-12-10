@@ -3107,3 +3107,15 @@ body {
 
 /* لا تترك مساحة أو سطرًا فارغًا للمدة عند عدم توفرها */
 .rare-track-meta small:empty{display:none!important}
+
+
+/* شعار المجلس الرسمي */
+.brand-logo{
+  display:block!important;flex:0 0 72px!important;
+  width:72px!important;height:72px!important;object-fit:cover!important;
+  border-radius:18px!important;border:1px solid rgba(218,185,104,.62)!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.42),0 0 16px rgba(204,164,75,.12)!important;
+}
+@media(max-width:600px){
+  .brand-logo{flex-basis:68px!important;width:68px!important;height:68px!important}
+}
