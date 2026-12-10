@@ -1490,3 +1490,19 @@ select option{background:var(--ui-card)!important;color:var(--ui-ink)!important}
 }
 .rare-track-avatar img{display:block;width:100%;height:100%;object-fit:cover;background:transparent}
 :root[data-theme="light"] .rare-track-avatar{background:#e9e2d0!important}
+
+
+/* وضوح المواقع والبيانات الثانوية */
+.prayer-hero-location,.prayer-hero-location span,
+#hero-location-text,.prayer-city-hint,.prayer-city-label,
+.reader-field,.reader-mode-row,.radio-sleep-timer-box,
+.rare-library-track .rare-track-meta,.rare-track-copy>span{
+ color:var(--ui-copy)!important;opacity:1!important
+}
+:root[data-theme="light"] .prayer-hero-location,
+:root[data-theme="light"] #hero-location-text,
+:root[data-theme="light"] .prayer-city-hint,
+:root[data-theme="light"] .reader-field,
+:root[data-theme="light"] .reader-mode-row{
+ color:#465447!important;opacity:1!important
+}
