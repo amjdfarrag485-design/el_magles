@@ -650,7 +650,7 @@
         <button class="reference-main-play" onclick="toggleModernPlayPause()" aria-label="تشغيل أو إيقاف"><span id="reference-main-play-icon">Ⅱ</span></button>
         <button class="player-seek-control" onclick="seekModernRelative(-10)" aria-label="رجوع 10 ثوان"><span class="seek-symbol">−10</span></button>
         <button class="player-skip-track" onclick="playAdjacentAudioTrack(-1)" aria-label="التسجيل السابق" title="السابق"><span class="skip-mark">‹‹</span><small>السابق</small></button>
-        <button id="reference-repeat-btn" class="player-repeat-control" onclick="toggleModernRepeat()" aria-label="تكرار" title="تكرار">↻</button>
+        <button id="reference-repeat-btn" class="player-repeat-control" onclick="toggleModernRepeat()" aria-label="تكرار" aria-pressed="false" title="تكرار">↻</button>
       </div>
       <div class="reference-player-tools">
         <button onclick="toggleReferenceAutoSave()" aria-label="حفظ التسجيل"><span>♡</span><small id="reference-auto-save-label">حفظ</small></button>
@@ -765,7 +765,7 @@
 
   <!-- ملفات البيانات والتطبيق البرمجية (مع كسر الكاش) -->
   <script src="js/data.js?v=45"></script>
-  <script src="js/app.js?v=84"></script>
+  <script src="js/app.js?v=85"></script>
   <script src="js/reader-enhancements.js?v=4"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/auth.js?v=2"></script>
