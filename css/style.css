@@ -1942,22 +1942,27 @@ select:-webkit-autofill {
 /* Toast التنبيهات */
 .toast-alert {
   position:fixed;
-  top: 20px;
+  top:auto;
+  bottom:calc(88px + env(safe-area-inset-bottom, 0px));
   left:50%;
-  transform: translateX(-50%) translateY(-30px);
-  background:var(--palette-bg-7807ea43);
-  border: 1.5px solid var(--gold);
-  color:var(--palette-text-5b0140b7);
-  padding: 12px 22px;
-  border-radius:var(--radius-full);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8), 0 0 15px var(--gold-glow);
+  width:max-content;
+  max-width:calc(100vw - 28px);
+  white-space:normal;
+  text-align:center;
+  overflow-wrap:anywhere;
+  transform:translateX(-50%) translateY(14px);
+  background:var(--ui-toast-bg,var(--bg-secondary));
+  border:1.5px solid var(--gold);
+  color:var(--ui-toast-ink,var(--text-primary));
+  padding:11px 17px;
+  border-radius:16px;
+  box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 12px var(--gold-glow);
   z-index:2000;
-  opacity: 0;
+  opacity:0;
   pointer-events:none;
-  transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-  font-weight:600;
-  font-size: 0.9rem;
-  white-space:nowrap;
+  transition:all .25s ease;
+  font-weight:700;
+  font-size:.88rem;
 }
 .toast-alert.show {
   opacity:1;
