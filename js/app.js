@@ -2449,11 +2449,11 @@ function getRareLibraryItems(){
   if(!x||!x.id||!x.title||!x.reciter)return false;
   if(x.way2quran||x.youtubeId)return true;
   const url=String(x.url||x.audioUrl||'').trim().toLowerCase();
-  return /\\.(mp3|m4a|aac|ogg|opus|wav)(?:[?#]|$)/.test(url) ||
+  return /\.(mp3|m4a|aac|ogg|opus|wav)(?:[?#]|$)/.test(url) ||
    url.includes('/download?original=1') ||
    url.includes('archive.org/download/') ||
    url.includes('cdn.mp3quran.net') ||
-   /server\\d+\\.mp3quran\\.net/.test(url);
+   /server\d+\.mp3quran\.net/.test(url);
  });
 }
 function getRareLibraryGroups(items){
