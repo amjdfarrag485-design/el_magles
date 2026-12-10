@@ -425,21 +425,57 @@ function onQuranAudioLoadedMetadata() {
 // رقم الطلب يمنع استجابة القاهرة القديمة من استبدال نتيجة الموقع الأدق.
 let prayerFetchSequence = 0;
 
+const PRAYER_CITIES = {
+  cairo: { name: 'القاهرة، مصر', lat: 30.0444, lng: 31.2357 },
+  giza: { name: 'الجيزة، مصر', lat: 30.0131, lng: 31.2089 },
+  alexandria: { name: 'الإسكندرية، مصر', lat: 31.2001, lng: 29.9187 },
+  mansoura: { name: 'المنصورة، مصر', lat: 31.0409, lng: 31.3785 },
+  tanta: { name: 'طنطا، مصر', lat: 30.7865, lng: 31.0004 },
+  ismailia: { name: 'الإسماعيلية، مصر', lat: 30.5965, lng: 32.2715 },
+  suez: { name: 'السويس، مصر', lat: 29.9668, lng: 32.5498 },
+  'port-said': { name: 'بورسعيد، مصر', lat: 31.2653, lng: 32.3019 },
+  fayoum: { name: 'الفيوم، مصر', lat: 29.3084, lng: 30.8428 },
+  minya: { name: 'المنيا، مصر', lat: 28.1099, lng: 30.7503 },
+  assiut: { name: 'أسيوط، مصر', lat: 27.1809, lng: 31.1837 },
+  sohag: { name: 'سوهاج، مصر', lat: 26.5591, lng: 31.6957 },
+  qena: { name: 'قنا، مصر', lat: 26.1551, lng: 32.7160 },
+  luxor: { name: 'الأقصر، مصر', lat: 25.6872, lng: 32.6396 },
+  aswan: { name: 'أسوان، مصر', lat: 24.0889, lng: 32.8998 }
+};
+
 async function initPrayerSystem() {
   updateHomeDates();
+  const citySelect = document.getElementById('prayer-city-select');
+  let savedCity = null;
+  try { savedCity = localStorage.getItem('majlis_prayer_city_v1'); } catch (_) {}
+  const hasManualCity = Object.prototype.hasOwnProperty.call(PRAYER_CITIES, savedCity);
+  const initialCity = hasManualCity ? savedCity : 'cairo';
+  const city = PRAYER_CITIES[initialCity];
+  if (citySelect) {
+    citySelect.value = initialCity;
+    citySelect.addEventListener('change', () => {
+      const selected = PRAYER_CITIES[citySelect.value] || PRAYER_CITIES.cairo;
+      try { localStorage.setItem('majlis_prayer_city_v1', citySelect.value); } catch (_) {}
+      fetchPrayerTimings(selected.lat, selected.lng, selected.name);
+    });
+  }
 
   const heroLoc = document.getElementById('hero-location-text');
   const fullLoc = document.getElementById('full-prayer-location');
-  if (heroLoc) heroLoc.textContent = 'القاهرة، مصر (افتراضي)';
-  if (fullLoc) fullLoc.textContent = 'القاهرة، مصر (افتراضي)';
+  const label = city.name + (hasManualCity ? '' : ' (افتراضي)');
+  if (heroLoc) heroLoc.textContent = label;
+  if (fullLoc) fullLoc.textContent = label;
 
-  // اعرض مواقيت القاهرة فورًا؛ لا نعلّق الواجهة انتظارًا لإذن GPS.
-  fetchPrayerTimings(30.0444, 31.2357, 'القاهرة، مصر');
+  // المدينة الافتراضية أو المحفوظة تظهر فوراً ولا تنتظر إذن الموقع.
+  fetchPrayerTimings(city.lat, city.lng, city.name);
 
-  // إذا سمح المستخدم بالموقع، حدّث المواقيت إلى إحداثياته الفعلية.
-  if (navigator.geolocation) {
+  // لا نستبدل اختياراً يدوياً محفوظاً بإحداثيات GPS.
+  if (!hasManualCity && navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(
-      (pos) => fetchPrayerTimings(pos.coords.latitude, pos.coords.longitude, 'موقعك الحالي'),
+      (pos) => {
+        if (citySelect && citySelect.value !== 'cairo') return;
+        fetchPrayerTimings(pos.coords.latitude, pos.coords.longitude, 'موقعك الحالي');
+      },
       (error) => console.info('Using Cairo prayer-time fallback:', error && error.code),
       { enableHighAccuracy: false, timeout: 7000, maximumAge: 600000 }
     );
@@ -522,11 +558,22 @@ async function fetchPrayerTimings(lat, lng, fallbackLocation = null) {
     } catch (cacheError) {
       console.info('No cached prayer times available:', cacheError);
     }
-    const message = 'تعذر تحميل المواقيت — تحقق من الاتصال';
+    const cityName = fallbackLocation || 'القاهرة، مصر';
+    const message = 'المواقيت غير متاحة حاليًا — ستظهر عند عودة الاتصال';
     const heroLoc = document.getElementById('hero-location-text');
-    if (heroLoc) heroLoc.textContent = message;
+    if (heroLoc) heroLoc.textContent = cityName;
     const fullLoc = document.getElementById('full-prayer-location');
-    if (fullLoc) fullLoc.textContent = message;
+    if (fullLoc) fullLoc.textContent = cityName;
+    ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(key => {
+      const node = document.querySelector('#mini-p-' + key + ' .mini-p-time');
+      if (node) node.textContent = '—';
+    });
+    const container = document.getElementById('full-prayer-times-list');
+    if (container) container.innerHTML = '<div class="card prayer-unavailable" role="status">' + message + '</div>';
+    const nextName = document.getElementById('hero-next-prayer-name');
+    const nextTime = document.getElementById('hero-next-prayer-time');
+    if (nextName) nextName.textContent = 'الصلاة القادمة';
+    if (nextTime) nextTime.textContent = '—';
   }
 }
 
@@ -750,16 +797,17 @@ function renderFullPrayersPage(timings) {
     const clean = raw.split(' ')[0];
     const isEnabled = STATE.adhanMuteSettings[p.id] !== false;
 
+    const isNext = STATE.nextPrayer && STATE.nextPrayer.id === p.id;
     return `
-      <div class="card" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <span style="font-size: 1.6rem;">${p.icon}</span>
-          <span style="font-weight: 700; font-size: 1.05rem;">صلاة ${p.name}</span>
+      <div class="card prayer-time-row ${isNext ? 'is-next-prayer' : ''}" id="full-prayer-${p.id.toLowerCase()}" data-prayer-id="${p.id}" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:1.6rem;">${p.icon}</span>
+          <span style="font-weight:700;font-size:1.05rem;">صلاة ${p.name}${isNext ? ' · القادمة' : ''}</span>
         </div>
-        <div style="display: flex; align-items: center; gap: 16px;">
-          <span style="font-size: 1.25rem; font-weight: 800; color: var(--gold-light);">${clean}</span>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-size:1.25rem;font-weight:800;color:var(--gold-light);">${clean}</span>
           ${p.id !== 'Sunrise' ? `
-            <button class="action-btn action-btn-secondary" style="padding: 6px 10px; font-size: 0.85rem;" onclick="toggleAdhanMute('${p.id}')">
+            <button class="action-btn action-btn-secondary" style="padding:6px 10px;font-size:.85rem;" onclick="toggleAdhanMute('${p.id}')">
               ${isEnabled ? '🔔 مفعّل' : '🔕 مكتوم'}
             </button>
           ` : ''}

@@ -16,9 +16,9 @@
 // 1. أسماء التخزين المؤقت (Cache Names)
 // ═══════════════════════════════════════════════════
 
-const CACHE_NAME = 'el-magles-v133';
-const STATIC_CACHE = 'el-magles-static-v133';
-const DYNAMIC_CACHE = 'el-magles-dynamic-v133';
+const CACHE_NAME = 'el-magles-v134';
+const STATIC_CACHE = 'el-magles-static-v134';
+const DYNAMIC_CACHE = 'el-magles-dynamic-v134';
 
 // ═══════════════════════════════════════════════════
 // 2. الملفات الثابتة المطلوب تخزينها عند التثبيت

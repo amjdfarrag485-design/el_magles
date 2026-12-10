@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="css/style.css?v=31">
   <link rel="stylesheet" href="css/reader-enhancements.css?v=4">
   <link rel="stylesheet" href="css/media-enhancements.css?v=1">
-  <link rel="stylesheet" href="css/next-generation-theme.css?v=14">
+  <link rel="stylesheet" href="css/next-generation-theme.css?v=15">
 
   <!-- App icons for browser and installed PWA -->
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
@@ -641,9 +641,21 @@
       <button class="back-btn" onclick="navigateTo('home')">✕</button>
     </div>
 
-    <div class="card" style="margin-bottom: 14px; text-align: center;">
-      <div style="color: var(--gold-light); font-weight: 700;" id="full-prayer-location">جاري تحديد الموقع...</div>
+    <div class="card prayer-city-card" style="margin-bottom: 14px; text-align: center;">
+      <div style="color: var(--gold-light); font-weight: 700;" id="full-prayer-location">القاهرة، مصر (افتراضي)</div>
       <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;" id="full-prayer-date">--</div>
+      <label class="prayer-city-label" for="prayer-city-select">اختر المدينة لحساب المواقيت</label>
+      <select id="prayer-city-select" class="prayer-city-select" aria-label="مدينة مواقيت الصلاة">
+        <option value="cairo">القاهرة</option><option value="giza">الجيزة</option>
+        <option value="alexandria">الإسكندرية</option><option value="mansoura">المنصورة</option>
+        <option value="tanta">طنطا</option><option value="ismailia">الإسماعيلية</option>
+        <option value="suez">السويس</option><option value="port-said">بورسعيد</option>
+        <option value="fayoum">الفيوم</option><option value="minya">المنيا</option>
+        <option value="assiut">أسيوط</option><option value="sohag">سوهاج</option>
+        <option value="qena">قنا</option><option value="luxor">الأقصر</option>
+        <option value="aswan">أسوان</option>
+      </select>
+      <small class="prayer-city-hint">يتم حفظ اختيارك على هذا الجهاز.</small>
     </div>
 
     <!-- زر تفعيل/كتم الأذان التلقائي وسماح الصوت في المتصفح -->
