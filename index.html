@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=31">
   <link rel="stylesheet" href="css/reader-enhancements.css?v=4">
   <link rel="stylesheet" href="css/media-enhancements.css?v=1">
-  <link rel="stylesheet" href="css/next-generation-theme.css?v=11">
+  <link rel="stylesheet" href="css/next-generation-theme.css?v=12">
 
   <!-- App icons for browser and installed PWA -->
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
@@ -138,6 +138,12 @@
         <span id="daily-wird-text" style="font-size: 0.92rem; color: #ffffff; font-weight: 600;">قراءة سورة الفاتحة وأول ٥ آيات من سورة البقرة مع التدبر</span>
       </div>
     </div>
+
+    <section class="daily-dhikr-card" aria-label="مفتاح ذكر اليوم">
+  <div class="daily-dhikr-head"><span class="daily-dhikr-key" aria-hidden="true">🔑</span><div><span class="daily-dhikr-kicker">ورد يتجدد كل يوم</span><h3>مفتاح ذكر اليوم</h3></div><span class="daily-dhikr-date" data-daily-dhikr-date>ذكر اليوم</span></div>
+  <p class="daily-dhikr-title" data-daily-dhikr-title></p><p class="daily-dhikr-text" data-daily-dhikr-text></p>
+  <div class="daily-dhikr-footer"><span data-daily-dhikr-target>الورد اليومي</span><button type="button" class="daily-dhikr-count-btn" onclick="tapDailyDhikrCounter()">سبّح الآن <span data-daily-dhikr-progress>٠</span></button></div>
+</section>
 
     <!-- شبكة الأقسام الرئيسية للوصول السريع الشامل -->
     <h3 class="home-section-title">✨ أبواب الخير والقرآن</h3>
@@ -390,6 +396,12 @@
       <button class="back-btn" onclick="navigateTo('home')">✕</button>
     </div>
 
+    <section class="daily-dhikr-card" aria-label="مفتاح ذكر اليوم">
+  <div class="daily-dhikr-head"><span class="daily-dhikr-key" aria-hidden="true">🔑</span><div><span class="daily-dhikr-kicker">ورد يتجدد كل يوم</span><h3>مفتاح ذكر اليوم</h3></div><span class="daily-dhikr-date" data-daily-dhikr-date>ذكر اليوم</span></div>
+  <p class="daily-dhikr-title" data-daily-dhikr-title></p><p class="daily-dhikr-text" data-daily-dhikr-text></p>
+  <div class="daily-dhikr-footer"><span data-daily-dhikr-target>الورد اليومي</span><button type="button" class="daily-dhikr-count-btn" onclick="tapDailyDhikrCounter()">سبّح الآن <span data-daily-dhikr-progress>٠</span></button></div>
+</section>
+
     <!-- شبكة فئات الأذكار الشاملة (7 أقسام كاملة) -->
     <div class="azkar-grid">
       <div class="card azkar-category-card" onclick="openAzkarCategory('morning')">
@@ -511,6 +523,8 @@
       </div>
       <button class="back-btn" onclick="navigateTo('home')">✕</button>
     </div>
+
+    <div class="stories-intro-panel"><span class="stories-intro-mark">۞</span><div><span class="stories-intro-kicker">من هدي الوحي وسير الصالحين</span><h2>حكايات الإيمان والصبر واليقين</h2><p>قصص مرتبة بلغة واضحة، مع الاستماع الصوتي واستخلاص العبرة.</p></div></div>
 
     <div class="tabs-nav">
       <button class="tab-link active" id="tab-btn-prophets" onclick="switchStoriesTab('prophets')">قصص الأنبياء</button>
@@ -797,7 +811,7 @@
 
   <!-- ملفات البيانات والتطبيق البرمجية (مع كسر الكاش) -->
   <script src="js/data.js?v=45"></script>
-  <script src="js/app.js?v=97"></script>
+  <script src="js/app.js?v=98"></script>
   <script src="js/reader-enhancements.js?v=4"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/auth.js?v=2"></script>
