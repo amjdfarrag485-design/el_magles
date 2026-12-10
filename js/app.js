@@ -2751,8 +2751,23 @@ function toggleFavoriteReciter(reciterId, event) {
   showToast(isFavorite ? 'تمت إزالة القارئ من المفضلة' : 'تمت إضافة القارئ إلى المفضلة ♥');
 }
 
+// توحيد الحروف العربية لتحسين البحث بأسماء القراء دون التأثر بالتشكيل أو اختلاف الهمزات.
+function normalizeArabicSearchText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function getFilteredReciters() {
-  const query = (document.getElementById('reciters-search-input')?.value || '').toLowerCase().trim();
+  const query = normalizeArabicSearchText(document.getElementById('reciters-search-input')?.value || '');
   const filter = RECITER_DIRECTORY_STATE.filter;
   const favorites = getFavoriteReciterIds();
   return ALL_RECITERS_DATA.filter(reciter => {
@@ -2763,7 +2778,7 @@ function getFilteredReciters() {
       filter === 'available' && hasFullQuran ||
       filter === 'favorites' && favorites.includes(reciter.id) ||
       reciter.category === filter;
-    const searchable = (reciter.name + ' ' + (reciter.info || '')).toLowerCase();
+    const searchable = normalizeArabicSearchText(reciter.name + ' ' + (reciter.info || ''));
     return matchesFilter && (!query || searchable.includes(query));
   });
 }
