@@ -28,3 +28,23 @@
 .majlis-favorite-item{display:inline-flex;align-items:center;gap:4px;margin:4px;padding:3px;border:1px solid rgba(198,164,92,.3);border-radius:10px}
 .majlis-favorite-item button{margin:0!important}
 .majlis-favorite-item button[data-fav-remove]{min-width:30px;padding-inline:8px;color:#e7b4a9}
+
+
+/* أدوات القراءة: أزرار ظاهرة ومقروءة على الهاتف والوضعين */
+#majlis-reader-tools{background:var(--ui-card);color:var(--ui-ink);border:1px solid var(--ui-border);border-radius:16px;padding:12px;margin:0 0 14px}
+#majlis-reader-tools .majlis-reader-tools-head{color:var(--ui-ink)}
+#majlis-reader-tools .majlis-reader-tools-head span,
+#majlis-reader-tools #majlis-reader-feedback{color:var(--ui-copy)}
+#majlis-reader-tools button{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:38px;padding:8px 12px;border:1px solid var(--ui-border)!important;
+ border-radius:10px;background:var(--ui-control-bg)!important;
+ color:var(--ui-control-ink)!important;-webkit-text-fill-color:var(--ui-control-ink)!important;
+ font:700 .82rem var(--font-ui);white-space:normal;cursor:pointer
+}
+#majlis-reader-tools #majlis-font-value{
+ min-width:54px;text-align:center;color:var(--ui-gold-ink);
+ font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums
+}
+#majlis-reader-tools input{min-width:0;color:var(--ui-ink)!important;background:var(--ui-input)!important}
+:root[data-theme="light"] #majlis-reader-tools button{background:#f0eadb!important;color:#263329!important;-webkit-text-fill-color:#263329!important}
