@@ -2791,13 +2791,13 @@ function initRecitersEncyclopedia() {
   renderRecitersGrid(getFilteredReciters());
 }
 
-function openReciterInReader(reciterId) {
+function openReciterInReader(reciterId, requestedMode) {
   const reciter = ALL_RECITERS_DATA.find(item => item.id === reciterId);
   if (!reciter) {
     showToast('القارئ غير موجود في قائمة المصحف');
     return;
   }
-  const preferredMode = reciter.supportsMojawwad ? 'mojawwad' : 'murattal';
+  const preferredMode = requestedMode === 'mojawwad' && reciter.supportsMojawwad ? 'mojawwad' : requestedMode === 'murattal' && reciter.supportsMurattal ? 'murattal' : reciter.supportsMojawwad ? 'mojawwad' : 'murattal';
   STATE.currentMode = preferredMode;
   const murattalBtn = document.getElementById('btn-mode-murattal');
   const mojawwadBtn = document.getElementById('btn-mode-mojawwad');
@@ -2847,8 +2847,8 @@ function renderReciterProfile() {
   const hasMurattal = !!reciter.supportsMurattal;
   const hasMojawwad = !!reciter.supportsMojawwad;
   const modes = [];
-  if (hasMurattal) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\'' + reciter.id + '\')"><span>📖</span><strong>المصحف المرتل</strong><small>استمع إلى سور القرآن الكريم</small></button>');
-  if (hasMojawwad) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\'' + reciter.id + '\')"><span>🎙️</span><strong>المصحف المجود</strong><small>استمع إلى التلاوات المجودة</small></button>');
+  if (hasMurattal) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\'' + reciter.id + '\', \'murattal\')"><span>📖</span><strong>المصحف المرتل</strong><small>استمع إلى سور القرآن الكريم</small></button>');
+  if (hasMojawwad) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\'' + reciter.id + '\', \'mojawwad\')"><span>🎙️</span><strong>المصحف المجود</strong><small>استمع إلى التلاوات المجودة</small></button>');
   const trackMarkup = tracks.length ? tracks.map(track => {
     const playing = STATE.modernPlayer.track && STATE.modernPlayer.track.id === track.id && STATE.isGlobalPlaying;
     return '<article class="reciter-profile-track"><div class="reciter-profile-track-copy"><strong>' + escapeRareLibraryText(track.title) + '</strong><small>' + escapeRareLibraryText(track.badge || track.sourceTag || 'تسجيل صوتي') + ' • ' + escapeRareLibraryText(track.duration || 'المدة غير محددة') + '</small></div><button type="button" aria-label="تشغيل ' + escapeRareLibraryText(track.title) + '" onclick="playAudioItem(\'' + escapeRareLibraryText(track.id) + '\')">' + (playing ? 'Ⅱ' : '▶') + '</button></article>';
