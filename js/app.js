@@ -2841,21 +2841,21 @@ function renderReciterProfile() {
   const tracks = allTracks.filter(track =>
     track.category === reciter.id ||
     normalizeRareLibraryName(track.reciter) === reciterName ||
-    normalizeRareLibraryName(track.reciter).replace(/^الشيخ\\s*/, '') === reciterName.replace(/^الشيخ\\s*/, '')
+    normalizeRareLibraryName(track.reciter).replace(/^الشيخ\s*/, '') === reciterName.replace(/^الشيخ\s*/, '')
   );
   const favorite = getFavoriteReciterIds().includes(reciter.id);
   const hasMurattal = !!reciter.supportsMurattal;
   const hasMojawwad = !!reciter.supportsMojawwad;
   const modes = [];
-  if (hasMurattal) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\\'' + reciter.id + '\\')"><span>📖</span><strong>المصحف المرتل</strong><small>استمع إلى سور القرآن الكريم</small></button>');
-  if (hasMojawwad) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\\'' + reciter.id + '\\')"><span>🎙️</span><strong>المصحف المجود</strong><small>استمع إلى التلاوات المجودة</small></button>');
+  if (hasMurattal) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\'' + reciter.id + '\')"><span>📖</span><strong>المصحف المرتل</strong><small>استمع إلى سور القرآن الكريم</small></button>');
+  if (hasMojawwad) modes.push('<button type="button" class="reciter-profile-mode" onclick="openReciterInReader(\'' + reciter.id + '\')"><span>🎙️</span><strong>المصحف المجود</strong><small>استمع إلى التلاوات المجودة</small></button>');
   const trackMarkup = tracks.length ? tracks.map(track => {
     const playing = STATE.modernPlayer.track && STATE.modernPlayer.track.id === track.id && STATE.isGlobalPlaying;
-    return '<article class="reciter-profile-track"><div class="reciter-profile-track-copy"><strong>' + escapeRareLibraryText(track.title) + '</strong><small>' + escapeRareLibraryText(track.badge || track.sourceTag || 'تسجيل صوتي') + ' • ' + escapeRareLibraryText(track.duration || 'المدة غير محددة') + '</small></div><button type="button" aria-label="تشغيل ' + escapeRareLibraryText(track.title) + '" onclick="playAudioItem(\\'' + escapeRareLibraryText(track.id) + '\\')">' + (playing ? 'Ⅱ' : '▶') + '</button></article>';
+    return '<article class="reciter-profile-track"><div class="reciter-profile-track-copy"><strong>' + escapeRareLibraryText(track.title) + '</strong><small>' + escapeRareLibraryText(track.badge || track.sourceTag || 'تسجيل صوتي') + ' • ' + escapeRareLibraryText(track.duration || 'المدة غير محددة') + '</small></div><button type="button" aria-label="تشغيل ' + escapeRareLibraryText(track.title) + '" onclick="playAudioItem(\'' + escapeRareLibraryText(track.id) + '\')">' + (playing ? 'Ⅱ' : '▶') + '</button></article>';
   }).join('') : '<div class="reciter-profile-empty">لا توجد تسجيلات مستقلة موثقة لهذا القارئ في المكتبة حاليًا. لن نعرض تسجيلات منسوبة إليه دون مصدر.</div>';
   root.innerHTML =
-    '<div class="reciter-profile-hero"><img src="' + escapeRareLibraryText(getSheikhAvatarImage(reciter.name, false)) + '" alt="' + escapeRareLibraryText(reciter.name) + '" onerror="this.onerror=null;this.src=\\'' + escapeRareLibraryText(getSheikhAvatarSvg(reciter.name, false)) + '\\'"><div><span>موسوعة قراء المجلس</span><h2>' + escapeRareLibraryText(reciter.name) + '</h2><p>' + escapeRareLibraryText(reciter.info || 'من أعلام التلاوة') + '</p></div></div>' +
-    '<button type="button" class="reciter-profile-favorite ' + (favorite ? 'is-favorite' : '') + '" onclick="toggleFavoriteReciterFromProfile(\\'' + reciter.id + '\\')">' + (favorite ? '♥ إزالة من المفضلين' : '♡ أضف إلى القراء المفضلين') + '</button>' +
+    '<div class="reciter-profile-hero"><img src="' + escapeRareLibraryText(getSheikhAvatarImage(reciter.name, false)) + '" alt="' + escapeRareLibraryText(reciter.name) + '" onerror="this.onerror=null;this.src=\'' + escapeRareLibraryText(getSheikhAvatarSvg(reciter.name, false)) + '\'"><div><span>موسوعة قراء المجلس</span><h2>' + escapeRareLibraryText(reciter.name) + '</h2><p>' + escapeRareLibraryText(reciter.info || 'من أعلام التلاوة') + '</p></div></div>' +
+    '<button type="button" class="reciter-profile-favorite ' + (favorite ? 'is-favorite' : '') + '" onclick="toggleFavoriteReciterFromProfile(\'' + reciter.id + '\')">' + (favorite ? '♥ إزالة من المفضلين' : '♡ أضف إلى القراء المفضلين') + '</button>' +
     (modes.length ? '<h3 class="reciter-profile-section-title">المصحف الشريف</h3><div class="reciter-profile-modes">' + modes.join('') + '</div>' : '') +
     '<div class="reciter-profile-section-heading"><h3 class="reciter-profile-section-title">التلاوات والتسجيلات</h3><span>' + tracks.length + ' تسجيل</span></div>' +
     '<div class="reciter-profile-tracks">' + trackMarkup + '</div>';
