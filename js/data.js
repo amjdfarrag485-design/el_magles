@@ -692,8 +692,8 @@ const RARE_RECITATIONS_DATA = [
     desc: "تلاوة برواية حفص عن عاصم بجودة MP3",
     url: "https://archive.org/download/20231106_20231106_1654/012%20s%2012%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D9%8A%D8%B1%D8%A9%20%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%B8%D8%B1%D8%A9%20%20%D8%B3%D9%88%D8%B1%D8%A9%20%D9%8A%D9%88%D8%B3%D9%81%20%20%D9%84%D9%84%D8%B5%D9%88%D8%AA%20%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D9%85%D8%AA%D9%88%D9%84%D9%8A%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%A7%D9%84%20%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%86%D9%82%D9%8A%D8%A9%20%D8%AC%D8%AF%D8%A7%F0%9F%91%8C.mp3",
     badge: "تلاوة نادرة",
-    sourceTag: "أرشيف صوتي",
-    versionTag: "Way2Quran",
+    sourceTag: "Archive.org",
+    versionTag: "أرشيف صوتي مباشر",
     duration: "غير محدد"
   },
   {
