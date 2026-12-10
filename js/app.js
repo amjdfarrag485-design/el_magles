@@ -2650,9 +2650,10 @@ function getAllAudioItems() {
 let rareLibraryState={view:'sheikhs',reciter:'',group:'',track:'',search:''};
 function normalizeRareLibraryName(v){return String(v||'').replace(/الشيخ\s*/g,'').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
 function isValidReciterDisplayName(value){
- const normalized=normalizeArabicSearchText(value).replace(/\\s/g,'');
- const invalid=new Set(['اخيلعبدالحي روا'.replace(/\\s/g,''),'استاذزامري','غيرمحدد','غيرمعروف','']);
- return !invalid.has(normalized) && /[\\u0621-\\u064A]/.test(String(value||'')) && String(value||'').trim().length>=4;
+ const normalized=normalizeArabicSearchText(value).split(' ').join('');
+ const invalid=new Set(['اخيلعبدالحيروا','استاذزامري','غيرمحدد','غيرمعروف','']);
+ const hasArabic=Array.from(String(value||'')).some(ch=>ch>='ء'&&ch<='ي');
+ return !invalid.has(normalized) && hasArabic && String(value||'').trim().length>=4;
 }
 function escapeRareLibraryText(v){return String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function getRareLibraryItems(){
