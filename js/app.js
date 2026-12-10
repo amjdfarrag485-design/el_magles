@@ -2166,7 +2166,11 @@ function updateModernPlayBtn(isPlaying) {
   const fullIcon=document.getElementById('reference-main-play-icon');
   if(fullIcon)fullIcon.textContent=isPlaying?'Ⅱ':'▶';
   const repeatBtn=document.getElementById('reference-repeat-btn');
-  if(repeatBtn)repeatBtn.style.color=STATE.modernPlayer.isLooping?'#d4af37':'#f5d77f';
+  if(repeatBtn){
+    repeatBtn.classList.toggle('active', !!STATE.modernPlayer.isLooping);
+    repeatBtn.setAttribute('aria-pressed', String(!!STATE.modernPlayer.isLooping));
+    repeatBtn.style.color=STATE.modernPlayer.isLooping?'#f0d98f':'';
+  }
   const vinyl=document.querySelector('.reference-vinyl');
   if(vinyl) vinyl.classList.toggle('is-spinning', !!isPlaying);
     // شريط الصوت النحيف
@@ -2226,9 +2230,11 @@ function toggleModernRepeat() {
   STATE.modernPlayer.isLooping = !STATE.modernPlayer.isLooping;
   STATE.globalAudio.loop = STATE.modernPlayer.isLooping;
 
-  const repeatBtn = document.getElementById('player-repeat-btn');
+  const repeatBtn = document.getElementById('reference-repeat-btn');
   if (repeatBtn) {
     repeatBtn.classList.toggle('active', STATE.modernPlayer.isLooping);
+    repeatBtn.setAttribute('aria-pressed', String(STATE.modernPlayer.isLooping));
+    repeatBtn.style.color = STATE.modernPlayer.isLooping ? '#f0d98f' : '';
   }
   showToast(STATE.modernPlayer.isLooping ? 'تم تفعيل تكرار المقطع 🔁' : 'تم إلغاء التكرار');
 }
