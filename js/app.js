@@ -126,7 +126,7 @@ function initIslamicApp() {
     runInitStep('إذاعة القرآن', initRadioSection);
     runInitStep('النوادر والابتهالات', initRareAndIbtehalatSection);
     runInitStep('موسوعة القراء', initRecitersEncyclopedia);
-    runInitStep('تحديث مكتبة القراء الرسمية', loadMp3QuranV4Catalog);
+    runInitStep('تحديث مكتبة القراء الرسمية', () => loadMp3QuranV4Catalog().catch(error => console.warn('[المجلس] تعذر تحديث فهرس MP3Quran v4:', error)));
     runInitStep('حصن المسلم', initAzkarSection);
     runInitStep('قصص الأنبياء', initStoriesSection);
     runInitStep('المسبحة', initTasbeehSection);
