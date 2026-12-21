@@ -3125,6 +3125,44 @@ function getFilteredReciters() {
 function initRecitersEncyclopedia() {
   RECITER_DIRECTORY_STATE.filter = 'all';
   renderRecitersGrid(getFilteredReciters());
+  renderHomeReadersCarousel();
+}
+
+function renderHomeReadersCarousel() {
+  const track = document.getElementById('home-readers-track');
+  if (!track || typeof ALL_RECITERS_DATA === 'undefined') return;
+
+  const preferredIds = [
+    'hussary', 'minshawi', 'abdulbasit', 'sudais', 'rifaat',
+    'mustafa', 'banna', 'maher', 'yasser', 'saud'
+  ];
+  const preferred = preferredIds
+    .map(id => ALL_RECITERS_DATA.find(reciter => reciter.id === id))
+    .filter(Boolean);
+  const readers = preferred.length ? preferred : ALL_RECITERS_DATA.slice(0, 10);
+
+  track.replaceChildren();
+  readers.forEach(reciter => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'home-reader-chip';
+    button.setAttribute('aria-label', `فتح صفحة القارئ ${reciter.name}`);
+    button.onclick = () => openReciterProfile(reciter.id);
+
+    const image = document.createElement('img');
+    image.src = getSheikhAvatarImage(reciter.name, false);
+    image.alt = reciter.name;
+    image.loading = 'lazy';
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = getSheikhAvatarSvg(reciter.name, false);
+    };
+
+    const name = document.createElement('span');
+    name.textContent = reciter.name.replace(/^الشيخ\s*/, '');
+    button.append(image, name);
+    track.appendChild(button);
+  });
 }
 
 function openReciterInReader(reciterId, requestedMode) {
