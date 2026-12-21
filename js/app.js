@@ -379,7 +379,7 @@ function initAudioElements() {
       updateModernPlayBtn(false);
       if (!STATE.isCairoRadioPlaying && STATE.modernPlayer.track &&
           markIbtehalTrackUnavailable(STATE.modernPlayer.track, STATE.globalAudio.error && STATE.globalAudio.error.code)) return;
-      if (!STATE.isCairoRadioPlaying) showToast('تعذر تحميل التسجيل الصوتي. قد يكون الرابط متوقفًا.');
+      if (!STATE.isCairoRadioPlaying) showToast('تعذر تشغيل التسجيل الآن. اختر تسجيلاً آخر.');
       if (STATE.isCairoRadioPlaying) {
         updateCairoRadioUI(false);
         STATE.isCairoRadioPlaying = false;
@@ -2760,7 +2760,7 @@ function getAllAudioItems() {
 }
 
 
-let rareLibraryState={view:'sheikhs',reciter:'',group:'',track:'',search:''};
+let rareLibraryState={view:'all',reciter:'',group:'all',track:'',search:'',filter:'all'};
 function normalizeRareLibraryName(v){return String(v||'').replace(/الشيخ\s*/g,'').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
 function isValidReciterDisplayName(value){
  const normalized=normalizeArabicSearchText(value).split(' ').join('');
@@ -2799,8 +2799,8 @@ function getRareLibraryGroups(items){
   {id:'other',title:'نوادر وتسجيلات متنوعة',icon:'✨',items:other}
  ].filter(g=>g.items.length);
 }
-function initRareAndIbtehalatSection(){rareLibraryState={view:'all',reciter:'',group:'all',track:'',search:''};renderRareLibrary();}
-function openRareLibraryHome(){rareLibraryState={view:'all',reciter:'',group:'all',track:'',search:''};renderRareLibrary();}
+function initRareAndIbtehalatSection(){rareLibraryState={view:'all',reciter:'',group:'all',track:'',search:'',filter:'all'};renderRareLibrary();}
+function openRareLibraryHome(){rareLibraryState={view:'all',reciter:'',group:'all',track:'',search:'',filter:'all'};renderRareLibrary();}
 function rareLibraryBack(){
  if(rareLibraryState.view==='verses')rareLibraryState.view='all';
  else if(rareLibraryState.view==='tracks'&&rareLibraryState.group==='all')rareLibraryState.view='all';
@@ -2842,6 +2842,11 @@ function playRareVerse(trackId,index){
  }
 }
 function onRareIbtehalatSearch(v){rareLibrarySearch(v);}
+function setRareLibraryFilter(filter){
+ if(!['all','rare','devotional','ramadan_eid'].includes(filter))return;
+ rareLibraryState.filter=filter;
+ renderRareLibrary();
+}
 function filterRareAndIbtehalat(cat){
  if(['all','rare_all','ibtehal_all'].includes(cat)){openRareLibraryHome();return;}
  const x=getRareLibraryItems().find(i=>i.category===cat||normalizeRareLibraryName(i.reciter).includes(normalizeRareLibraryName(cat)));
@@ -2877,13 +2882,30 @@ function renderRareLibrary(){
  const group=groups.find(x=>x.id===rareLibraryState.group);
  const track=selected&&selected.items.find(x=>x.id===rareLibraryState.track);
  const q=rareLibraryState.search;
+ const filter=rareLibraryState.filter||'all';
+ const ibtehalatIds=new Set(typeof IBTEHALAT_DATA==='undefined'?[]:IBTEHALAT_DATA.map(item=>item.id));
+ const getFilterCategory=item=>{
+  const category=String(item.category||'').toLowerCase();
+  const text=[item.title,item.desc,item.badge,item.sourceTag].filter(Boolean).join(' ');
+  if(category==='ramadan'||/رمضان|العيد|تكبيرات/.test(text))return 'ramadan_eid';
+  if(ibtehalatIds.has(item.id)||['tobour','naqshbandi','sayed_naqsbandi','fashni','omran_fayoumi','helbaoui','toukhi','saeed_hafez','samkari','hassan_qassem'].includes(category)||/ابتهال|تواشيح|مناجاة|مديح نبوي/.test(text))return 'devotional';
+  return 'rare';
+ };
+ const filterLabels={all:'الكل',rare:'تلاوات نادرة',devotional:'ابتهالات وتواشيح',ramadan_eid:'رمضان والعيد'};
+ const matchesFilter=item=>filter==='all'||getFilterCategory(item)===filter;
+ const searchMatches=item=>(item.title+' '+item.reciter+' '+(item.desc||'')+' '+(item.badge||'')).toLowerCase().includes(q);
+ const filterPills=rareLibraryState.view==='all'
+  ?'<div class="rare-library-filters" role="group" aria-label="تصفية التسجيلات">'+Object.entries(filterLabels).map(([key,label])=>'<button type="button" class="rare-library-filter '+(filter===key?'active':'')+'" aria-pressed="'+(filter===key)+'" onclick="setRareLibraryFilter(\''+key+'\')">'+label+'</button>').join('')+'</div>'
+  :'';
+ let summary='0 تسجيل متاح';
  let heading='مكتبة التلاوات والنوادر والابتهالات',subtitle='تلاوات مختارة وتسجيلات أرشيفية من تراث كبار القراء والمبتهلين',body='';
  const back=rareLibraryState.view==='sheikhs'
   ?'<button class="rare-library-back" onclick="navigateTo(\'home\')" aria-label="العودة للرئيسية">×</button>'
   :'<button class="rare-library-back" onclick="rareLibraryBack()" aria-label="رجوع">‹</button>';
  if(rareLibraryState.view==='all'){
   heading='مكتبة التلاوات والنوادر والابتهالات';subtitle='تلاوات مختارة، ومحافل إذاعية، وابتهالات من مصادرها المتاحة';
-  const list=all.filter(x=>!q||(x.title+' '+x.reciter+' '+(x.desc||'')+' '+(x.badge||'')).toLowerCase().includes(q));
+  const list=all.filter(x=>matchesFilter(x)&&searchMatches(x));
+  summary=list.length+' تسجيل متاح';
   body='<div class="rare-library-tracks">'+list.map(x=>{
    const playing=STATE.modernPlayer.track&&STATE.modernPlayer.track.id===x.id&&STATE.isGlobalPlaying;
    const avatar=escapeRareLibraryText(getSheikhAvatarImage(x.reciter,false));
@@ -2893,6 +2915,7 @@ function renderRareLibrary(){
   if(!list.length)body='<div class="rare-library-empty">لا توجد تسجيلات مطابقة للبحث.</div>';
  }else if(rareLibraryState.view==='sheikhs'){
   const list=reciters.filter(x=>!q||x.name.toLowerCase().includes(q));
+  summary=list.length+' قارئ متاح';
   body='<div class="rare-library-grid">'+list.map(r=>{
    const img=escapeRareLibraryText(getSheikhAvatarImage(r.name,false));
    const fallback=escapeRareLibraryText(getSheikhAvatarSvg(r.name,false));
@@ -2901,6 +2924,7 @@ function renderRareLibrary(){
  }else if(rareLibraryState.view==='groups'&&selected){
   heading=selected.name;subtitle='اختر القسم لعرض التسجيلات المتاحة';
   const list=groups.filter(x=>!q||x.title.toLowerCase().includes(q));
+  summary=list.length+' قسم متاح';
   body='<div class="rare-library-groups">'+list.map(g=>'<button class="rare-library-group" onclick="openRareLibraryGroup(\''+g.id+'\')"><span class="rare-group-icon">'+g.icon+'</span><span class="rare-group-copy"><strong>'+g.title+'</strong><small>'+g.items.length+' تسجيل</small></span><span class="rare-group-arrow">‹</span></button>').join('')+'</div>';
   if(!list.length)body='<div class="rare-library-empty">لا توجد أقسام مسجلة لهذا الشيخ حتى الآن.</div>';
  }else if(rareLibraryState.view==='tracks'&&(rareLibraryState.group==='all'||group)){
@@ -2911,6 +2935,7 @@ function renderRareLibrary(){
   } else {
   const sourceItems=rareLibraryState.group==='all'?selected.items:group.items;
   const list=sourceItems.filter(x=>!q||(x.title+' '+(x.desc||'')+' '+(x.badge||'')).toLowerCase().includes(q));
+  summary=list.length+' تسجيل متاح';
   const avatar=escapeRareLibraryText(getSheikhAvatarImage(selected.name,false));
   const fallback=escapeRareLibraryText(getSheikhAvatarSvg(selected.name,false));
   body='<div class="rare-library-tracks">'+list.map(x=>{
@@ -2922,19 +2947,20 @@ function renderRareLibrary(){
  }else if(rareLibraryState.view==='verses'&&selected&&track){
   heading=track.title;subtitle=selected.name;
   const segments=getRareTrackTextSegments(track);
+  const visibleSegments=segments.filter(x=>!q||(x.text+' '+x.label+' '+x.reference).toLowerCase().includes(q));
+  summary=visibleSegments.length+' مقتطف متاح';
   const source='<div class="rare-verse-source"><span>'+escapeRareLibraryText(track.badge||track.sourceTag||'تسجيل أرشيفي')+'</span><span>'+escapeRareLibraryText(track.duration||'المدة غير محددة')+'</span></div>';
   const play='<button class="rare-verse-full-play" onclick="playAudioItem(\''+escapeRareLibraryText(track.id)+'\')">▶ تشغيل التسجيل الكامل</button>';
   if(segments.length){
-   const list=segments.filter(x=>!q||(x.text+' '+x.label+' '+x.reference).toLowerCase().includes(q));
+   const list=visibleSegments;
    body=source+'<div class="rare-verses-list">'+list.map((v,i)=>'<article class="rare-verse-card"><span class="rare-verse-label">'+escapeRareLibraryText(v.label)+'</span><p>'+escapeRareLibraryText(v.text)+'</p>'+(v.reference?'<small>'+escapeRareLibraryText(v.reference)+'</small>':'')+'<button onclick="playRareVerse(\''+escapeRareLibraryText(track.id)+'\','+segments.indexOf(v)+')">▶ '+(Number.isFinite(v.start)?'استمع من هنا':'استمع للتسجيل')+'</button></article>').join('')+'</div>';
    if(!list.length)body=source+'<div class="rare-library-empty">لا توجد مقتطفات مطابقة للبحث.</div>'+play;
   }else{
    body=source+'<div class="rare-library-empty"><strong>النص القرآني غير متاح لهذا التسجيل حاليًا.</strong><br>نقدر نشغّل التسجيل كاملًا، ولن نعرض آيات غير موثقة.</div>'+play;
   }
  }
- const count=rareLibraryState.view==='all'?all.length+' تسجيل':rareLibraryState.view==='sheikhs'?reciters.length+' قارئ':rareLibraryState.view==='groups'?(selected?selected.items.length:0)+' تسجيل':rareLibraryState.view==='tracks'?(selected?(rareLibraryState.group==='all'?selected.items.length:(group?group.items.length:0)):0)+' تسجيل':(track?getRareTrackTextSegments(track).length:0)+' مقتطف متاح';
  const placeholder=(rareLibraryState.view==='tracks'||rareLibraryState.view==='all')?'ابحث في التسجيلات...':rareLibraryState.view==='verses'?'ابحث في النص المتاح...':'ابحث عن شيخ...';
- root.innerHTML='<div class="rare-library-heading">'+back+'<div><h2>'+heading+'</h2><p>'+subtitle+'</p></div><span class="rare-library-mark">المجلس</span></div><label class="rare-library-search-wrap"><span>⌕</span><input id="rare-library-search" type="search" value="'+escapeRareLibraryText(q)+'" placeholder="'+placeholder+'" oninput="rareLibrarySearch(this.value)"></label><div class="rare-library-summary">'+count+' متاح</div>'+body;
+ root.innerHTML='<div class="rare-library-heading">'+back+'<div><h2>'+heading+'</h2><p>'+subtitle+'</p></div><span class="rare-library-mark">المجلس</span></div><label class="rare-library-search-wrap"><span>⌕</span><input id="rare-library-search" type="search" value="'+escapeRareLibraryText(q)+'" placeholder="'+placeholder+'" oninput="rareLibrarySearch(this.value)"></label>'+filterPills+'<div class="rare-library-summary">'+summary+'</div>'+body;
 }
 function renderRareAndIbtehalatList(){renderRareLibrary();}
 function playRareQuranTrack(id){playAudioItem(id);}
