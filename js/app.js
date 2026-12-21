@@ -244,8 +244,9 @@ function navigateTo(pageId) {
   targetPage.classList.add('active');
 
   // تحديث شريط التنقل السفلي
+  const navPageId = pageId === 'reciter-profile' ? 'reciters' : pageId;
   document.querySelectorAll('.nav-tab-item').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.page === pageId);
+    btn.classList.toggle('active', btn.dataset.page === navPageId);
   });
 
   // التمرير لأعلى بسلاسة
