@@ -100,10 +100,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <!-- ملف التصميم الفاخر الداكن -->
-  <link rel="stylesheet" href="css/style.css?v=34">
-  <link rel="stylesheet" href="css/reader-enhancements.css?v=5">
-  <link rel="stylesheet" href="css/media-enhancements.css?v=1">
-  <link rel="stylesheet" href="css/next-generation-theme.css?v=24">
+  <link rel="stylesheet" href="css/style.css?v=35">
+  <link rel="stylesheet" href="css/reader-enhancements.css?v=6">
+  <link rel="stylesheet" href="css/media-enhancements.css?v=2">
+  <link rel="stylesheet" href="css/next-generation-theme.css?v=25">
 
   <!-- App icons for browser and installed PWA -->
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
@@ -199,6 +199,15 @@
         </button>
       </div>
     </div>
+
+    <!-- شريط سريع لكبار القراء أسفل كارت الصلاة -->
+    <section class="home-readers-carousel" aria-labelledby="home-readers-title">
+      <div class="home-readers-heading">
+        <h3 id="home-readers-title">كبار القراء</h3>
+        <button type="button" onclick="navigateTo('reciters')">عرض الكل</button>
+      </div>
+      <div class="home-readers-track" id="home-readers-track" aria-live="polite"></div>
+    </section>
 
     <!-- شريط التاريخ الهجري والميلادي -->
     <div class="date-strip">
@@ -892,49 +901,37 @@
       <span class="nav-tab-label">الرئيسية</span>
     </button>
 
-    <!-- 2. المصحف -->
-    <button class="nav-tab-item" data-page="reader" onclick="navigateTo('reader')">
-      <span class="nav-tab-icon">📖</span>
-      <span class="nav-tab-label">المصحف</span>
-    </button>
-
-    <!-- 3. موسوعة كبار القراء -->
+    <!-- 2. القراء -->
     <button class="nav-tab-item" data-page="reciters" onclick="navigateTo('reciters')">
       <span class="nav-tab-icon">👳</span>
       <span class="nav-tab-label">القراء</span>
     </button>
 
-    <!-- 4. النوادر والابتهالات -->
-    <button class="nav-tab-item" data-page="rare-ibtehalat" onclick="navigateTo('rare-ibtehalat')">
-      <span class="nav-tab-icon">🎙️</span>
-      <span class="nav-tab-label">النوادر</span>
+    <!-- 3. المصحف -->
+    <button class="nav-tab-item" data-page="reader" onclick="navigateTo('reader')">
+      <span class="nav-tab-icon">📖</span>
+      <span class="nav-tab-label">المصحف</span>
     </button>
 
-    <!-- 5. الإذاعة -->
-    <button class="nav-tab-item" data-page="radio" onclick="navigateTo('radio')">
-      <span class="nav-tab-icon">📻</span>
-      <span class="nav-tab-label">الإذاعة</span>
-    </button>
-
-    <!-- مكتبتي الشخصية -->
-    <button class="nav-tab-item" data-page="library" onclick="navigateTo('library')">
-      <span class="nav-tab-icon">▤</span>
-      <span class="nav-tab-label">مكتبتي</span>
-    </button>
-
-    <!-- 5. الأذكار -->
+    <!-- 4. الأذكار -->
     <button class="nav-tab-item" data-page="azkar" onclick="navigateTo('azkar')">
       <span class="nav-tab-icon">📿</span>
       <span class="nav-tab-label">الأذكار</span>
     </button>
+
+    <!-- 5. مكتبتي -->
+    <button class="nav-tab-item" data-page="library" onclick="navigateTo('library')">
+      <span class="nav-tab-icon">▤</span>
+      <span class="nav-tab-label">مكتبتي</span>
+    </button>
   </nav>
 
   <!-- ملفات البيانات والتطبيق البرمجية (مع كسر الكاش) -->
-  <script src="js/data.js?v=46"></script>
-  <script src="js/app.js?v=103"></script>
-  <script src="js/reader-enhancements.js?v=5"></script>
+  <script src="js/data.js?v=47"></script>
+  <script src="js/app.js?v=104"></script>
+  <script src="js/reader-enhancements.js?v=6"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/auth.js?v=2"></script>
+  <script src="js/auth.js?v=3"></script>
 
   <!-- تحديثات المجلس: إشعار واضح قبل تثبيت الإصدار الجديد -->
   <script>
