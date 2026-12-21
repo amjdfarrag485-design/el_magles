@@ -1426,7 +1426,126 @@ const RARE_RECITATIONS_DATA = [
 const IBTEHALAT_DATA = [
   // ─── 1. نفحات وتواشيح رمضان التراثية ───
 
-
+  {
+    id: "ramadan_nakshbandi_mawlaya",
+    category: "ramadan",
+    title: "مولاي إني ببابك قد بسطت يدي",
+    reciter: "الشيخ سيد النقشبندي",
+    desc: "ابتهال مولاي إني ببابك قد بسطت يدي للشيخ سيد النقشبندي",
+    url: "https://archive.org/download/20240309_20240309_1714/مولاي%20إني%20ببابك%20قد%20بسطت%20يدي%20للشيخ%20النقشبندى.mp3",
+    badge: "ابتهال رمضاني",
+    duration: "غير محدد"
+  },
+  {
+    id: "ramadan_nakshbandi_ahlan",
+    category: "ramadan",
+    title: "رمضان أهلاً",
+    reciter: "الشيخ سيد النقشبندي",
+    desc: "ابتهال رمضان أهلاً للشيخ سيد النقشبندي",
+    url: "https://archive.org/download/54696850/رمضان%20أهلا-614889441.mp3",
+    badge: "نفحات رمضان",
+    duration: "غير محدد"
+  },
+  {
+    id: "ramadan_tobar_jal_almunadi",
+    category: "ramadan",
+    title: "جل المنادي",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال جل المنادي للشيخ نصر الدين طوبار",
+    url: "https://archive.org/download/54696850/الشيخ%20نصر%20الدين%20طوبار%20جل%20المنادي-88607447.mp3",
+    badge: "ابتهال رمضاني",
+    duration: "غير محدد"
+  },
+  {
+    id: "ramadan_tobar_subhanaka",
+    category: "ramadan",
+    title: "سبحانك يا من لا شبيه له",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال سبحانك يا من لا شبيه له للشيخ نصر الدين طوبار",
+    url: "https://archive.org/download/54696850/الشيخ%20نصر%20الدين%20طوبار-%20سبحانك%20يا%20من%20لاشبيه%20له-173943871.mp3",
+    badge: "ابتهال رمضاني",
+    duration: "غير محدد"
+  },
+  {
+    id: "ramadan_tobar_salikayni",
+    category: "ramadan",
+    title: "يا سالكين إليه الدرب",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال يا سالكين إليه الدرب للشيخ نصر الدين طوبار",
+    url: "https://archive.org/download/54696850/الشيخ%20نصر%20الدين%20طوبار%20-%20يا%20سالكين%20إليه%20الدرب-77303389.mp3",
+    badge: "ابتهال رمضاني",
+    duration: "غير محدد"
+  },
+  {
+    id: "ramadan_fashni_laylat_alqadr",
+    category: "ramadan",
+    title: "ابتهالات ليلة القدر",
+    reciter: "الشيخ طه الفشني",
+    desc: "ابتهالات ليلة القدر للشيخ طه الفشني",
+    url: "https://archive.org/download/54696850/الشيخ%20طه%20الفشني%20وابتهالات%20(ليلة%20القدر).mp3-269247233.mp3",
+    badge: "ليلة القدر",
+    duration: "غير محدد"
+  },
+  {
+    id: "ramadan_fashni_ilah_al_arsh",
+    category: "ramadan",
+    title: "يا إله العرش",
+    reciter: "الشيخ طه الفشني",
+    desc: "ابتهال يا إله العرش للشيخ طه الفشني",
+    url: "https://archive.org/download/20240309_20240309_1715/الشيخ%20طه%20الفشني%20-%20يا%20إله%20العرش.mp3",
+    badge: "ابتهال رمضاني",
+    duration: "غير محدد"
+  },
+  {
+    id: "ramadan_omran_night_sahar",
+    category: "ramadan",
+    title: "في الليل يا رب وفي الأسحار",
+    reciter: "الشيخ محمد عمران",
+    desc: "ابتهال في الليل يا رب وفي الأسحار للشيخ محمد عمران",
+    url: "https://archive.org/download/20230916_20230916_0318/001%20-%20فى%20الليل%20يارب%20وفى%20الأسحار%20الشيخ%20محمد%20عمران%20جودة%20عالية%20HD.mp3",
+    badge: "ابتهال رمضاني",
+    duration: "غير محدد"
+  },
+  {
+    id: "eid_takbeerat_makkah_mohamed_maghribi",
+    category: "ramadan",
+    title: "تكبيرات العيد - الحرم المكي (الشيخ محمد أحمد المغربي)",
+    reciter: "الشيخ محمد أحمد المغربي",
+    desc: "تكبيرات العيد من الحرم المكي بصوت الشيخ محمد أحمد المغربي",
+    url: "https://archive.org/download/Takbeer2014/Muhammad%20Maghribi.mp3",
+    badge: "تكبيرات العيد",
+    duration: "غير محدد"
+  },
+  {
+    id: "eid_takbeerat_makkah_saeed_fullatah",
+    category: "ramadan",
+    title: "تكبيرات العيد - الحرم المكي (الشيخ سعيد عمر فلاته)",
+    reciter: "الشيخ سعيد عمر فلاته",
+    desc: "تكبيرات العيد من الحرم المكي بصوت الشيخ سعيد عمر فلاته",
+    url: "https://archive.org/download/Takbeer2014/Saeed%20Fullatah.mp3",
+    badge: "تكبيرات العيد",
+    duration: "غير محدد"
+  },
+  {
+    id: "eid_takbeerat_makkah_ahmed_nuhas",
+    category: "ramadan",
+    title: "تكبيرات العيد - الحرم المكي (الشيخ أحمد نحاس)",
+    reciter: "الشيخ أحمد نحاس",
+    desc: "تكبيرات العيد من الحرم المكي بصوت الشيخ أحمد نحاس",
+    url: "https://archive.org/download/Takbeer2014/Ahmed%20Nuhas.mp3",
+    badge: "تكبيرات العيد",
+    duration: "غير محدد"
+  },
+  {
+    id: "eid_takbeerat_al_aqsa",
+    category: "ramadan",
+    title: "تكبيرات العيد - المسجد الأقصى",
+    reciter: "المسجد الأقصى",
+    desc: "تكبيرات العيد من المسجد الأقصى",
+    url: "https://archive.org/download/Takbeer2014/MasjidAlAqsa.mp3",
+    badge: "تكبيرات العيد",
+    duration: "غير محدد"
+  },
 
   {
     id: "minshawi_salat_alaika",
