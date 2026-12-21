@@ -1106,6 +1106,9 @@ select:-webkit-autofill {
   transform:translateY(-2px);
   filter: drop-shadow(0 0 10px var(--gold));
 }
+.nav-tab-item[data-page="rare-ibtehalat"].active .nav-tab-icon {
+  filter: drop-shadow(0 0 12px var(--gold-light));
+}
 .nav-tab-item.active::after {
   content:'';
   position: absolute;
