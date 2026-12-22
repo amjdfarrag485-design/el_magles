@@ -2651,6 +2651,237 @@ const IBTEHALAT_DATA = [
     versionTag: "MP3",
     duration: "غير محدد"
   },
+  {
+    id: "batch2_naqshbandi_nafs_tashku",
+    category: "naqshbandi",
+    title: "ابتهال النفس تشكو (كامل - جودة عالية)",
+    reciter: "الشيخ سيد النقشبندي",
+    desc: "ابتهال النفس تشكو كاملًا بجودة عالية",
+    url: "https://archive.org/download/20240309_20240309_1714/النقشبندي%20-%20ابتهال%20النفس%20تشكو%20-%20كامل%20-%20جودة%20عالية.mp3",
+    badge: "ابتهال نادر",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_naqshbandi_sitr",
+    category: "naqshbandi",
+    title: "يا من له ستر علي جميل",
+    reciter: "الشيخ سيد النقشبندي",
+    desc: "ابتهال يا من له ستر علي جميل",
+    url: "https://archive.org/download/20240309_20240309_1714/يامن%20له%20ستر%20علي%20جميل%20ابتهال%20الشيخ%20سيد%20النقشبندي_.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_naqshbandi_zainab_1964",
+    category: "naqshbandi",
+    title: "ابتهالات نادرة من ساحة مسجد السيدة زينب 1964",
+    reciter: "الشيخ سيد النقشبندي",
+    desc: "تسجيل نادر من ساحة مسجد السيدة زينب بالقاهرة عام 1964",
+    url: "https://archive.org/download/20240309_20240309_1714/إبتهالات%20نادرة%20جداللشيخ%20سيد%20النقشبندي%20من%20ساحة%20مسجد%20السيدة%20زينب%20بالقاهرة%20عام%201964مبصوت%20رائع%20وجميل.mp3",
+    badge: "تسجيل نادر - 1964",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_naqshbandi_karam",
+    category: "naqshbandi",
+    title: "يا رب كرمك علينا",
+    reciter: "الشيخ سيد النقشبندي",
+    desc: "ابتهال يا رب كرمك علينا",
+    url: "https://archive.org/download/20240309_20240309_1714/يارب%20كرمك%20علينا.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_naqshbandi_nour",
+    category: "naqshbandi",
+    title: "يا نور يوم ولد (الكوكب الأرضي)",
+    reciter: "الشيخ سيد النقشبندي",
+    desc: "ابتهال يا نور يوم ولد - الكوكب الأرضي",
+    url: "https://archive.org/download/20240309_20240309_1714/يانور%20يوم%20ولد%20-%20الكوكب%20الأرضي%20-%20الشيخ%20سيد%20النقشبندي%20-%20النسخه%20المرئيه%20لأول%20مره.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_naqshbandi_mashi",
+    category: "naqshbandi",
+    title: "ماشي بنور الله",
+    reciter: "الشيخ سيد النقشبندي",
+    desc: "ابتهال ماشي بنور الله",
+    url: "https://archive.org/download/54696850/ماشي%20بنور%20الله%20-%20سيد%20النقشبندي-98687528.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_tobar_alameen",
+    category: "tobour",
+    title: "يا إله العالمين",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال يا إله العالمين",
+    url: "https://archive.org/download/20230916_20230916_0316/يا%20إله%20العالمين%20-%20الشيخ%20نصر%20الدين%20طوبار%20-%20خشوع%20واحساس%20لايوصف.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_tobar_yunus",
+    category: "tobour",
+    title: "ابتهال يا من آمنت يونس في بطن الحوت",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال يا من آمنت يونس في بطن الحوت",
+    url: "https://archive.org/download/20230916_20230916_0316/ابتهال%20يا%20من%20آمنت%20يونس%20فى%20بطن%20الحوت%20-%20الشيخ%20نصر%20الدين%20طوبار.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_tobar_moonesi",
+    category: "tobour",
+    title: "يا مؤنسي في وحدتي يا منقذي في شدتي",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال يا مؤنسي في وحدتي يا منقذي في شدتي",
+    url: "https://archive.org/download/20230916_20230916_0316/يا%20مؤنسي%20في%20وحدتي%20يا%20منقذي%20في%20شدتي%20_.%20نصر%20الدين%20طوبار.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_tobar_rahaba",
+    category: "tobour",
+    title: "يا رب عدت إلى رحابك (ابتهال نادر)",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال نادر: يا رب عدت إلى رحابك",
+    url: "https://archive.org/download/20230916_20230916_0316/إبتهال%20نادر-نصر%20الدين%20طوبار-%20يارب%20عدت%20إلى%20رحابك-59%20دقيقة.mp3",
+    badge: "ابتهال نادر",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_tobar_nafisa_1985",
+    category: "tobour",
+    title: "ابتهال نادر من مسجد السيدة نفيسة - القاهرة 1985",
+    reciter: "الشيخ نصر الدين طوبار",
+    desc: "ابتهال نادر من مسجد السيدة نفيسة بالقاهرة عام 1985",
+    url: "https://archive.org/download/a214aaaaaaaaaaaaaaaaa/33%20-%20الشيخ%20نصر%20الدين%20طوبار%20_%20نـادر%20من%20مسجد%20السيدة%20نفيسة%20-%20القاهرة%20_%20عام%201985%20م.mp3",
+    badge: "تسجيل نادر - 1985",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_fashni_hejaz",
+    category: "fashni",
+    title: "لي فيك يا أرض الحجاز حبيب (ابتهال نادر)",
+    reciter: "الشيخ طه الفشني",
+    desc: "ابتهال نادر: لي فيك يا أرض الحجاز حبيب",
+    url: "https://archive.org/download/20240309_20240309_1715/001%20ابتهال%20نادر%20لملك%20المقامات%20واسطوره%20الإبتهالات%20الشيخ%20الفذ%20طه%20الفشنى%20لى%20فيكى%20يا%20ارض%20الحجاز%20حبيب.mp3",
+    badge: "ابتهال نادر",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_fashni_ithmi",
+    category: "fashni",
+    title: "إلهي إن يكن ذنبي عظيمًا",
+    reciter: "الشيخ طه الفشني",
+    desc: "ابتهال إلهي إن يكن ذنبي عظيمًا",
+    url: "https://archive.org/download/20240309_20240309_1715/002%20ابتهالات%20القارئ%20الشيخ%20طه%20الفشني%20-%20إلهي%20إن%20يكن%20ذنبي%20عظيمًا.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_fashni_bahraa",
+    category: "fashni",
+    title: "بحراء حقًا كنت تخلو عابدًا",
+    reciter: "الشيخ طه الفشني",
+    desc: "ابتهال بحراء حقًا كنت تخلو عابدًا",
+    url: "https://archive.org/download/20240309_20240309_1715/003%20ابتهالات%20القارئ%20الشيخ%20طه%20الفشني%20-%20بحراء%20حقًا%20كنت%20تخلو%20عابدًا.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_fashni_yawm_agharr",
+    category: "fashni",
+    title: "يوم أغر وليلة غراء",
+    reciter: "الشيخ طه الفشني",
+    desc: "ابتهال يوم أغر وليلة غراء",
+    url: "https://archive.org/download/20240309_20240309_1715/006%20الشيخ%20طه%20الفشني%20-%20يوم%20اغر%20وليلة%20غراء.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_fashni_aal_bayt",
+    category: "fashni",
+    title: "يا آل بيت النبي (مسجد خالد بن الوليد بحمص 1959)",
+    reciter: "الشيخ طه الفشني",
+    desc: "ابتهال يا آل بيت النبي من مسجد خالد بن الوليد بحمص عام 1959",
+    url: "https://archive.org/download/20240309_20240309_1715/008%20كنز%20ثمين%20!%20الشيخ%20طه%20الفشنى%20ابتهال%20يا%20آل%20بيت%20النبى%20بمسجد%20خالد%20بن%20الوليد%20بحمص%201959%20حصريّات.mp3",
+    badge: "تسجيل نادر - 1959",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_fashni_mukhtar",
+    category: "fashni",
+    title: "يا أيها المختار ثم حب الحسين",
+    reciter: "الشيخ طه الفشني",
+    desc: "ابتهال يا أيها المختار ثم حب الحسين",
+    url: "https://archive.org/download/20240309_20240309_1715/009%20يا%20أيها%20المختار%20ثم%20حب%20الحسين%20طه%20الفشني%20ابتهالات.mp3",
+    badge: "ابتهال",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_omran_burssaid_1987",
+    category: "omran_fayoumi",
+    title: "ابتهالات نادرة من أحد مساجد بورسعيد 1987",
+    reciter: "الشيخ محمد عمران",
+    desc: "ابتهالات نادرة من أحد مساجد بورسعيد عام 1987",
+    url: "https://archive.org/download/20230916_20230916_0318/003%20الشيخ%20محمد%20عمران%20ابتهالات%20نادرة%20جدًا%20من%20أحد%20مساجد%20بورسعيد%201987%20_.%20حصريًا.mp3",
+    badge: "تسجيل نادر - 1987",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_omran_sobhane",
+    category: "omran_fayoumi",
+    title: "سبحان من عنت الوجوه لوجهه (تسجيل 1993)",
+    reciter: "الشيخ محمد عمران",
+    desc: "ابتهال سبحان من عنت الوجوه لوجهه - تسجيل 1993",
+    url: "https://archive.org/download/20230916_20230916_0318/005%20سبحان%20من%20عنت%20الوجوة%20لوجهه%20-%20الشيخ%20محمد%20عمران%20-%20فيديو%20نادر%20عام%201993.mp3",
+    badge: "تسجيل نادر - 1993",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_omran_manajat",
+    category: "omran_fayoumi",
+    title: "مناجاة وتضرع وتبتل (ابتهالات الفجر - جودة عالية)",
+    reciter: "الشيخ محمد عمران",
+    desc: "مناجاة وتضرع وتبتل من ابتهالات الفجر بجودة عالية",
+    url: "https://archive.org/download/20230916_20230916_0318/007%20مناجاة%20وتضرع%20وتبتُل%20من%20الشيخ%20محمد%20عمران%20ابتهالات%20الفجر%20جودة%20عالية%20HD.mp3",
+    badge: "ابتهالات الفجر",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch2_fayoumi_amdeh",
+    category: "omran_fayoumi",
+    title: "امدح المكمل",
+    reciter: "الشيخ محمد الفيومي",
+    desc: "توشيح امدح المكمل بصوت الشيخ محمد الفيومي",
+    url: "https://archive.org/download/54696850/الشيخ%20محمد%20الفيومي%20-%20امدح%20المكمل%20محمد%20الفيومي-235890956.mp3",
+    badge: "توشيح",
+    sourceTag: "Internet Archive",
+    versionTag: "MP3 مباشر"
+  },
 
 ];
 
