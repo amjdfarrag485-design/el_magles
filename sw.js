@@ -1,24 +1,24 @@
 /**
  * ╔══════════════════════════════════════════════════════════════╗
  * ║  Service Worker - تطبيق «المجلس: الموسوعة القرآنية والابتهالات»║
- * ║                       الإصدار 2.0                           ║
+ * ║                       الإصدار 2.1                           ║
  * ╚══════════════════════════════════════════════════════════════╝
  *
  * يتولى هذا الملف:
- * - تخزين الملفات الثابتة (Cache-First)
+ * - تخزين الملفات الثابتة المحلية فقط (Cache-First)
+ * - تحديث ملفات التطبيق الأساسية من الشبكة أولاً (Network-First)
  * - تخزين طلبات API (Network-First مع Cache Fallback)
- * - إدارة الإشعارات (Push Notifications)
- * - المزامنة الدورية (Periodic Sync)
- * - التحميل في الخلفية (Background Fetch)
+ * - تمرير الصوتيات والصور والروابط الخارجية مباشرة للمتصفح دون اعتراض
+ * - إدارة الإشعارات (Push Notifications) والمزامنة الدورية والتحميل بالخلفية
  */
 
 // ═══════════════════════════════════════════════════
 // 1. أسماء التخزين المؤقت (Cache Names)
 // ═══════════════════════════════════════════════════
 
-const CACHE_NAME = 'el-magles-v157';
-const STATIC_CACHE = 'el-magles-static-v157';
-const DYNAMIC_CACHE = 'el-magles-dynamic-v157';
+const CACHE_NAME = 'el-magles-v158';
+const STATIC_CACHE = 'el-magles-static-v158';
+const DYNAMIC_CACHE = 'el-magles-dynamic-v158';
 
 // ═══════════════════════════════════════════════════
 // 2. الملفات الثابتة المطلوب تخزينها عند التثبيت
@@ -54,16 +54,15 @@ const GOOGLE_FONTS = [
   'https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap',
 ];
 
-// أنماط URL التي لا يجب تخزينها مؤقتاً (صوتيات وراديو)
+// أنماط URL التي لا يجب تخزينها أو اعتراضها مؤقتاً (صوتيات وراديو وصور خارجية)
 const NO_CACHE_PATTERNS = [
-  /\.mp3$/i,
-  /\.ogg$/i,
-  /\.wav$/i,
+  /\.(mp3|ogg|wav|m4a|aac|opus|flac)(\?|#|$)/i,
   /streaming\./i,
   /stream\./i,
   /radio\./i,
   /live\./i,
-  /mp3quran\.net\/.*\.mp3/i,
+  /archive\.org/i,
+  /wikimedia\.org/i,
   /server\d+\.mp3quran\.net/i,
   /Quran\/.*\.mp3/i,
 ];
@@ -71,26 +70,25 @@ const NO_CACHE_PATTERNS = [
 // ═══════════════════════════════════════════════════
 // 3. حدث التثبيت (Install Event)
 // ═══════════════════════════════════════════════════
-/**
- * عند تثبيت الـ Service Worker:
- * - يتم تخزين جميع الملفات الثابتة
- * - يتم تخزين خطوط Google
- * - يتم تخطي الانتظار للتفعيل الفوري
- */
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(STATIC_CACHE);
-    // خزّن كل ملف بصورة مستقلة؛ تعذر ملف واحد لا يمنع تحديث بقية التطبيق.
     await Promise.allSettled(STATIC_ASSETS.map(async (asset) => {
       const response = await fetch(asset, { cache: 'reload' });
-      if (response.ok) await cache.put(asset, response);
+      if (response.ok && response.status === 200) {
+        await cache.put(asset, response);
+      }
     }));
+
     const fontCache = await caches.open(CACHE_NAME);
     await Promise.allSettled(GOOGLE_FONTS.map(async (font) => {
       const response = await fetch(font);
-      if (response.ok) await fontCache.put(font, response);
+      if (response.ok && response.status === 200) {
+        await fontCache.put(font, response);
+      }
     }));
-    // تفعيل الإصدار الجديد تلقائياً بعد اكتمال تجهيز الملفات حتى لا تظل النسخة القديمة عالقة.
+
     await self.skipWaiting();
   })());
 });
@@ -98,15 +96,8 @@ self.addEventListener('install', (event) => {
 // ═══════════════════════════════════════════════════
 // 4. حدث التفعيل (Activate Event)
 // ═══════════════════════════════════════════════════
-/**
- * عند تفعيل الـ Service Worker:
- * - يتم حذف التخزين المؤقت القديم
- * - يتم التحكم في جميع العملاء (clients)
- */
-self.addEventListener('activate', (event) => {
-  console.log('[SW] 🔄 جاري التفعيل...');
 
-  // قائمة أسماء التخزين المؤقت المسموح بها
+self.addEventListener('activate', (event) => {
   const allowedCaches = [CACHE_NAME, STATIC_CACHE, DYNAMIC_CACHE];
 
   event.waitUntil(
@@ -115,73 +106,87 @@ self.addEventListener('activate', (event) => {
       .then((cacheNames) => {
         return Promise.all(
           cacheNames.map((cacheName) => {
-            // حذف أي تخزين مؤقت غير موجود في القائمة المسموح بها
             if (!allowedCaches.includes(cacheName)) {
-              console.log(`[SW] 🗑️ حذف التخزين القديم: ${cacheName}`);
               return caches.delete(cacheName);
             }
           })
         );
       })
-      .then(() => {
-        console.log('[SW] ✅ التفعيل ناجح - التحكم في جميع العملاء');
-        // التحكم في جميع الصفحات المفتوحة فوراً
-        return self.clients.claim();
-      })
+      .then(() => self.clients.claim())
   );
 });
 
 // ═══════════════════════════════════════════════════
 // 5. حدث الجلب (Fetch Event)
 // ═══════════════════════════════════════════════════
-/**
- * استراتيجيات التخزين المؤقت:
- *
- * 1. الملفات الثابتة → Cache-First:
- *    يبحث أولاً في التخزين المؤقت، إذا لم يجد يجلب من الشبكة
- *
- * 2. طلبات API → Network-First مع Cache Fallback:
- *    يحاول الجلب من الشبكة أولاً، إذا فشل يستخدم النسخة المخزنة
- *
- * 3. الصوتيات والراديو → Network-Only:
- *    لا يتم تخزينها لأنها ملفات كبيرة أو بث مباشر
- */
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  const url = new URL(request.url);
+
+  // تجاهل الطلبات غير GET (مثل POST/HEAD)
+  if (request.method !== 'GET') {
+    return;
+  }
+
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch {
+    return;
+  }
 
   // تجاهل الطلبات غير HTTP/HTTPS
   if (!url.protocol.startsWith('http')) {
     return;
   }
 
-  // ─── التحقق إذا كان الطلب صوتي/راديو (Network-Only) ───
+  // مهم للبث الصوتي: لا نعترض طلبات Range (HTTP 206) نهائياً
+  if (request.headers.has('range')) {
+    return;
+  }
+
+  // تجاهل الصوتيات الخارجية والراديو تماماً (تُترك للمتصفح مباشرة)
   if (isAudioRequest(url)) {
-    // لا نتدخل - نترك المتصفح يتعامل معها مباشرة
     return;
   }
 
-  // ─── طلبات API (Network-First) ───
-  if (isApiRequest(url)) {
-    event.respondWith(networkFirstStrategy(request));
-    return;
-  }
-
-  // ملفات التطبيق الأساسية يجب أن تتحدث من الشبكة أولاً حتى لا تظهر نسخة قديمة.
-  const isAppShellFile = url.origin === self.location.origin &&
-    (url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css'));
-  if (isAppShellFile) {
-    event.respondWith(networkFirstStrategy(request));
-    return;
-  }
-
-  // ─── خطوط Google (Cache-First مع تحديث في الخلفية) ───
+  // خطوط Google (Stale-While-Revalidate)
   if (isGoogleFontsRequest(url)) {
     event.respondWith(staleWhileRevalidate(request));
     return;
   }
 
-  // ─── بقية الملفات الثابتة ───
+  // طلبات API المحددة فقط (Network-First)
+  if (isApiRequest(url)) {
+    event.respondWith(networkFirstStrategy(request, false));
+    return;
+  }
+
+  // تجاهل أي نطاق خارجي آخر (archive.org, wikimedia.org, وغيرها)
+  // حتى لا يتعطل بث MP3 أو تُخزَّن صور خارجية ثقيلة داخل الكاش
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  // لا تخزّن ملف Service Worker نفسه
+  if (url.pathname.endsWith('/sw.js') || url.pathname === '/sw.js') {
+    return;
+  }
+
+  // ملفات التطبيق الأساسية وصفحة الجذر تتحدث من الشبكة أولاً
+  const isAppShellFile =
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css');
+
+  if (isAppShellFile) {
+    event.respondWith(networkFirstStrategy(request, true));
+    return;
+  }
+
+  // بقية الملفات الثابتة المحلية (أيقونات، manifest، ملف الأذان المحلي)
   event.respondWith(cacheFirstStrategy(request));
 });
 
@@ -189,36 +194,26 @@ self.addEventListener('fetch', (event) => {
 // 6. دوال مساعدة لتحديد نوع الطلب
 // ═══════════════════════════════════════════════════
 
-/**
- * هل الطلب خاص بالصوتيات أو الراديو؟
- * @param {URL} url - عنوان الطلب
- * @returns {boolean}
- */
 function isAudioRequest(url) {
-  // ملفات الصوت المحلية المرفقة بالتطبيق (مثل الأذان) تُخزّن وتعمل دون اتصال.
-  if (url.origin === self.location.origin && /\.(mp3|ogg|wav|m4a|aac)$/i.test(url.pathname)) return false;
+  // السماح بتخزين ملف الأذان المحلي فقط للعمل دون اتصال
+  if (
+    url.origin === self.location.origin &&
+    url.pathname.endsWith('/assets/audio/adhan.ogg')
+  ) {
+    return false;
+  }
   return NO_CACHE_PATTERNS.some((pattern) => pattern.test(url.href));
 }
 
-/**
- * هل الطلب خاص بـ API؟
- * @param {URL} url - عنوان الطلب
- * @returns {boolean}
- */
 function isApiRequest(url) {
   return (
     url.hostname.includes('api.alquran.cloud') ||
     url.hostname.includes('api.aladhan.com') ||
     url.hostname === 'api.quran.com' ||
-    url.hostname.includes('mp3quran.net')
+    (url.hostname.includes('mp3quran.net') && url.pathname.includes('/api/'))
   );
 }
 
-/**
- * هل الطلب خاص بخطوط Google؟
- * @param {URL} url - عنوان الطلب
- * @returns {boolean}
- */
 function isGoogleFontsRequest(url) {
   return (
     url.hostname === 'fonts.googleapis.com' ||
@@ -230,68 +225,55 @@ function isGoogleFontsRequest(url) {
 // 7. استراتيجيات التخزين المؤقت
 // ═══════════════════════════════════════════════════
 
-/**
- * استراتيجية Cache-First:
- * يبحث في التخزين المؤقت أولاً، إذا لم يجد يجلب من الشبكة ويخزنه
- *
- * @param {Request} request - الطلب
- * @returns {Promise<Response>} الاستجابة
- */
 async function cacheFirstStrategy(request) {
   try {
-    // البحث في التخزين المؤقت
     const cachedResponse = await caches.match(request);
     if (cachedResponse) {
       return cachedResponse;
     }
 
-    // الجلب من الشبكة
     const networkResponse = await fetch(request);
 
-    // تخزين النسخة الجديدة
-    if (networkResponse.ok) {
+    if (networkResponse.ok && networkResponse.status === 200) {
       const cache = await caches.open(STATIC_CACHE);
-      cache.put(request, networkResponse.clone());
+      cache.put(request, networkResponse.clone()).catch(() => {});
     }
 
     return networkResponse;
-  } catch (error) {
-    console.warn('[SW] ⚠️ فشل الجلب:', request.url);
-    // إرجاع صفحة عدم الاتصال
+  } catch {
     return offlineFallback(request);
   }
 }
 
-/**
- * استراتيجية Network-First مع Cache Fallback:
- * يحاول الجلب من الشبكة أولاً، إذا فشل يستخدم النسخة المخزنة
- *
- * @param {Request} request - الطلب
- * @returns {Promise<Response>} الاستجابة
- */
-async function networkFirstStrategy(request) {
+async function networkFirstStrategy(request, isAppShell = false) {
   try {
-    // محاولة الجلب من الشبكة مع timeout
-    const timeout = request.url.includes('/quran/quran-uthmani') ? 30000 : 8000;
+    const timeout = request.url.includes('/quran/quran-uthmani')
+      ? 30000
+      : (isAppShell ? 5000 : 8000);
     const networkResponse = await fetchWithTimeout(request, timeout);
 
-    if (networkResponse.ok) {
-      // تخزين الاستجابة الناجحة
+    if (networkResponse.ok && networkResponse.status === 200) {
       const cache = await caches.open(DYNAMIC_CACHE);
-      cache.put(request, networkResponse.clone());
+      cache.put(request, networkResponse.clone()).catch(() => {});
     }
 
     return networkResponse;
-  } catch (error) {
-    console.warn('[SW] 🔄 فشلت الشبكة، جاري البحث في التخزين المؤقت:', request.url);
-
-    // البحث في التخزين المؤقت
-    const cachedResponse = await caches.match(request);
+  } catch {
+    let cachedResponse = await caches.match(request);
+    if (!cachedResponse && isAppShell) {
+      cachedResponse = await caches.match(request, { ignoreSearch: true });
+    }
+    if (!cachedResponse && request.mode === 'navigate') {
+      cachedResponse = await caches.match('./index.html');
+    }
     if (cachedResponse) {
       return cachedResponse;
     }
 
-    // إرجاع استجابة JSON فارغة لطلبات API
+    if (isAppShell) {
+      return offlineFallback(request);
+    }
+
     return new Response(
       JSON.stringify({
         error: true,
@@ -309,46 +291,33 @@ async function networkFirstStrategy(request) {
   }
 }
 
-/**
- * استراتيجية Stale-While-Revalidate:
- * يرجع النسخة المخزنة فوراً ويحدثها في الخلفية
- *
- * @param {Request} request - الطلب
- * @returns {Promise<Response>} الاستجابة
- */
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(CACHE_NAME);
   const cachedResponse = await cache.match(request);
 
-  // تحديث في الخلفية
   const fetchPromise = fetch(request)
     .then((networkResponse) => {
-      if (networkResponse.ok) {
-        cache.put(request, networkResponse.clone());
+      if (networkResponse.ok && networkResponse.status === 200) {
+        cache.put(request, networkResponse.clone()).catch(() => {});
       }
       return networkResponse;
     })
-    .catch(() => {
-      // تجاهل الأخطاء - لدينا نسخة مخزنة
-    });
+    .catch(() => cachedResponse || new Response('', { status: 504 }));
 
-  // إرجاع النسخة المخزنة فوراً أو انتظار الشبكة
   return cachedResponse || fetchPromise;
 }
 
-/**
- * جلب مع حد زمني (Timeout)
- *
- * @param {Request} request - الطلب
- * @param {number} timeout - الحد الزمني بالميللي ثانية
- * @returns {Promise<Response>} الاستجابة
- */
 function fetchWithTimeout(request, timeout) {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      reject(new Error('Fetch timeout'));
-    }, timeout);
+  if (typeof AbortController !== 'undefined') {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
 
+    return fetch(request, { signal: controller.signal })
+      .finally(() => clearTimeout(timer));
+  }
+
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Fetch timeout')), timeout);
     fetch(request)
       .then((response) => {
         clearTimeout(timer);
@@ -361,23 +330,15 @@ function fetchWithTimeout(request, timeout) {
   });
 }
 
-/**
- * صفحة عدم الاتصال (Offline Fallback)
- * تُعرض عندما لا يكون هناك اتصال بالإنترنت ولا نسخة مخزنة
- *
- * @param {Request} request - الطلب الأصلي
- * @returns {Response} استجابة HTML لصفحة عدم الاتصال
- */
 function offlineFallback(request) {
-  // إذا كان الطلب لصفحة HTML
-  if (request.headers.get('accept')?.includes('text/html')) {
+  if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
     return new Response(
       `<!DOCTYPE html>
       <html lang="ar" dir="rtl">
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>غير متصل - التطبيق الإسلامي</title>
+        <title>غير متصل - المجلس</title>
         <style>
           * { margin: 0; padding: 0; box-sizing: border-box; }
           body {
@@ -391,25 +352,10 @@ function offlineFallback(request) {
             text-align: center;
             padding: 20px;
           }
-          .offline-container {
-            max-width: 400px;
-          }
-          .offline-icon {
-            font-size: 80px;
-            margin-bottom: 20px;
-            opacity: 0.8;
-          }
-          h1 {
-            color: #d4af37;
-            font-size: 24px;
-            margin-bottom: 16px;
-          }
-          p {
-            color: #a09880;
-            font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 24px;
-          }
+          .offline-container { max-width: 400px; }
+          .offline-icon { font-size: 80px; margin-bottom: 20px; opacity: 0.8; }
+          h1 { color: #d4af37; font-size: 24px; margin-bottom: 16px; }
+          p { color: #a09880; font-size: 16px; line-height: 1.8; margin-bottom: 24px; }
           .retry-btn {
             background: linear-gradient(135deg, #d4af37, #b8960c);
             color: #1a1a0e;
@@ -420,11 +366,6 @@ function offlineFallback(request) {
             font-family: 'Tajawal', sans-serif;
             font-weight: 700;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-          }
-          .retry-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
           }
           .verse {
             margin-top: 40px;
@@ -433,27 +374,16 @@ function offlineFallback(request) {
             border-radius: 12px;
             background: rgba(42, 42, 26, 0.5);
           }
-          .verse p {
-            color: #d4af37;
-            font-family: 'Amiri', serif;
-            font-size: 18px;
-          }
-          .verse small {
-            color: #a09880;
-            font-size: 13px;
-          }
+          .verse p { color: #d4af37; font-family: 'Amiri', serif; font-size: 18px; }
+          .verse small { color: #a09880; font-size: 13px; }
         </style>
       </head>
       <body>
         <div class="offline-container">
           <div class="offline-icon">🕌</div>
           <h1>أنت غير متصل بالإنترنت</h1>
-          <p>
-            تعذر تحميل الصفحة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.
-          </p>
-          <button class="retry-btn" onclick="location.reload()">
-            إعادة المحاولة
-          </button>
+          <p>تعذر تحميل الصفحة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.</p>
+          <button class="retry-btn" onclick="location.reload()">إعادة المحاولة</button>
           <div class="verse">
             <p>﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾</p>
             <small>سورة الشرح - آية ٦</small>
@@ -468,49 +398,37 @@ function offlineFallback(request) {
     );
   }
 
-  // لبقية أنواع الطلبات
   return new Response('غير متصل', { status: 503 });
 }
 
 // ═══════════════════════════════════════════════════
 // 8. إشعارات الدفع (Push Notifications)
 // ═══════════════════════════════════════════════════
-/**
- * استقبال إشعارات الدفع:
- * - إشعارات الصلاة على النبي ﷺ
- * - تذكير بالأذكار
- * - تنبيهات أوقات الصلاة
- */
-self.addEventListener('push', (event) => {
-  console.log('[SW] 🔔 تم استقبال إشعار');
 
-  // البيانات الافتراضية للإشعار
+self.addEventListener('push', (event) => {
   const defaultData = {
     title: 'صلِّ على النبي ﷺ',
     body: 'اللهم صلِّ وسلِّم على نبينا محمد ﷺ',
-    icon: '/icons/icon-192x192.png',
-    badge: '/icons/icon-72x72.png',
+    icon: './icons/icon-192x192.png',
+    badge: './icons/icon-72x72.png',
     tag: 'salawat-reminder',
     data: {
       type: 'salawat',
-      url: '/index.html',
+      url: './index.html',
     },
   };
 
   let notificationData = defaultData;
 
-  // محاولة قراءة البيانات المرسلة مع الإشعار
   if (event.data) {
     try {
       const pushData = event.data.json();
       notificationData = { ...defaultData, ...pushData };
-    } catch (e) {
-      // إذا كانت البيانات نصية
+    } catch {
       notificationData.body = event.data.text() || defaultData.body;
     }
   }
 
-  // خيارات الإشعار
   const options = {
     body: notificationData.body,
     icon: notificationData.icon || defaultData.icon,
@@ -518,20 +436,14 @@ self.addEventListener('push', (event) => {
     tag: notificationData.tag || defaultData.tag,
     dir: 'rtl',
     lang: 'ar',
-    vibrate: [100, 50, 100], // نمط الاهتزاز
+    vibrate: [100, 50, 100],
     renotify: true,
     requireInteraction: false,
     silent: false,
     data: notificationData.data || defaultData.data,
     actions: [
-      {
-        action: 'open',
-        title: 'فتح التطبيق',
-      },
-      {
-        action: 'close',
-        title: 'إغلاق',
-      },
+      { action: 'open', title: 'فتح التطبيق' },
+      { action: 'close', title: 'إغلاق' },
     ],
   };
 
@@ -546,36 +458,25 @@ self.addEventListener('push', (event) => {
 // ═══════════════════════════════════════════════════
 // 9. النقر على الإشعار (Notification Click)
 // ═══════════════════════════════════════════════════
-/**
- * عند النقر على الإشعار:
- * - إذا كان التطبيق مفتوحاً: ينتقل إلى الصفحة المناسبة
- * - إذا كان مغلقاً: يفتح التطبيق
- */
-self.addEventListener('notificationclick', (event) => {
-  console.log('[SW] 👆 تم النقر على الإشعار');
 
-  // إغلاق الإشعار
+self.addEventListener('notificationclick', (event) => {
   event.notification.close();
 
-  // التعامل مع الإجراءات
   if (event.action === 'close') {
-    return; // المستخدم اختار إغلاق الإشعار فقط
+    return;
   }
 
-  // الرابط المستهدف
-  const targetUrl = event.notification.data?.url || '/index.html';
+  const targetUrl = event.notification.data?.url || './index.html';
 
   event.waitUntil(
     clients
-      .matchAll({
-        type: 'window',
-        includeUncontrolled: true,
-      })
+      .matchAll({ type: 'window', includeUncontrolled: true })
       .then((clientList) => {
-        // البحث عن نافذة مفتوحة للتطبيق
         for (const client of clientList) {
-          if (client.url.includes('index.html') && 'focus' in client) {
-            // التنقل إلى الصفحة المطلوبة
+          if (
+            (client.url.includes('index.html') || client.url.startsWith(self.registration.scope)) &&
+            'focus' in client
+          ) {
             client.postMessage({
               type: 'NOTIFICATION_CLICK',
               url: targetUrl,
@@ -585,7 +486,6 @@ self.addEventListener('notificationclick', (event) => {
           }
         }
 
-        // فتح نافذة جديدة إذا لم تكن هناك نافذة مفتوحة
         if (clients.openWindow) {
           return clients.openWindow(targetUrl);
         }
@@ -597,22 +497,13 @@ self.addEventListener('notificationclick', (event) => {
 // 10. إغلاق الإشعار (Notification Close)
 // ═══════════════════════════════════════════════════
 
-self.addEventListener('notificationclose', (event) => {
-  console.log('[SW] ❌ تم إغلاق الإشعار:', event.notification.tag);
-});
+self.addEventListener('notificationclose', () => {});
 
 // ═══════════════════════════════════════════════════
 // 11. المزامنة الدورية (Periodic Background Sync)
 // ═══════════════════════════════════════════════════
-/**
- * تحديث دوري لأوقات الصلاة والبيانات الأخرى
- * يعمل حتى لو كان التطبيق مغلقاً
- *
- * ملاحظة: هذه الميزة تتطلب دعم المتصفح وموافقة المستخدم
- */
-self.addEventListener('periodicsync', (event) => {
-  console.log('[SW] 🔄 مزامنة دورية:', event.tag);
 
+self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'update-prayer-times') {
     event.waitUntil(updatePrayerTimesInBackground());
   }
@@ -622,34 +513,22 @@ self.addEventListener('periodicsync', (event) => {
   }
 });
 
-/**
- * تحديث أوقات الصلاة في الخلفية
- */
 async function updatePrayerTimesInBackground() {
   try {
-    // محاولة الحصول على الموقع من التخزين المؤقت
     const cache = await caches.open(DYNAMIC_CACHE);
-
-    // جلب أوقات الصلاة الجديدة
     const today = new Date();
     const dateStr = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
-
-    // نستخدم إحداثيات القاهرة كافتراضي
     const apiUrl = `https://api.aladhan.com/v1/timings/${dateStr}?latitude=30.0444&longitude=31.2357&method=5`;
 
     const response = await fetch(apiUrl);
-    if (response.ok) {
+    if (response.ok && response.status === 200) {
       await cache.put(apiUrl, response.clone());
-      console.log('[SW] ✅ تم تحديث أوقات الصلاة');
     }
   } catch (error) {
     console.warn('[SW] ⚠️ فشل تحديث أوقات الصلاة في الخلفية:', error);
   }
 }
 
-/**
- * عرض تذكير بالصلاة على النبي ﷺ
- */
 async function showSalawatReminder() {
   const salawatTexts = [
     'اللهم صلِّ وسلِّم على نبينا محمد ﷺ',
@@ -659,20 +538,19 @@ async function showSalawatReminder() {
     'إن الله وملائكته يصلون على النبي ﷺ',
   ];
 
-  const randomText =
-    salawatTexts[Math.floor(Math.random() * salawatTexts.length)];
+  const randomText = salawatTexts[Math.floor(Math.random() * salawatTexts.length)];
 
   return self.registration.showNotification('صلِّ على النبي ﷺ', {
     body: randomText,
-    icon: '/icons/icon-192x192.png',
-    badge: '/icons/icon-72x72.png',
+    icon: './icons/icon-192x192.png',
+    badge: './icons/icon-72x72.png',
     tag: 'salawat-periodic',
     dir: 'rtl',
     lang: 'ar',
     vibrate: [100, 50, 100],
     data: {
       type: 'salawat',
-      url: '/index.html',
+      url: './index.html',
     },
   });
 }
@@ -680,23 +558,15 @@ async function showSalawatReminder() {
 // ═══════════════════════════════════════════════════
 // 12. المزامنة في الخلفية (Background Sync)
 // ═══════════════════════════════════════════════════
-/**
- * إعادة محاولة الطلبات الفاشلة عند عودة الاتصال
- */
-self.addEventListener('sync', (event) => {
-  console.log('[SW] 🔄 مزامنة خلفية:', event.tag);
 
+self.addEventListener('sync', (event) => {
   if (event.tag === 'sync-favorites') {
     event.waitUntil(syncFavorites());
   }
 });
 
-/**
- * مزامنة المفضلة المحفوظة محلياً
- */
 async function syncFavorites() {
   try {
-    // هنا يمكن إضافة منطق مزامنة المفضلة مع الخادم
     console.log('[SW] ✅ تمت مزامنة المفضلة');
   } catch (error) {
     console.warn('[SW] ⚠️ فشلت مزامنة المفضلة:', error);
@@ -706,43 +576,33 @@ async function syncFavorites() {
 // ═══════════════════════════════════════════════════
 // 13. التحميل في الخلفية (Background Fetch)
 // ═══════════════════════════════════════════════════
-/**
- * لتحميل التلاوات الكبيرة في الخلفية
- * يعمل حتى لو أغلق المستخدم التطبيق
- */
-self.addEventListener('backgroundfetchsuccess', (event) => {
-  console.log('[SW] ✅ اكتمل التحميل في الخلفية:', event.registration.id);
 
+self.addEventListener('backgroundfetchsuccess', (event) => {
   event.waitUntil(
     (async () => {
       try {
         const cache = await caches.open(DYNAMIC_CACHE);
         const records = await event.registration.matchAll();
 
-        // تخزين الملفات المحملة في التخزين المؤقت
         for (const record of records) {
           const response = await record.responseReady;
           await cache.put(record.request, response);
         }
 
-        // إشعار المستخدم بانتهاء التحميل
         await self.registration.showNotification('تم التحميل ✅', {
           body: 'تم تحميل التلاوة بنجاح ويمكنك الاستماع إليها بدون إنترنت',
-          icon: '/icons/icon-192x192.png',
-          badge: '/icons/icon-72x72.png',
+          icon: './icons/icon-192x192.png',
+          badge: './icons/icon-72x72.png',
           tag: 'download-complete',
           dir: 'rtl',
           lang: 'ar',
           data: {
             type: 'download',
-            url: '/index.html#quran',
+            url: './index.html#quran',
           },
         });
 
-        // تحديث واجهة المستخدم
-        event.updateUI({
-          title: 'تم التحميل بنجاح ✅',
-        });
+        event.updateUI({ title: 'تم التحميل بنجاح ✅' });
       } catch (error) {
         console.error('[SW] ❌ خطأ في معالجة التحميل:', error);
       }
@@ -751,13 +611,11 @@ self.addEventListener('backgroundfetchsuccess', (event) => {
 });
 
 self.addEventListener('backgroundfetchfail', (event) => {
-  console.error('[SW] ❌ فشل التحميل في الخلفية:', event.registration.id);
-
   event.waitUntil(
     self.registration.showNotification('فشل التحميل ❌', {
       body: 'تعذر تحميل التلاوة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.',
-      icon: '/icons/icon-192x192.png',
-      badge: '/icons/icon-72x72.png',
+      icon: './icons/icon-192x192.png',
+      badge: './icons/icon-72x72.png',
       tag: 'download-failed',
       dir: 'rtl',
       lang: 'ar',
@@ -765,29 +623,21 @@ self.addEventListener('backgroundfetchfail', (event) => {
   );
 });
 
-self.addEventListener('backgroundfetchabort', (event) => {
-  console.log('[SW] ⏹️ تم إلغاء التحميل في الخلفية:', event.registration.id);
-});
+self.addEventListener('backgroundfetchabort', () => {});
 
 // ═══════════════════════════════════════════════════
 // 14. استقبال الرسائل من التطبيق
 // ═══════════════════════════════════════════════════
-/**
- * التواصل بين التطبيق والـ Service Worker
- */
-self.addEventListener('message', (event) => {
-  console.log('[SW] 💬 رسالة من التطبيق:', event.data);
 
+self.addEventListener('message', (event) => {
   const { type, payload } = event.data || {};
 
   switch (type) {
     case 'SKIP_WAITING':
-      // تحديث الـ Service Worker فوراً
       self.skipWaiting();
       break;
 
     case 'CACHE_URLS':
-      // تخزين روابط إضافية
       if (payload?.urls) {
         event.waitUntil(
           caches.open(DYNAMIC_CACHE).then((cache) => {
@@ -800,7 +650,6 @@ self.addEventListener('message', (event) => {
       break;
 
     case 'CLEAR_CACHE':
-      // مسح التخزين المؤقت
       event.waitUntil(
         caches.keys().then((names) => {
           return Promise.all(
@@ -815,7 +664,6 @@ self.addEventListener('message', (event) => {
       break;
 
     case 'GET_CACHE_SIZE':
-      // حساب حجم التخزين المؤقت
       event.waitUntil(
         (async () => {
           const cacheNames = await caches.keys();
@@ -827,28 +675,17 @@ self.addEventListener('message', (event) => {
             totalSize += keys.length;
           }
 
-          event.source.postMessage({
-            type: 'CACHE_SIZE',
-            payload: { count: totalSize, caches: cacheNames },
-          });
+          if (event.source) {
+            event.source.postMessage({
+              type: 'CACHE_SIZE',
+              payload: { count: totalSize, caches: cacheNames },
+            });
+          }
         })()
       );
       break;
 
     default:
-      console.log('[SW] ⚠️ نوع رسالة غير معروف:', type);
-  }
-});
-
-// ═══════════════════════════════════════════════════
-// 15. تسجيل الـ Service Worker جاهز
-// ═══════════════════════════════════════════════════
-console.log('[SW] 🕌 Service Worker جاهز - بسم الله الرحمن الرحيم');
-
-
-// تفعيل الإصدار الجديد بطلب صريح من واجهة التطبيق.
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
+      break;
   }
 });
