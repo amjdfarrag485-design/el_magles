@@ -1968,6 +1968,10 @@ function getSheikhAvatarImage(name, isIbtehal = false) {
     .replace(/\s+/g, ' ')
     .trim();
   const n = normalize(name);
+  const reciter = typeof ALL_RECITERS_DATA !== 'undefined'
+    ? ALL_RECITERS_DATA.find(item => normalize(item.name) === n && item.portraitUrl)
+    : null;
+  if (reciter) return reciter.portraitUrl;
   // أطول اسم مطابق أولاً حتى لا تتداخل أسماء أفراد عائلة المنشاوي.
   const matches = SHEIKH_PORTRAITS
     .flatMap(item => item.keys.map(key => ({ item, key: normalize(key) })))
@@ -2761,7 +2765,7 @@ function getAllAudioItems() {
 
 
 let rareLibraryState={view:'all',reciter:'',group:'all',track:'',search:'',filter:'all'};
-function normalizeRareLibraryName(v){return String(v||'').replace(/الشيخ\s*/g,'').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
+function normalizeRareLibraryName(v){return String(v||'').replace(/الشيخ\s*/g,'').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآء]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
 function isValidReciterDisplayName(value){
  const normalized=normalizeArabicSearchText(value).split(' ').join('');
  const invalid=new Set(['اخيلعبدالحيروا','استاذزامري','غيرمحدد','غيرمعروف','']);
@@ -2893,7 +2897,7 @@ function renderRareLibrary(){
  };
  const filterLabels={all:'الكل',rare:'تلاوات نادرة',devotional:'ابتهالات وتواشيح',ramadan_eid:'رمضان والعيد'};
  const matchesFilter=item=>filter==='all'||getFilterCategory(item)===filter;
- const searchMatches=item=>(item.title+' '+item.reciter+' '+(item.desc||'')+' '+(item.badge||'')).toLowerCase().includes(q);
+ const searchMatches=item=>normalizeRareLibraryName([item.title,item.reciter,item.desc,item.badge].filter(Boolean).join(' ')).toLowerCase().includes(q);
  const filterPills=rareLibraryState.view==='all'
   ?'<div class="rare-library-filters" role="group" aria-label="تصفية التسجيلات">'+Object.entries(filterLabels).map(([key,label])=>'<button type="button" class="rare-library-filter '+(filter===key?'active':'')+'" aria-pressed="'+(filter===key)+'" onclick="setRareLibraryFilter(\''+key+'\')">'+label+'</button>').join('')+'</div>'
   :'';

@@ -211,6 +211,7 @@ const ALL_RECITERS_DATA = [
     supportsMojawwad: true,
     serverMurattal: "https://server10.mp3quran.net/minsh/",
     serverMojawwad: "https://server10.mp3quran.net/minsh_mjwd/",
+    portraitUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Al-Minshawi_1954.jpg",
     info: "الصوت الباكي العذب الخاشع رائد مدرسة الترتيل الحزينة"
   },
   {
@@ -221,6 +222,7 @@ const ALL_RECITERS_DATA = [
     supportsMojawwad: true,
     serverMurattal: "https://server7.mp3quran.net/basit/",
     serverMojawwad: "https://server7.mp3quran.net/basit_mjwd/",
+    portraitUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdel_Basit_Abdel_Samad_1955.png",
     info: "صوت مكة والأسطورة القرآنية الخالدة صاحب الحنجرة الذهبية"
   },
   {
@@ -231,6 +233,7 @@ const ALL_RECITERS_DATA = [
     supportsMojawwad: true,
     serverMurattal: "https://server8.mp3quran.net/mustafa/",
     serverMojawwad: "https://server8.mp3quran.net/mustafa/",
+    portraitUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84_(02)_(cropped).jpg",
     info: "قارئ الملوك والرؤساء ومبدع المقامات وتفسير القرآن بالنغم"
   },
   {
@@ -241,6 +244,7 @@ const ALL_RECITERS_DATA = [
     supportsMojawwad: true,
     serverMurattal: "https://server14.mp3quran.net/refat/",
     serverMojawwad: "https://server14.mp3quran.net/refat/",
+    portraitUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Muhammad_Rif%27at.jpg",
     info: "قيثارة السماء والصوت الملائكي الخاشع ورمز التلاوة التاريخي في مصر والعالم الإسلامي"
   },
   {
@@ -251,6 +255,7 @@ const ALL_RECITERS_DATA = [
     supportsMojawwad: false,
     serverMurattal: "",
     serverMojawwad: "",
+    portraitUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Kamil_Yusuf_Al-Bahtimi.jpg",
     info: "سلطان التلاوة القرآنية وإمام روائع المحافل المجودة الخالدة"
   },
   {
@@ -261,6 +266,7 @@ const ALL_RECITERS_DATA = [
     supportsMojawwad: true,
     serverMurattal: "https://server8.mp3quran.net/bna/",
     serverMojawwad: "https://server8.mp3quran.net/bna_mjwd/",
+    portraitUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/President_Sadat_welcomes_Sheikh_Mahmoud_Ali_al-Banna_at_a_religious_celebration.jpg",
     info: "صاحب الصوت الرخيم الوقور المشرق وإمام المسجد الأحمدي بطنطا"
   },
   {
@@ -1416,6 +1422,198 @@ const RARE_RECITATIONS_DATA = [
     youtubeId: "Z3AIBD8iuU0",
     url: "https://www.youtube.com/watch?v=Z3AIBD8iuU0",
 
+  },
+  {
+    id: "batch3_shahat_baqara",
+    category: "shahat",
+    title: "ما تيسر من سورة البقرة",
+    reciter: "الشيخ الشحات محمد أنور",
+    desc: "تلاوة من سورة البقرة بصوت الشيخ الشحات محمد أنور",
+    url: "https://archive.org/download/a0-ss-21aaaaaaaaaa/001%20s%202%20الشيخ%20الشحات%20محمد%20انور%20ماتيسر%20من%20سورة%20البقرة2.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_shahat_rahman",
+    category: "shahat",
+    title: "سورة الرحمن (33-78)",
+    reciter: "الشيخ الشحات محمد أنور",
+    desc: "الآيات 33 إلى 78 من سورة الرحمن",
+    url: "https://archive.org/download/a0-ss-21aaaaaaaaaa/016%20s%2055%20تلاوة%20روعة%20الشيخ%20الشحات%20محمد%20أنور%20سورة%20الرحمن%2078-33%20تلاوة%20رائعة%20جداً%20FUll%20HD.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_shahat_kahf",
+    category: "shahat",
+    title: "تلاوة نادرة - سورة الكهف وقصار السور من إيران",
+    reciter: "الشيخ الشحات محمد أنور",
+    desc: "تلاوة نادرة من سورة الكهف وقصار السور من إيران",
+    url: "https://archive.org/download/a0-ss-21aaaaaaaaaa/034%20s%2018%20تلاوة%20نادرة%20الشيخ%20الشحات%20محمد%20أنور%20ما%20تيسر%20من%20سورة%20الكهف%20و%20قصار%20السور%20من%20إيران%20جودة%20صوتية%20عالية.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_shahat_saba",
+    category: "shahat",
+    title: "تلاوة نادرة - سورة سبأ (تسجيلات التلفزيون المصري)",
+    reciter: "الشيخ الشحات محمد أنور",
+    desc: "تلاوة نادرة من سورة سبأ من تسجيلات التلفزيون المصري",
+    url: "https://archive.org/download/026-s-20zzzzzzzzzzz/043%20s%2034%20من%20التسجيلات%20النادرة%20سورة%20سبأ%20بصوت%20الشيخ%20الشحات%20محمد%20أنور%20رحمة%20الله%20(%20تسجيلات%20التلفزيون%20المصري%20).mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_shahat_baqara_26_43",
+    category: "shahat",
+    title: "سورة البقرة (الآيات ٢٦-٤٣)",
+    reciter: "الشيخ الشحات محمد أنور",
+    desc: "الآيات ٢٦ إلى ٤٣ من سورة البقرة",
+    url: "https://archive.org/download/zz0316_202203zzzzz/002--الشيخ%20الشحات%20محمد%20أنور%20(%20من%20آية%20٢٦%20الى%20آية%20٤٣%20)%20من%20سورة%20البقرة.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_ragheb_baqara_beginning",
+    category: "ragheb_ghaloush",
+    title: "بداية الختمة (الفاتحة إلى الآية ٢٥ من سورة البقرة)",
+    reciter: "الشيخ راغب مصطفى غلوش",
+    desc: "بداية الختمة من فاتحة الكتاب إلى الآية ٢٥ من سورة البقرة",
+    url: "https://archive.org/download/zz0316_202203zzzzz/001--الشيخ%20راغب%20مصطفى%20غلوش%20بداية%20الختمة%20من%20اول%20فاتحة%20الكتاب%20إلى%20الآية%20٢٥%20من%20سورة%20البقرة.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_leithy_anaam",
+    category: "mohamed_ellethy",
+    title: "سورة الأنعام (الآيات ٥٩-٧٣)",
+    reciter: "الشيخ محمد الليثي",
+    desc: "الآيات ٥٩ إلى ٧٣ من سورة الأنعام",
+    url: "https://archive.org/download/zz0316_202203zzzzz/054--الشيخ%20محمد%20الليثي%20(%20من%20الآية%20٥٩%20الى%20الآية%20٧٣%20)%20من%20سورة%20الأنعام.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_basit_baqara_mojawwad",
+    category: "basit",
+    title: "سورة البقرة مجود (تسجيل إذاعة القاهرة)",
+    reciter: "الشيخ عبد الباسط عبد الصمد",
+    desc: "تلاوة مجودة من سورة البقرة من تسجيل إذاعة القاهرة",
+    url: "https://archive.org/download/abd-albasit--MOGAWWAD---full-quran-high-quality-128kb-mp3-cairo-sound/002.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_minshawi_mushaf_part_02",
+    category: "minshawi",
+    title: "المصحف المرتل (الجزء الثاني)",
+    reciter: "الشيخ محمد صديق المنشاوي",
+    desc: "الجزء الثاني من المصحف المرتل للشيخ محمد صديق المنشاوي",
+    url: "https://archive.org/download/12_202007xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx31/المنشاوي%20مرتل%20مصحف%20مقسم%20أجزاء%20جزء%20رقم%2002.mp3",
+    badge: "المصحف المرتل",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_tantawi_noor",
+    category: "tantawi",
+    title: "رائعة سورة النور (السنبلاوين 2010)",
+    reciter: "الشيخ محمد عبد الوهاب الطنطاوي",
+    desc: "تلاوة من سورة النور بالسنبلاوين عام 2010",
+    url: "https://archive.org/download/z-al-tantawi/020%2024%20رائعة%20سورة%20النور%20الشيخ%20محمد%20عبدالوهاب%20الطنطاوى%20السنبلاوين%208%208%202010.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_tantawi_ankabut_room",
+    category: "tantawi",
+    title: "سورة العنكبوت والروم",
+    reciter: "الشيخ محمد عبد الوهاب الطنطاوي",
+    desc: "تلاوة سورتي العنكبوت والروم",
+    url: "https://archive.org/download/z-al-tantawi/024%2029%20سورة%20العنكبوت%20والروم%20للشيخ%20محمد%20عبد%20الوهاب%20الطنطاوى.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_tantawi_hujurat_qaf",
+    category: "tantawi",
+    title: "سورتا الحجرات وق",
+    reciter: "الشيخ محمد عبد الوهاب الطنطاوي",
+    desc: "تلاوة سورتي الحجرات وق",
+    url: "https://archive.org/download/z-al-tantawi/040%2049%2050%20سورة%20الحجرات%20وق%2024_07.11_الشيخ%20عبد%20الوهاب%20الطنطاوى.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_tantawi_qamar",
+    category: "tantawi",
+    title: "سورة القمر",
+    reciter: "الشيخ محمد عبد الوهاب الطنطاوي",
+    desc: "تلاوة سورة القمر",
+    url: "https://archive.org/download/z-al-tantawi/043%2054%20الشيخ%20محمد%20عبدالوهاب%20الطنطاوي%20سورة%20القمر.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_tantawi_talaq",
+    category: "tantawi",
+    title: "قرآن فجر - سورة الطلاق",
+    reciter: "الشيخ محمد عبد الوهاب الطنطاوي",
+    desc: "قرآن فجر من سورة الطلاق",
+    url: "https://archive.org/download/z-al-tantawi/049%2065%20قرآن%20فجر%20عظمة%20على%20عظمة%20من%20سورة%20الطلاق%20للقاريء%20العالم%20الشيخ%20محمد%20عبد%20الوهاب%20الطنطاوي%20رحمه%20الله.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_hassan_insan",
+    category: "mohamed_abdelaziz_hassan",
+    title: "سورة الإنسان",
+    reciter: "الشيخ محمد عبد العزيز حصان",
+    desc: "تلاوة سورة الإنسان للشيخ محمد عبد العزيز حصان",
+    url: "https://archive.org/download/z240507_2347xxxz/076%2076%20سورة%20الإنسان%20الشيخ%20محمد%20عبد%20العزيز%20حصان.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
+  },
+  {
+    id: "batch3_sayed_metwally_maidah",
+    category: "sayed_metwally",
+    title: "تلاوة نادرة - سورة المائدة",
+    reciter: "الشيخ سيد متولي عبد العال",
+    desc: "تلاوة نادرة من سورة المائدة",
+    url: "https://archive.org/download/a4-55-21aaaaaaaaaaa/012%20-%20تلاوة%20نادرة%20للشيخ%20سيد%20متولي%20عبد%20العال%20سورة%20المائدة.mp3",
+    badge: "تلاوة نادرة",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
   },
 
 ];
@@ -2881,6 +3079,18 @@ const IBTEHALAT_DATA = [
     badge: "توشيح",
     sourceTag: "Internet Archive",
     versionTag: "MP3 مباشر"
+  },
+  {
+    id: "batch3_bahtimi_sarit_min_haram",
+    category: "bahtimi",
+    title: "سريت من حرم ليلاً",
+    reciter: "الشيخ كامل يوسف البهتيمي",
+    desc: "ابتهال سريت من حرم ليلاً بصوت الشيخ كامل يوسف البهتيمي",
+    url: "https://archive.org/download/a214aaaaaaaaaaaaaaaaa/35%20-%20سريت%20من%20حرم%20ليلاً%20-%20الشيخ%20كامل%20يوسف%20البهتيمي.mp3",
+    badge: "ابتهال نادر",
+    sourceTag: "Archive.org",
+    versionTag: "MP3 مباشر",
+    duration: "غير محدد"
   },
 
 ];
